@@ -47,6 +47,8 @@ final class WorkshopUtilities {
     private int output, promoted = -1;
     private long measuredAt = Long.MIN_VALUE;
     private int recentFlow, throughput;
+    String lastDose = "";
+    boolean draining;
     int reading, percent, water, power;
     boolean inhibited = true;
     private long serviceAt = Long.MIN_VALUE;
@@ -305,6 +307,36 @@ final class WorkshopUtilities {
                 && node.tanks.count(FluidBank.OUTPUT) != 0;
     }
 
+    boolean blocksRefill(String fluid) {
+        return draining && lastDose.equals(fluid);
+    }
+
+    // Only a valve that actually supplied the previous fluid can have a changeover
+    // residue. Leave unused stock in other valves alone, including on first start.
+    boolean changeFluid(ServerLevel level, ProcessNode worker, Process recipe) {
+        if (lastDose.isEmpty() || node.getBlockPos().distManhattan(worker.getBlockPos()) != 1)
+            return false;
+        for (var part : recipe.fluidsIn()) {
+            if (!lastDose.equals(part.id())) continue;
+            if (draining) {
+                draining = false;
+                node.setChanged();
+            }
+            return false;
+        }
+        if (!lastDose.equals(node.inputId(0))) return false;
+        if (!draining) {
+            draining = true;
+            node.setChanged();
+        }
+        int amount = node.inputAmount(0);
+        if (closed(level) || amount > node.outputRoom(lastDose) || !node.spend(4)) return true;
+        node.fillOutput(lastDose, amount);
+        node.drainInput(0, amount);
+        throughput += amount;
+        return true;
+    }
+
     boolean reclaim(ServerLevel level, ProcessNode worker, int lane) {
         if (worker.reserved()
                 || closed(level)
@@ -335,6 +367,8 @@ final class WorkshopUtilities {
                 if (moved > 0 && node.spend(4)) {
                     worker.tanks.insert(i, part.id(), moved, true);
                     node.drainInput(0, moved);
+                    lastDose = part.id();
+                    draining = false;
                     worker.setChanged();
                     throughput += moved;
                     return;

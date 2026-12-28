@@ -34,6 +34,8 @@ final class WorkshopChecks {
     static void run(GameTestHelper test) {
         var checks = new WorkshopChecks(test);
         checks.linkedProduction();
+        checks.unpolledDelivery();
+        checks.changeover();
         checks.assembly();
         checks.distribution();
         checks.dieAccounting();
@@ -186,6 +188,122 @@ final class WorkshopChecks {
                     LoggerFactory.getLogger("ChemieraQA")
                             .info(
                                     "CHERA-QA PASS workshop radio order, 50 mB return, 500 mB dose, utility water, drawing gates and FE caps");
+                });
+    }
+
+    private void unpolledDelivery() {
+        var buyer = machine("workshop_controller", 1, 10);
+        var filter = machine("filter", 2, 10);
+        var vendor = machine("workshop_controller", 4, 10);
+        var vat = machine("dissolver", 5, 10);
+        block("wireless_terminal", 1, 9);
+        block("wireless_terminal", 4, 9);
+        String slurry = "chera:ash_slurry";
+        check(filter.node().selectProcess("ash_filtration"), "missing ash filter");
+        check(vat.node().selectProcess("ash_leaching"), "missing ash leaching");
+        vat.node().setItem(0, Chemiera.stack("plant_ash", 2));
+        check(vat.fluid(Direction.UP, "minecraft:water", 500, true) == 500, "water");
+        bind(buyer, filter);
+        bind(vendor, vat);
+        press(buyer, 37);
+        check(buyer.number("ControlLiquid") == 1, "failed to select guaranteed liquid output");
+        bind(buyer, vendor);
+        press(buyer, 28, 28, 28, 28, 28, 28, 32);
+        test.runAtTickTime(
+                132,
+                () -> {
+                    check(buyer.number("SupplyOpen0") == 500, "missing delivery order");
+                    check(
+                            vat.fluid(Direction.DOWN, slurry, -500, true) == 500,
+                            "no physical delivery");
+                    check(
+                            filter.fluid(Direction.UP, slurry, 500, true) == 500,
+                            "direct feed rejected");
+                    check(buyer.node().spend((int) buyer.node().feStored()), "controller outage");
+                });
+        test.runAtTickTime(
+                228,
+                () -> {
+                    check(
+                            buyer.number("SupplyOpen0") == 500
+                                    && filter.number("ControlFinished") == 450
+                                    && filter.number("ControlUsed") == 1
+                                    && filter.node().inputAmount(0) == 0,
+                            "missed delivery not retained on worker");
+                    buyer.node().receive(FE);
+                });
+        test.runAtTickTime(
+                252,
+                () -> {
+                    check(
+                            buyer.number("ControlRemaining") == 0
+                                    && buyer.number("SupplyOpen0") == 0
+                                    && filter.number("ControlFinished") == 0,
+                            "unobserved delivery left in transit");
+                    check(
+                            filter.fluid(Direction.DOWN, "chera:potash_liquor", -500, true) == 450,
+                            "ordered liquor missing");
+                });
+    }
+
+    private void changeover() {
+        var controller = machine("workshop_controller", 7, 11);
+        var filter = machine("filter", 8, 11);
+        var first = machine("metering_valve", 8, 10);
+        var next = machine("metering_valve", 8, 12);
+        block("signal_wire", 7, 10);
+        block("signal_wire", 7, 12);
+        String phosphate = "chera:phosphate_slurry", gypsum = "chera:gypsum_slurry";
+        check(filter.node().selectProcess("phosphate_filtration"), "phosphate recipe");
+        bind(controller, filter);
+        bind(controller, first);
+        bind(controller, next);
+        press(first, 28, 28);
+        press(next, 28, 28);
+        check(first.fluid(Direction.UP, phosphate, 800, true) == 800, "phosphate valve");
+        check(next.fluid(Direction.UP, gypsum, 220, true) == 220, "standby gypsum valve");
+        press(controller, 37, 28, 28, 28, 28, 28, 32);
+        test.runAtTickTime(
+                120,
+                () -> {
+                    check(
+                            first.node().inputAmount(0) == 200 && next.node().inputAmount(0) == 220,
+                            "stock moved before changeover");
+                    check(
+                            filter.fluid(Direction.DOWN, "minecraft:water", -500, true) == 500,
+                            "first liquid product");
+                    check(
+                            filter.node().removeItem(6, 2).getCount() == 2,
+                            "first filter cake missing");
+                    check(filter.node().selectProcess("gypsum_filtration"), "gypsum recipe");
+                    bind(controller, filter);
+                    check(controller.number("ControlCount") == 2, "liquid product did not match");
+                    press(controller, 28, 28, 28, 28, 32);
+                });
+        test.runAtTickTime(
+                152,
+                () -> {
+                    check(
+                            first.node().inputAmount(0) == 0
+                                    && next.node().inputAmount(0) == 220
+                                    && filter.node().inputAmount(0) == 0,
+                            "return did not hold the next valve");
+                    check(
+                            first.fluid(Direction.UP, phosphate, 1, false) == 0,
+                            "old liquid refilled");
+                    check(
+                            first.fluid(Direction.DOWN, phosphate, -500, true) == 200,
+                            "lost valve residue");
+                });
+        test.runAtTickTime(
+                252,
+                () -> {
+                    check(
+                            controller.number("ControlRemaining") == 0
+                                    && next.node().inputAmount(0) == 70
+                                    && filter.fluid(Direction.DOWN, "minecraft:water", -500, true)
+                                            == 100,
+                            "alternate recipe did not finish");
                 });
     }
 

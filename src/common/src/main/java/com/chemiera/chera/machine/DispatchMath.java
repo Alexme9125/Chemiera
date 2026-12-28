@@ -13,6 +13,12 @@ final class DispatchMath {
 
     private DispatchMath() {}
 
+    /** A completed batch can consume a delivery before the next inventory poll. */
+    static int outstanding(int ordered, int previous, int used, int present) {
+        int arrived = Math.max(0, present + used - previous);
+        return Math.max(0, ordered - arrived);
+    }
+
     record Route(String id, int output, int ticks, int material, long energy) {
         Route {
             if (id == null || id.isEmpty() || output < 1 || ticks < 1 || material < 0 || energy < 0)

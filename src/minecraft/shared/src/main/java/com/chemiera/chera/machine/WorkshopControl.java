@@ -62,6 +62,10 @@ final class WorkshopControl {
     private int policy, setting = 1, remaining, lots, received, unshipped, observed;
     private boolean radio;
     private String program = "", lastBatch = "";
+
+    private record Consumption(String id, boolean fluid, int amount) {}
+
+    private final List<Consumption> consumed = new ArrayList<>();
     private long customer;
     private int inTransit;
     int status;
@@ -232,6 +236,62 @@ final class WorkshopControl {
         return amount(liquid ? p.fluidsOut() : p.itemsOut(), product);
     }
 
+    private Process highlightedRecipe() {
+        if (permitted.isEmpty()) return null;
+        return Catalog.process(
+                permitted.stream().skip(highlighted % permitted.size()).findFirst().orElse(""));
+    }
+
+    // Keep the existing liquid bit and encode the actual output slot above it.
+    private int productSlot() {
+        var recipe = highlightedRecipe();
+        int flag = liquid ? 1 : 0;
+        if (recipe == null) return flag;
+        var parts = liquid ? recipe.fluidsOut() : recipe.itemsOut();
+        for (int i = 0; i < parts.size(); ++i)
+            if (parts.get(i).id().equals(product)) return (i << 1) | flag;
+        return flag;
+    }
+
+    private record Output(String id, boolean fluid) {}
+
+    private boolean cycleProduct(ProcessNode worker) {
+        if (worker == null
+                || worker.reserved()
+                || !worker.dispatch.lastBatch.isEmpty()
+                || remaining != 0
+                || unshipped != 0
+                || customer != 0) return false;
+        var recipe = highlightedRecipe();
+        if (recipe == null) return false;
+        var choices = new ArrayList<Output>();
+        for (Part p : recipe.itemsOut()) {
+            if (p.guaranteedAmount() > 0) choices.add(new Output(p.id(), false));
+        }
+        for (Part p : recipe.fluidsOut()) {
+            if (p.guaranteedAmount() > 0) choices.add(new Output(p.id(), true));
+        }
+        for (String id : permitted) {
+            var other = Catalog.process(id);
+            if (other == null) return false;
+            choices.removeIf(
+                    o -> amount(o.fluid ? other.fluidsOut() : other.itemsOut(), o.id) <= 0);
+        }
+        if (choices.size() < 2) return false;
+        int index = choices.indexOf(new Output(product, liquid));
+        var next = choices.get((index + 1) % choices.size());
+        product = worker.dispatch.product = next.id;
+        liquid = worker.dispatch.liquid = next.fluid;
+        worker.dispatch.program = "";
+        worker.setChanged();
+        setting = liquid ? 1000 : 1;
+        observed = stock(worker);
+        planned = -1;
+        lots = 0;
+        plan = List.of();
+        return true;
+    }
+
     private static int amount(List<Part> parts, String id) {
         for (var part : parts) if (part.id().equals(id)) return part.guaranteedAmount();
         return 0;
@@ -365,6 +425,7 @@ final class WorkshopControl {
     // Covers direct sided pipes too. A pipe cannot refill the previous reagent while
     // a valve is returning it, nor fill an inlet reserved for the following batch.
     int dose(String id, int held, int requested) {
+        if (utilities != null && utilities.blocksRefill(id)) return 0;
         if (utilities != null || controller) return requested;
         if (node.reserved()
                 || !(node.getLevel() instanceof ServerLevel level)
@@ -378,28 +439,39 @@ final class WorkshopControl {
         // Retain the receipt on the worker until acknowledged. The controller may be unloaded.
         received = amount(liquid ? fluids : actualItems, product);
         lastBatch = recipe.id();
+        recordConsumption(recipe);
         program = "";
         node.setChanged();
+    }
+
+    private void recordConsumption(Process recipe) {
+        consumed.clear();
+        if (recipe == null) return;
+        for (var p : recipe.itemsIn()) consumed.add(new Consumption(p.id(), false, p.amount()));
+        for (var p : recipe.fluidsIn()) consumed.add(new Consumption(p.id(), true, p.amount()));
     }
 
     private void collect(ProcessNode worker) {
         var pending = worker.dispatch;
         if (pending.lastBatch.isEmpty()) return;
         remaining = Math.max(0, remaining - pending.received);
-        var p = Catalog.process(pending.lastBatch);
-        if (p != null) {
-            for (Supply source : sources)
-                source.local =
-                        Math.max(
-                                0,
-                                source.local
-                                        - amount(
-                                                source.fluid ? p.fluidsIn() : p.itemsIn(),
-                                                source.product));
+        for (Supply source : sources) {
+            for (Consumption use : pending.consumed) {
+                if (source.fluid != use.fluid || !source.product.equals(use.id)) continue;
+                // Debit observed stock first. Credit only the part consumed before it
+                // could be observed. The next poll handles any remaining stock increase.
+                int rest = Math.max(0, source.local - use.amount);
+                source.outstanding =
+                        DispatchMath.outstanding(
+                                source.outstanding, source.local, use.amount, rest);
+                source.local = rest;
+                break;
+            }
         }
         observed += pending.received;
         pending.received = 0;
         pending.lastBatch = "";
+        pending.consumed.clear();
         worker.setChanged();
         node.setChanged();
         reconcileStock(worker);
@@ -486,8 +558,8 @@ final class WorkshopControl {
         for (Supply source : sources) {
             int local = onHand(worker, network, source.product, source.fluid);
             if (local != source.local) {
-                int arrived = Math.max(0, local - source.local);
-                source.outstanding = Math.max(0, source.outstanding - arrived);
+                source.outstanding =
+                        DispatchMath.outstanding(source.outstanding, source.local, 0, local);
                 source.local = local;
                 node.setChanged();
             }
@@ -616,8 +688,9 @@ final class WorkshopControl {
         if (!recipe.id().equals(worker.selectedProcessId()) && !worker.selectProcess(recipe.id()))
             return MISSING;
         for (var field : network) {
-            if (VALVE.equals(field.machine()) && field.dispatch.utilities.returning(worker))
-                return RETURN;
+            if (!VALVE.equals(field.machine())) continue;
+            var valve = field.dispatch.utilities;
+            if (valve.returning(worker) || valve.changeFluid(level, worker, recipe)) return RETURN;
         }
         for (int i = 0; i < worker.layout.inputFluids(); ++i) {
             if (worker.inputAmount(i) == 0 || amount(recipe.fluidsIn(), worker.inputId(i)) > 0)
@@ -707,6 +780,9 @@ final class WorkshopControl {
                 if (permitted.isEmpty()) return false;
                 highlighted = (highlighted + 1) % permitted.size();
             }
+            case 37 -> {
+                if (!cycleProduct(worker)) return false;
+            }
             default -> {
                 return false;
             }
@@ -728,7 +804,7 @@ final class WorkshopControl {
             case 1 -> policy;
             case 2 -> setting;
             case 3 -> remaining;
-            case 4 -> liquid ? 1 : 0;
+            case 4 -> productSlot();
             case 5 -> permitted.size();
             case 6 -> lots;
             case 7 -> sources.size();
@@ -756,6 +832,18 @@ final class WorkshopControl {
         if (!controller) {
             number.accept("ControlFinished", received);
             text.accept("ControlLast", lastBatch);
+            if (VALVE.equals(node.machine())) {
+                text.accept("ControlDose", utilities.lastDose);
+                number.accept("ControlDraining", utilities.draining ? 1 : 0);
+            }
+            if (!consumed.isEmpty()) {
+                number.accept("ControlUsed", consumed.size());
+                for (int i = 0; i < consumed.size(); ++i) {
+                    var use = consumed.get(i);
+                    text.accept("ControlInput" + i, use.id);
+                    number.accept("ControlSpent" + i, use.fluid ? -use.amount : use.amount);
+                }
+            }
             return;
         }
         number.accept("ControlCustomer", customer);
@@ -803,6 +891,23 @@ final class WorkshopControl {
         if (!control.controller) {
             control.received = count(number, "ControlFinished", MAX_ORDER);
             control.lastBatch = read(text, "ControlLast");
+            if (VALVE.equals(node.machine())) {
+                control.utilities.lastDose = read(text, "ControlDose");
+                control.utilities.draining = number.applyAsLong("ControlDraining") != 0;
+            }
+            if (!control.lastBatch.isEmpty()) {
+                int total = count(number, "ControlUsed", 10);
+                for (int i = 0; i < total; ++i) {
+                    long n = number.applyAsLong("ControlSpent" + i);
+                    if (n == 0 || n < -8000 || n > 64) continue;
+                    control.consumed.add(
+                            new Consumption(
+                                    read(text, "ControlInput" + i), n < 0, (int) Math.abs(n)));
+                }
+                // Earlier saves contain only the recipe ID.
+                if (control.consumed.isEmpty())
+                    control.recordConsumption(Catalog.process(control.lastBatch));
+            }
             return control;
         }
         control.customer = number.applyAsLong("ControlCustomer");

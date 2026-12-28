@@ -52,8 +52,8 @@ WIKI = {
         "单独手持一张卡，先右击车间控制器，再右击已手选配方的机器，将该工艺加入许可单。重复操作可移除。用空白卡右击受控机器可解除接管。先点需货方控制器，再点供货方控制器，可建立或取消供货关系。再次点击同一控制器可清空卡片。",
         "Hold a single card. Use it on the workshop controller, then on a machine with a manually selected recipe to toggle permission. Use a blank card on a managed machine to release it. Select the receiving controller then the supplier to toggle a supply link. Select the same controller twice to clear the card."),
     "workshop_controller": (
-        "每台控制器管理一台生产设备。用信号线连接设备，给仪表、阀门和配电柜分别刷调度卡，登记同一产品的配方。设置订单数量后下单，可按交期、耗材或耗电选择整批组合。追加订单会累加，换方只发生在批次之间。已下单的原料要等实物到货，丢失货物时可手动清除在途记录。",
-        "One controller schedules one production machine. Wire and bind each meter, valve and switchboard with a card. Register alternative recipes for the same product with a dispatch card. Set an amount and submit the order. Choose delivery speed, material savings or energy savings. Orders add up and changes wait for the current batch. Clear outstanding deliveries manually if cargo is lost."),
+        "每台控制器管理一台生产设备。用信号线连接设备，给仪表、阀门和配电柜分别刷调度卡。登记首条工艺后、向下游供货前，点击左侧产品名可切换保底产物。例如过滤草木灰浸出浆时，可把浸取炭渣切换为碳酸钾浸出液。添加的工艺都必须能产出所选产品。按交期、耗材或耗电下单，批次之间才能换产。货物确实丢失时可手动清除在途记录。",
+        "One controller schedules one machine. Wire and bind meters, valves and switchboards with a card. Register the first recipe, then click the product name on the left before linking a customer. Choose any guaranteed output, such as the liquor from ash filtration. Every approved recipe must supply that output. Optimize whole batches for time, materials or energy. Clear transit only for lost shipments."),
     "signal_wire": (
         "把控制器、加工设备与现场仪表接到同一段连续的信号线上。控制器最多巡检 128 段线，不会主动加载区块。断线后设备完成在制品再等待，配电柜恢复本地顺序。",
         "Connect the controller, machine and instruments with a continuous line of up to 128 cable blocks. The controller never loads chunks. A disconnected machine finishes its current batch, then waits. Switchboards revert to local priority."),
@@ -64,8 +64,8 @@ WIKI = {
         "选择相邻方向，读取设备电量、储液量或流量。接入本地控制器后，可用下限保护库存。低于设定值时暂缓下一批，恢复后自动启动。流量按相邻计量阀的实际读数统计。",
         "Choose a neighboring side to monitor energy, liquid level or flow. A wired controller holds new batches below the selected minimum and resumes once it is met. Flow reads the adjacent metering valve's actual throughput."),
     "metering_valve": (
-        "独立使用时把进液按设定流量泵入出口，红石信号可关阀。贴在受控机器旁并接入信号线后，阀门只送本批缺少的液体。将出口接到回流管，换产时先退回不再使用的余液，出口未清空就等待。",
-        "A standalone valve pumps inlet fluid to its outlet at a set rate. Redstone closes it. Wire it to the controller and place it against the managed machine to supply only the missing dose. Pipe the valve outlet to a return tank. Recipe changes wait for leftover fluids to drain."),
+        "独立使用时按设定流量泵送液体，红石信号可关阀。贴在受控机器旁并接入信号线，出口接回流管。阀门只送本批缺少的液体。换产时，已供液的阀门和机器会退回下一批用不到的余液，等出口清空再开工。待用的其他阀门保留库存。",
+        "A standalone valve pumps liquid at the set rate. Redstone closes it. Wire a valve beside the managed machine and connect its outlet to a return tank. The valve delivers only the missing dose. When changing recipes, the machine and active valves return obsolete fluids before the next batch. Idle valves keep their stock."),
     "power_cabinet": (
         "上下两面接入电源，东西南北四面各接一条支路。逐路设定优先级和功率上限，总输出上限为 4096 FE/t。接入信号线后，控制器可按储电量、订单和公共负荷切换优先支路。各路上限始终有效。",
         "Supply power from above or below. Connect four horizontal branches and set each priority and cap. Total output is limited to 4096 FE/t. A wired controller can prioritize a branch based on stored energy, production orders or public demand. Caps always apply."),
@@ -84,6 +84,7 @@ for _key, _zh, _en in (
     ("manual", "电子工作台须手焊，请改用自动焊接机或智能装配机", "Solder this bench manually. Automate a soldering machine or smart assembler."),
     ("managed", "等待车间指令", "Awaiting orders"),
     ("permissions", "点击查看下一条许可工艺。在机器上选方，再刷一次调度卡即可移除", "Click to cycle allowed recipes. Select one on the machine and bind again to remove it."),
+    ("products", "空闲且未绑定客户时点击，切换所有许可工艺都能稳定产出的产品", "While idle with no customer, click to cycle guaranteed products common to all approved recipes."),
     ("single", "请单独手持一张调度卡", "Hold a single dispatch card"),
     ("first", "已记录控制器。右击设备登记工艺，或右击供货方控制器", "Controller selected. Use the card on a machine or a supplier."),
     ("use_controller", "先用调度卡右击本地控制器", "Select the local controller first."),

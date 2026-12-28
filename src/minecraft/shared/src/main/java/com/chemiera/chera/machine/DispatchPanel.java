@@ -18,6 +18,7 @@ final class DispatchPanel {
     private static final Rect ENERGY = new Rect(161, 17, 98, 15);
     private static final Rect DETAIL = new Rect(8, 130, 252, 14);
     private static final Rect PERMIT = new Rect(141, 35, 118, 17);
+    private static final Rect PRODUCT = new Rect(33, 35, 106, 17);
     private static final Rect[] ORDER = {
         new Rect(33, 95, 40, 15),
         new Rect(75, 95, 40, 15),
@@ -61,14 +62,12 @@ final class DispatchPanel {
     private static Component product(ProcessMenu menu) {
         var recipe = process(menu, 32);
         if (recipe == null) return tr("choose");
-        boolean liquid = menu.value(24) != 0;
-        for (var p : liquid ? recipe.fluidsOut() : recipe.itemsOut()) {
-            if (p.guaranteedAmount() <= 0) continue;
-            return liquid
-                    ? ProcessMenu.fluidName(p.id())
-                    : Chemiera.stack(p.id(), 1).getHoverName();
-        }
-        return tr("choose");
+        boolean liquid = (menu.value(24) & 1) != 0;
+        int index = menu.value(24) >>> 1;
+        var outputs = liquid ? recipe.fluidsOut() : recipe.itemsOut();
+        if (index >= outputs.size()) return tr("choose");
+        String id = outputs.get(index).id();
+        return liquid ? ProcessMenu.fluidName(id) : Chemiera.stack(id, 1).getHoverName();
     }
 
     private static Component recipeName(Catalog.Process recipe) {
@@ -87,12 +86,12 @@ final class DispatchPanel {
         lcd(c, ENERGY, label(m.full(0) + " FE"), LCD);
         boolean controller = m.name.equals(WorkshopControl.CONTROLLER);
         if (controller) {
-            boolean liquid = m.value(24) == 1;
+            boolean liquid = (m.value(24) & 1) != 0;
             String unit = liquid ? " mB" : "";
             var allowed = process(m, 32);
             if (allowed == null) lcd(c, new Rect(33, 35, 226, 17), product(m), LCD);
             else {
-                lcd(c, new Rect(33, 35, 106, 17), product(m), LCD);
+                PRODUCT.button(c, product(m).copy().append(" ›"), mx, my);
                 PERMIT.button(c, recipeName(allowed).copy().append(" ›"), mx, my);
             }
             new Rect(33, 54, 226, 15)
@@ -188,6 +187,7 @@ final class DispatchPanel {
     static int action(ProcessMenu m, int x, int y) {
         boolean order = m.name.equals(WorkshopControl.CONTROLLER);
         if (order && m.value(25) > 0 && PERMIT.contains(x, y)) return 36;
+        if (order && m.value(25) > 0 && PRODUCT.contains(x, y)) return 37;
         boolean paused = order && m.value(13) != 0;
         if (paused) for (int i = 0; i < STOP.length; ++i) if (STOP[i].contains(x, y)) return 33 + i;
         Rect[] keys = order ? ORDER : m.name.equals(CABINET) ? CAB : SET;
@@ -202,6 +202,7 @@ final class DispatchPanel {
         if (x < 8 || x >= 260 || y < 35 || y >= 145) return null;
         if (!m.name.equals(WorkshopControl.CONTROLLER)) return tr(m.name + "_help");
         if (m.value(25) > 0 && PERMIT.contains(x, y)) return tr("permissions");
+        if (m.value(25) > 0 && PRODUCT.contains(x, y)) return tr("products");
         if (m.value(13) != 0 && y >= 112 && y < 130) return tr("paused_help");
         var recipe = process(m, 33);
         if (DETAIL.contains(x, y) && recipe != null) return ProcessText.note(recipe);

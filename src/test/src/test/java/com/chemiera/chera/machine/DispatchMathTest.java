@@ -14,6 +14,18 @@ class DispatchMathTest {
     private static final Route RECOVER = new Route("recovery", 800, 200, 1000, 19200);
 
     @Test
+    void aReceiptCreditsUnpolledDeliveriesOnce() {
+        assertEquals(0, DispatchMath.outstanding(500, 0, 500, 0));
+        assertEquals(500, DispatchMath.outstanding(500, 500, 500, 0));
+        assertEquals(200, DispatchMath.outstanding(500, 200, 500, 0));
+        int open = DispatchMath.outstanding(1000, 0, 0, 700);
+        assertEquals(300, open);
+        open = DispatchMath.outstanding(open, 700, 500, 200);
+        assertEquals(300, open);
+        assertEquals(0, DispatchMath.outstanding(open, 200, 0, 500));
+    }
+
+    @Test
     void arbitraryExtensionKeysDoNotSkipTheDrawingOrHandSolderGate() {
         for (String machine :
                 List.of("electronic_workbench", "soldering_machine", "smart_assembler")) {
