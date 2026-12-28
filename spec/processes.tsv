@@ -1,10 +1,10 @@
 id	machine	itemsIn	fluidsIn	itemsOut	fluidsOut	catalyst	ticks	fe	heat	pressure	group	equation	note	eco
 plant_pyrolysis	pyrolyzer	minecraft:wheat@4		chera:plant_ash@2,minecraft:charcoal@1			160	24	0	0	biomass		植物隔绝空气受热，产生炭。游戏把无机残留物简化为草木灰，可直接与骨粉配肥。	0
 ammonia_synthesis	catalytic_pool		chera:nitrogen@400,mhera:hydrogen@1200		chera:ammonia@600,chera:nitrogen@100,mhera:hydrogen@300	chera:iron_catalyst	240	240	2	3	nitrogen	N₂ + 3H₂ ⇌ 2NH₃	加压有利于合成氨。铁催化剂加快达到平衡的过程。两个余气罐分别回收氮气和氢气。	0
-cane_pyrolysis	pyrolyzer	minecraft:sugar_cane@5		chera:plant_ash@2,minecraft:charcoal@1	chera:wood_vinegar@120		160	24	0	0	biomass		甘蔗受热分出炭和木醋液，后者可精制成乙酸。无机残留物折作草木灰。	0
+cane_pyrolysis	pyrolyzer	minecraft:sugar_cane@5		chera:plant_ash@2,minecraft:charcoal@1	chera:wood_vinegar@120		160	24	0	0	biomass		甘蔗受热分出炭和木醋液，后者可精制成乙酸。无机残留物计为草木灰。	0
 kelp_pyrolysis	pyrolyzer	minecraft:dried_kelp@6		chera:plant_ash@3,chera:char_dust@1	chera:wood_vinegar@80		180	28	0	0	biomass		干海带的无机盐含量较高，热解残留物可供钾盐生产。	0
-biomass_pyrolysis	pyrolyzer	mhera:plant_ball@1		chera:plant_ash@3,minecraft:charcoal@1	chera:wood_vinegar@250		200	32	0	0	biomass		植物球中的有机成分炭化。收集冷凝液，剩余无机物折作草木灰。	0
-wood_pyrolysis	pyrolyzer	minecraft:oak_log@1		chera:plant_ash@1,minecraft:charcoal@1	chera:wood_vinegar@150,chera:coal_tar@60		180	32	0	0	biomass		木焦油按可分馏的焦油合并收集，木醋液单独回收。残留的矿物质折成草木灰。	0
+biomass_pyrolysis	pyrolyzer	mhera:plant_ball@1		chera:plant_ash@3,minecraft:charcoal@1	chera:wood_vinegar@250		200	32	0	0	biomass		植物球中的有机成分炭化。收集冷凝液，剩余无机物计为草木灰。	0
+wood_pyrolysis	pyrolyzer	minecraft:oak_log@1		chera:plant_ash@1,minecraft:charcoal@1	chera:wood_vinegar@150,chera:coal_tar@60		180	32	0	0	biomass		木焦油按可分馏的焦油合并收集，木醋液单独回收。残留的矿物质计为草木灰。	0
 charcoal_milling	slow_mill	minecraft:charcoal@1		chera:char_dust@1			80	16	0	0	biomass		粉碎木炭，便于压制电极或送入气化工序。	0
 sugar_carbonization	pyrolyzer	minecraft:sugar@6		chera:char_dust@2	minecraft:water@180		140	32	0	0	biomass	C₁₂H₂₂O₁₁ → 12C + 11H₂O	蔗糖受热炭化。方程式只表示完全脱水的极限情形，实际还会形成多种有机物。	0
 char_activation	pyrolyzer	chera:char_residue@2	mhera:steam@400	chera:activated_carbon@1	chera:carbon_monoxide@100,mhera:hydrogen@100		200	64	0	0	biomass	C + H₂O → CO + H₂	水蒸气在高温下消耗部分炭，留下多孔骨架。活性炭可作催化剂载体。	0
@@ -17,7 +17,7 @@ ash_filtration	filter		chera:ash_slurry@500	chera:char_residue@1	chera:potash_li
 potash_crystallization	crystallizer		chera:potash_liquor@450	chera:potash@2	minecraft:water@350		120	32	0	0	salts		蒸去水分，得到以碳酸钾为主的钾盐。冷凝水可送回浸取。	0
 limestone_calcination	pyrolyzer	chera:limestone@1		chera:quicklime@1	chera:carbon_dioxide@200		160	36	0	0	salts	CaCO₃ → CaO + CO₂↑	石灰石受热分解。生石灰可制石灰乳，二氧化碳可送去制碱。	0
 lime_slaking	dissolver	chera:quicklime@1	minecraft:water@500		chera:calcium_hydroxide@500		80	16	0	0	salts	CaO + H₂O → Ca(OH)₂	生石灰与水放热反应。氢氧化钙微溶，过量固体分散在水中形成石灰乳。	0
-potash_causticization	dissolver	chera:potash@1	chera:calcium_hydroxide@500	chera:chalk@1	chera:potassium_hydroxide@400		120	32	0	0	salts	K₂CO₃ + Ca(OH)₂ → 2KOH + CaCO₃↓	碳酸钙沉淀使苛化反应得以进行，溶解仓分出沉淀，保留钾碱液。	0
+potash_causticization	dissolver	chera:potash@1	chera:calcium_hydroxide@500	chera:chalk@1	chera:potassium_hydroxide@400		120	32	0	0	salts	K₂CO₃ + Ca(OH)₂ → 2KOH + CaCO₃↓	碳酸钙沉淀促使苛化反应继续进行，搅拌溶解仓分出沉淀，保留氢氧化钾溶液。	0
 potassium_chloride_solution	dissolver	chera:potash@1	mhera:hydrochloric_acid@300		chera:potassium_brine@400		100	36	0	0	salts	K₂CO₃ + 2HCl → 2KCl + H₂O + CO₂↑	酸与碳酸盐反应生成盐、水和二氧化碳。气体在仓内处理，保留氯化钾溶液。	0
 potassium_chloride_crystals	crystallizer		chera:potassium_brine@400	chera:potassium_chloride@2	minecraft:water@180		120	32	0	0	salts		蒸发浓缩，回收可用于钾肥的氯化钾晶体。	0
 sulfate_of_potash	catalytic_pool		chera:potassium_hydroxide@400,mhera:sulfuric_acid@200	chera:potassium_sulfate@1	minecraft:water@200		100	48	0	0	salts	2KOH + H₂SO₄ → K₂SO₄ + 2H₂O	完全中和后浓缩取盐。硫酸钾可配肥，也可提供制取明矾所需的钾离子。	0
@@ -29,7 +29,7 @@ mirabilite_dehydration	pyrolyzer	chera:mirabilite@1		mhera:sodium_sulfate_dust@1
 chalk_dissolution	dissolver	chera:chalk@1	mhera:hydrochloric_acid@200		chera:calcium_brine@300		80	24	0	0	salts	CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑	回收苛化沉淀中的钙。气体在仓内处理，氯化钙溶液可用于除杂。	0
 brine_drying	crystallizer		chera:calcium_brine@300	chera:calcium_chloride@1	minecraft:water@160		120	48	0	0	salts		回收氯化钙，供复合干燥剂和熔盐配料使用。	0
 carbonate_softening	dissolver	chera:soda_ash@1	chera:calcium_brine@300	chera:chalk@1	mhera:sodium_chloride_solution@180		80	24	0	0	salts	CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl	让钙离子以碳酸钙析出。余下的氯化钠溶液能送入机电纪元电解机。	0
-potash_recovery	catalytic_pool		chera:potassium_hydroxide@400,chera:carbon_dioxide@200	chera:potash@1	minecraft:water@150		100	48	0	0	salts	2KOH + CO₂ → K₂CO₃ + H₂O	让剩余钾碱液吸收少量二氧化碳，浓缩后取回钾盐。	0
+potash_recovery	catalytic_pool		chera:potassium_hydroxide@400,chera:carbon_dioxide@200	chera:potash@1	minecraft:water@150		100	48	0	0	salts	2KOH + CO₂ → K₂CO₃ + H₂O	让剩余氢氧化钾溶液吸收少量二氧化碳，浓缩后取回碳酸钾。	0
 apatite_milling	slow_mill	chera:apatite_ore@1		chera:apatite_powder@3			120	24	0	0	inorganic		细磨解离磷灰石与伴生矿物，细料才能送入选矿工序。	0
 apatite_washing	dissolver	chera:apatite_powder@3	minecraft:water@600	chera:fluorspar@1	chera:phosphate_slurry@600		100	32	0	0	inorganic		回收伴生萤石，用于首批熔盐。磷矿浆留给过滤机。	0
 phosphate_filtration	filter		chera:phosphate_slurry@600	chera:phosphate_rock@2	minecraft:water@500		80	24	0	0	inorganic		固相富集的磷精矿可直接制磷肥，也可深加工为磷酸。	0
@@ -41,9 +41,9 @@ sulfite_oxidation	catalytic_pool	chera:calcium_sulfite@2	mhera:oxygen@200,minecr
 gypsum_exchange	dissolver	mhera:sodium_sulfate_dust@1	chera:calcium_brine@300	mhera:gypsum_dust@1	mhera:sodium_chloride_solution@200		100	32	0	0	inorganic	Na₂SO₄ + CaCl₂ → CaSO₄↓ + 2NaCl	在浓溶液中，微溶的硫酸钙可以析出。滤液仍可供电解。	0
 barite_conversion	catalytic_pool	chera:barite_powder@1,chera:soda_ash@1		chera:barium_carbonate@1,mhera:sodium_sulfate_dust@1			220	160	3	0	inorganic	BaSO₄ + Na₂CO₃ → BaCO₃ + Na₂SO₄	以高温熔融转化和后续水洗为一批，分出碳酸钡和可溶的硫酸钠。	0
 barium_calcination	pyrolyzer	chera:barium_carbonate@1		chera:barium_oxide@1	chera:carbon_dioxide@200		240	200	0	0	inorganic	BaCO₃ → BaO + CO₂↑	高温分解碳酸钡，分离气体。封闭槽内的氧化钡用于制碱。	0
-barium_hydration	dissolver	chera:barium_oxide@1	minecraft:water@500		chera:barium_hydroxide@500		100	48	0	0	inorganic	BaO + H₂O → Ba(OH)₂	碱性氧化物与水化合，制得可溶钡碱。	0
+barium_hydration	dissolver	chera:barium_oxide@1	minecraft:water@500		chera:barium_hydroxide@500		100	48	0	0	inorganic	BaO + H₂O → Ba(OH)₂	碱性氧化物与水化合，制得可溶的氢氧化钡溶液。	0
 barium_sulfate_precipitation	dissolver	mhera:sodium_sulfate_dust@1	chera:barium_hydroxide@500	chera:barium_sulfate@1	mhera:sodium_hydroxide@300		120	56	0	0	inorganic	Na₂SO₄ + Ba(OH)₂ → BaSO₄↓ + 2NaOH	钡离子与硫酸根结合生成难溶沉淀。回收沉淀供钻井用，碱液回到铝土矿线。	0
-barium_neutralization	catalytic_pool		chera:barium_hydroxide@500,mhera:sulfuric_acid@200	chera:barium_sulfate@1	minecraft:water@300		90	48	0	0	inorganic	Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + 2H₂O	中和与沉淀同时发生。将过量钡碱以稳定硫酸盐形式回收。	0
+barium_neutralization	catalytic_pool		chera:barium_hydroxide@500,mhera:sulfuric_acid@200	chera:barium_sulfate@1	minecraft:water@300		90	48	0	0	inorganic	Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + 2H₂O	中和与沉淀同时发生，将过量氢氧化钡溶液以稳定的硫酸钡形式回收。	0
 silicate_gelation	catalytic_pool		mhera:sodium_silicate_solution@500,mhera:hydrochloric_acid@200	chera:silica_gel@2	mhera:sodium_chloride_solution@200		120	64	0	0	inorganic	Na₂SiO₃ + 2HCl → H₂SiO₃↓ + 2NaCl	酸化硅酸钠，以硅酸简式表示水合凝胶。干燥所得多孔材料可作催化剂载体。	0
 soda_glass	pyrolyzer	minecraft:sand@3	chera:soda_solution@400	minecraft:glass@5	chera:carbon_dioxide@200		160	96	0	0	inorganic	Na₂CO₃ + SiO₂ → Na₂SiO₃ + CO₂↑	式中只列纯碱与二氧化硅的反应。过量石英和其他组分形成玻璃。	0
 air_liquefaction	freezer		mhera:air@1000		chera:liquid_air@850		160	96	0	0	nitrogen		冷却压缩空气，将可凝结的主要组分转为液态，再送去分馏。	0
@@ -69,8 +69,8 @@ aluminium_chloride	dissolver	chera:aluminium_hydroxide@1	mhera:hydrochloric_acid
 aluminium_sulfate	dissolver	chera:aluminium_hydroxide@2	mhera:sulfuric_acid@300		chera:alum_liquor@500		140	72	0	0	aluminium	2Al(OH)₃ + 3H₂SO₄ → Al₂(SO₄)₃ + 6H₂O	硫酸铝溶液可配制明矾，或用氨水回收铝。	0
 alum_crystals	freezer	chera:potassium_sulfate@1	chera:alum_liquor@500	chera:alum@2			100	56	0	0	aluminium	Al₂(SO₄)₃ + K₂SO₄ + 24H₂O → 2KAl(SO₄)₂·12H₂O	含钾盐与铝盐的溶液冷却后析出复盐晶体，结晶水来自溶液。	0
 aluminium_recovery	catalytic_pool		chera:alum_liquor@500,chera:aqueous_ammonia@1500	chera:aluminium_hydroxide@2,chera:ammonium_sulfate@2			110	64	0	0	aluminium	Al₂(SO₄)₃ + 6NH₃ + 6H₂O → 2Al(OH)₃↓ + 3(NH₄)₂SO₄	氨水足以沉淀氢氧化铝，过量氨水不能像强碱那样重新溶解沉淀。	0
-red_mud_washing	dissolver	chera:red_mud@4	minecraft:water@500	chera:iron_oxide@1	minecraft:water@200		100	48	0	0	aluminium		赤泥经洗涤、分选得到富铁部分。仅回收伴生铁，无第二次判镓机会。	0
-aluminium_redissolution	dissolver	chera:aluminium_hydroxide@2	mhera:sodium_hydroxide@500		chera:sodium_aluminate@500		100	80	0	0	aluminium	Al(OH)₃ + NaOH → Na[Al(OH)₄]	加入强碱可使氢氧化铝再溶解。回收液已脱镓，不能再次提镓。	0
+red_mud_washing	dissolver	chera:red_mud@4	minecraft:water@500	chera:iron_oxide@1	minecraft:water@200		100	48	0	0	aluminium		赤泥经洗涤和分选得到富铁部分。此步只回收伴生铁，不会再次判定伴生镓。	0
+aluminium_redissolution	dissolver	chera:aluminium_hydroxide@2	mhera:sodium_hydroxide@500		chera:sodium_aluminate@500		100	80	0	0	aluminium	Al(OH)₃ + NaOH → Na[Al(OH)₄]	加入强碱可使氢氧化铝重新溶解。回收液中已不含镓，不能再次提取镓。	0
 chloride_hydrolysis	catalytic_pool	chera:aluminium_chloride@1	mhera:sodium_hydroxide@300	chera:aluminium_hydroxide@1	mhera:sodium_chloride_solution@200		100	64	0	0	aluminium	AlCl₃ + 3NaOH → Al(OH)₃↓ + 3NaCl	氢氧化钠适量时铝盐沉淀，过量则会重新溶解。分离盐水后送回电解。	0
 copper_fine_milling	slow_mill	minecraft:raw_copper@1		chera:fine_copper_ore@1			180	28	0	0	mineral		每份粗铜单独细磨。浸取或洗选回收四份主产物，余液和尾矿还各含一份。	0
 copper_crushed_milling	slow_mill	mhera:crushed_copper@2		chera:fine_copper_ore@1			120	24	0	0	mineral		两份普通粉碎铜矿石等价于一份粗铜。纯净矿、成品金属和金属粉不再增产。	0
@@ -90,7 +90,7 @@ iron_leaching	dissolver	chera:fine_iron_ore@1	mhera:hydrochloric_acid@600	chera:
 iron_refining	catalytic_pool		chera:iron_leachate@1000,mhera:sodium_hydroxide@600	chera:iron_hydroxide@4	chera:iron_mother_liquor@200,mhera:sodium_chloride_solution@300		140	96	0	0	mineral	FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl	分批加碱沉淀四份铁。母液仍含铁离子，分出的盐水可电解。	0
 iron_liquor_recovery	catalytic_pool		chera:iron_mother_liquor@200,chera:aqueous_ammonia@300	chera:iron_hydroxide@1	minecraft:water@100		100	96	0	0	mineral	FeCl₃ + 3NH₃ + 3H₂O → Fe(OH)₃↓ + 3NH₄Cl	氨水沉淀余下的铁。铵盐留在处理过的废液中，只回收少量冷凝水。	0
 iron_reduction	pyrolyzer	chera:iron_hydroxide@1	mhera:hydrogen@150	minecraft:iron_ingot@1	minecraft:water@100		120	96	0	0	mineral	2Fe(OH)₃ + 3H₂ → 2Fe + 6H₂O	先脱水再用氢还原，冷凝水返回电解机。这是两步的总反应。	0
-iron_tail_recovery	catalytic_pool	chera:iron_tailings@1	mhera:hydrogen@250	minecraft:iron_ingot@1,chera:spent_tailings@1	minecraft:water@100	chera:advanced_metal_catalyst	160	176	2	0	mineral	Fe₂O₃ + 3H₂ → 2Fe + 3H₂O	尾矿还原回收最后一份铁。把无金属价值的贫渣分开。	0
+iron_tail_recovery	catalytic_pool	chera:iron_tailings@1	mhera:hydrogen@250	minecraft:iron_ingot@1,chera:spent_tailings@1	minecraft:water@100	chera:advanced_metal_catalyst	160	176	2	0	mineral	Fe₂O₃ + 3H₂ → 2Fe + 3H₂O	尾矿还原回收最后一份铁，同时分离出贫化尾渣。	0
 gold_leaching	dissolver	chera:fine_gold_ore@1	minecraft:water@1000	chera:gold_tailings@1	chera:gold_leachate@1000		180	96	0	0	mineral		金以微细颗粒分散在矿浆中。重选先分出易富集部分，难选矿物留在尾矿中。	0
 gold_refining	filter		chera:gold_leachate@1000	chera:gold_grains@4	chera:gold_mother_liquor@600		180	96	0	0	mineral		细筛截留较粗的金粒，细小金粒仍留在洗选余液中。	0
 gold_liquor_recovery	dissolver	chera:alum@1	chera:gold_mother_liquor@600	chera:gold_grains@1	minecraft:water@400		120	64	0	0	mineral		明矾水解形成胶体，使细小颗粒聚集。沉降后收回余液中的金。	0
@@ -105,7 +105,7 @@ lead_leaching	dissolver	chera:fine_lead_ore@1	chera:nitric_acid@500	chera:lead_t
 lead_refining	dissolver	chera:soda_ash@2	chera:lead_leachate@1000	chera:lead_carbonate@4	chera:lead_mother_liquor@200		160	80	0	0	mineral	Pb(NO₃)₂ + Na₂CO₃ → PbCO₃↓ + 2NaNO₃	碳酸根使铅离子沉淀。分离四份沉淀，母液继续精炼。	0
 lead_liquor_recovery	dissolver	chera:potash@1	chera:lead_mother_liquor@200	chera:lead_carbonate@1	minecraft:water@50		100	64	0	0	mineral	Pb(NO₃)₂ + K₂CO₃ → PbCO₃↓ + 2KNO₃	用钾盐沉淀残余的铅。含杂质的盐液由设备内部处理，只收冷凝水。	0
 lead_reduction	pyrolyzer	chera:lead_carbonate@1	mhera:hydrogen@150	mhera:lead_ingot@1	chera:carbon_dioxide@100,minecraft:water@80		140	96	0	0	mineral	PbCO₃ + H₂ → Pb + CO₂ + H₂O	碳酸铅先受热分解，氧化物再被氢还原。式中合并这两步。	0
-lead_tail_recovery	catalytic_pool	chera:lead_tailings@1	chera:carbon_monoxide@200	mhera:lead_ingot@1,chera:spent_tailings@1	chera:carbon_dioxide@150	chera:advanced_metal_catalyst	160	176	2	0	mineral	PbO + CO → Pb + CO₂	还原尾矿中残留的氧化铅，剩余贫渣送往封闭建材工序。	0
+lead_tail_recovery	catalytic_pool	chera:lead_tailings@1	chera:carbon_monoxide@200	mhera:lead_ingot@1,chera:spent_tailings@1	chera:carbon_dioxide@150	chera:advanced_metal_catalyst	160	176	2	0	mineral	PbO + CO → Pb + CO₂	还原尾矿中残留的氧化铅，剩余贫化尾渣可用于制作建筑材料。	0
 copper_culture_leaching	catalytic_pool	chera:fine_copper_ore@1	mhera:sulfuric_acid@400,ecera:culture_medium@100	chera:copper_tailings@1	chera:copper_leachate@1000		120	80	0	0	mineral		环保纪元的培养液辅助浸取，节省三分之一硫酸。铜总量和后续回收路线不变。	1
 iron_gas_reduction	catalytic_pool	chera:iron_hydroxide@1	ecera:water_gas@150	minecraft:iron_ingot@1	chera:carbon_dioxide@60,minecraft:water@60		90	80	2	0	mineral		环保纪元的水煤气同时提供一氧化碳和氢。减少单独制氢的耗电，铁产量不变。	1
 manganese_grinding	slow_mill	chera:pyrolusite@1		chera:pyrolusite_powder@3			120	32	0	0	specialty		软锰矿细磨成富二氧化锰精粉，一部分制电芯，另一部分用于锰冶金。	0
@@ -160,7 +160,7 @@ culture_ethanol	catalytic_pool	chera:glucose@2	ecera:culture_medium@80,minecraft
 oil_hydrolysis	catalytic_pool		chera:vegetable_oil@300,minecraft:water@200		chera:fatty_acid@240,chera:glycerol_solution@150		160	96	2	2	oils	C₅₇H₁₀₄O₆ + 3H₂O ⇌ 3C₁₈H₃₄O₂ + C₃H₈O₃	用三油酸甘油酯代表植物油。酯键水解生成脂肪酸与甘油，分为两相收集。	0
 saponification	catalytic_pool		chera:vegetable_oil@300,mhera:sodium_hydroxide@200	chera:soap@4	chera:glycerol_solution@150		120	80	1	0	oils	C₅₇H₁₀₄O₆ + 3NaOH → 3C₁₈H₃₃O₂Na + C₃H₈O₃	植物油在碱性溶液中水解。脂肪酸钠可配制驱油剂，甘油分流回收。	0
 soap_recovery	catalytic_pool		chera:fatty_acid@200,mhera:sodium_hydroxide@120	chera:soap@3	minecraft:water@60		80	48	0	0	oils	C₁₈H₃₄O₂ + NaOH → C₁₈H₃₃O₂Na + H₂O	脂肪酸中和也能制皂。这里没有甘油骨架，因而不副产甘油。	0
-biodiesel_ethanol	catalytic_pool		chera:vegetable_oil@300,mhera:ethanol@150,chera:potassium_hydroxide@20		chera:biodiesel@360,chera:glycerol_solution@150		160	96	1	1	oils	C₅₇H₁₀₄O₆ + 3C₂H₅OH ⇌ 3C₂₀H₃₈O₂ + C₃H₈O₃	乙醇与植物油酯交换，产物以油酸乙酯为例。少量钾碱用于补充碱性催化体系。	0
+biodiesel_ethanol	catalytic_pool		chera:vegetable_oil@300,mhera:ethanol@150,chera:potassium_hydroxide@20		chera:biodiesel@360,chera:glycerol_solution@150		160	96	1	1	oils	C₅₇H₁₀₄O₆ + 3C₂H₅OH ⇌ 3C₂₀H₃₈O₂ + C₃H₈O₃	乙醇与植物油发生酯交换，产物以油酸乙酯为例，另补少量氢氧化钾溶液维持碱性催化条件。	0
 biodiesel_methanol	catalytic_pool		chera:vegetable_oil@300,chera:methanol@100,mhera:sodium_hydroxide@20		chera:biodiesel@330,chera:glycerol_solution@150		120	96	1	1	oils	C₅₇H₁₀₄O₆ + 3CH₃OH ⇌ 3C₁₉H₃₆O₂ + C₃H₈O₃	甲醇代替乙醇，生成的甲酯与乙酯按同一种生物柴油储运。	0
 glycerol_distillation	vacuum_still		chera:glycerol_solution@150		chera:glycerol@80,minecraft:water@50		100	80	0	0	oils		减压精制甘油，回收少量水。甘油可作银浆分散剂或酯类原料。	0
 ester_lubricant	catalytic_pool		chera:fatty_acid@240,chera:glycerol@80		chera:ester_oil@260,minecraft:water@80	chera:acid_catalyst	140	112	1	1	oils	3C₁₈H₃₄O₂ + C₃H₈O₃ ⇌ C₅₇H₁₀₄O₆ + 3H₂O	甘油含三个羟基，可与脂肪酸形成三酯。分水后精制为润滑基础油。	0
@@ -194,7 +194,7 @@ alkene_elimination	catalytic_pool		chera:ethyl_chloride@150,chera:potassium_hydr
 ethanol_oxidation	catalytic_pool		mhera:ethanol@200,mhera:oxygen@100		chera:acetaldehyde@170,minecraft:water@90	chera:copper_catalyst	110	88	1	0	organic	2C₂H₅OH + O₂ → 2CH₃CHO + 2H₂O	伯醇在铜催化下部分氧化为醛。分出乙醛可继续制酸。	0
 aldehyde_oxidation	catalytic_pool		chera:acetaldehyde@170,mhera:oxygen@90		chera:acetic_acid@170	chera:oxide_catalyst	100	72	1	0	organic	2CH₃CHO + O₂ → 2CH₃COOH	醛基容易继续氧化为羧基。乙酸可用于制酯。	0
 ethyl_acetate	catalytic_pool		chera:acetic_acid@200,mhera:ethanol@200		chera:ethanoate@280,minecraft:water@100	chera:acid_catalyst	140	96	1	1	organic	CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O	羧酸与醇可逆酯化。分水有利于酯的生成，回收的乙酸乙酯供清洗催化剂。	0
-ester_hydrolysis	catalytic_pool		chera:ethanoate@280,minecraft:water@200		chera:acetic_acid@130,mhera:ethanol@130	chera:acid_catalyst	120	96	1	0	organic	CH₃COOC₂H₅ + H₂O ⇌ CH₃COOH + C₂H₅OH	酸性条件下酯的水解是酯化的逆过程。盈余溶剂可转回酸和醇。	0
+ester_hydrolysis	catalytic_pool		chera:ethanoate@280,minecraft:water@200		chera:acetic_acid@130,mhera:ethanol@130	chera:acid_catalyst	120	96	1	0	organic	CH₃COOC₂H₅ + H₂O ⇌ CH₃COOH + C₂H₅OH	酸性条件下酯水解是酯化的逆过程，盈余溶剂可转回酸和醇。	0
 propylene_hydration	catalytic_pool		chera:propylene@200,mhera:steam@160		chera:isopropanol@170	chera:acid_catalyst	120	96	2	2	organic	CH₃CH=CH₂ + H₂O ⇌ CH₃CH(OH)CH₃	丙烯加成时羟基主要连接在中间的碳原子上，生成仲醇。	0
 isopropanol_oxidation	catalytic_pool		chera:isopropanol@170,mhera:oxygen@90		chera:acetone@150,minecraft:water@80	chera:copper_catalyst	100	96	1	0	organic	2CH₃CH(OH)CH₃ + O₂ → 2CH₃COCH₃ + 2H₂O	仲醇氧化得到酮。丙酮和乙酸乙酯可以调配清洗溶剂。	0
 solvent_blend	catalytic_pool		chera:acetone@150,chera:ethanoate@100		chera:industrial_solvent@250		60	48	0	0	organic		调合两种溶剂，供树脂浸渍和脱脂。混合过程不改变分子结构。	0
@@ -226,21 +226,21 @@ resin_impregnation	dissolver	chera:resin_fabric@1	chera:industrial_solvent@100	c
 lamination	polymer_press	chera:resin_prepreg@1		chera:composite_plate@3			160	112	0	0	polymer		预浸料叠层后加压固化，纤维承载，树脂传递应力。	0
 phenolic_lamination	polymer_press	chera:phenolic_sheet@1		chera:composite_plate@2			180	128	0	0	polymer		酚醛树脂与增强带层压成板。此路线无需额外溶剂。	0
 granulated_fertilizer	catalytic_pool	chera:nitrogen_fertilizer@1,chera:phosphate_fertilizer@1,chera:potash_fertilizer@1,chera:press_cake@1,chera:chalk@1,mhera:gypsum_dust@1	minecraft:water@250	chera:compound_fertilizer@7	minecraft:water@80		160	112	1	0	nitrogen		六格物料一起造粒，油粕和钙盐作有机质与矿物辅料。增加辅料能提高复合肥产量。	0
-culture_granulation	catalytic_pool	chera:nitrogen_fertilizer@1,chera:phosphate_fertilizer@1,chera:potash_fertilizer@1,chera:press_cake@1,chera:chalk@1,mhera:gypsum_dust@1	ecera:culture_medium@100	chera:compound_fertilizer@8			120	88	1	0	nitrogen		环保纪元培养液帮助处理油粕。用同样的六种固料，单批多得一份复合肥。	1
+culture_granulation	catalytic_pool	chera:nitrogen_fertilizer@1,chera:phosphate_fertilizer@1,chera:potash_fertilizer@1,chera:press_cake@1,chera:chalk@1,mhera:gypsum_dust@1	ecera:culture_medium@100	chera:compound_fertilizer@8			120	88	1	0	nitrogen		环保纪元培养液帮助处理油粕。投入同样的六种固体原料，单批可多得一份复合肥。	1
 alloy_sorting	catalytic_pool	chera:titanomagnetite@1,chera:rare_earth_ore@1,chera:pyrolusite@1,chera:argentite@1,chera:apatite_ore@1,chera:char_dust@1	mhera:oxygen@400,minecraft:water@750	chera:iron_oxide@1,chera:rare_earth_concentrate@2,chera:pyrolusite_powder@2,chera:silver_concentrate@2,chera:phosphate_rock@1,chera:vanadium_oxide@1	chera:titanium_slurry@500,chera:gypsum_slurry@150	chera:advanced_metal_catalyst	200	192	2	1	specialty		多矿联合选别将焙烧、重选和水洗合并。六个托盘分收不同精矿，牺牲部分伴生物以减少分设产线。	0
 titanium_filtration	filter		chera:titanium_slurry@500	chera:titanium_dioxide@2	minecraft:water@300		100	64	0	0	specialty		截留混合矿选别产生的含钛细粒，固体按二氧化钛计量。	0
 culture_rare_earth	catalytic_pool	chera:rare_earth_concentrate@2	mhera:hydrochloric_acid@400,ecera:culture_medium@100		chera:rare_earth_slurry@650		120	80	0	0	specialty		环保纪元培养液辅助稀土浸取。保留含钡伴生物，减少盐酸消耗。	1
 culture_ash_wash	dissolver	chera:plant_ash@2	ecera:culture_medium@250		chera:ash_slurry@600		80	20	0	0	salts		用环保纪元的含水培养液代替清水洗涤灰料，集中处理多批灰浆可多回收钾盐。	1
 oil_cake_digestion	dissolver	chera:press_cake@2	ecera:culture_medium@200	mhera:fertilizer@3	mhera:biogas@480		110	48	0	0	oils		在环保纪元的培养液辅助下将剩余油粕转为肥料和沼气，省去单独处理生物质的步骤。	1
 solvent_recovery	catalytic_pool	chera:resin_fabric@1	chera:industrial_solvent@100,ecera:culture_medium@100	chera:resin_prepreg@1	chera:industrial_solvent@40		80	64	0	0	oils		在预浸后利用培养液中的水相辅助分层，另行回收一部分溶剂。环保纪元提供培养液。	1
-tailings_binding	catalytic_pool	chera:spent_tailings@3,chera:pitch@1,minecraft:gravel@1	ecera:culture_medium@120	chera:asphalt_mix@20			110	64	1	0	mineral		用培养液湿法制粒，回收三份贫化尾渣作为路面骨料。只增加路料，不再产出金属。	1
+tailings_binding	catalytic_pool	chera:spent_tailings@3,chera:pitch@1,minecraft:gravel@1	ecera:culture_medium@120	chera:asphalt_mix@20			110	64	1	0	mineral		用培养液湿法制粒，将三份贫化尾渣制成沥青混合料。此工序只产出沥青混合料，不再回收金属。	1
 waste_heat_activation	pyrolyzer	chera:char_residue@2	ecera:water_gas@200	chera:activated_carbon@1	chera:carbon_monoxide@80		130	48	0	0	biomass		环保纪元水煤气提供活化热量，减少外部用电，分离少量未耗尽的一氧化碳。	1
 spodumene_milling	slow_mill	chera:spodumene@1		chera:spodumene_concentrate@1			180	28	0	0	specialty		一块锂辉石矿磨成一份精矿。锂盐和金属锂从同一批精矿分流。	0
 spodumene_activation	pyrolyzer	chera:spodumene_concentrate@1		chera:activated_spodumene@1			180	112	0	0	specialty		加热改变锂辉石的晶体结构，使后续浸取更容易。	0
 lithium_leaching	dissolver	chera:activated_spodumene@1	mhera:sulfuric_acid@300	chera:aluminosilicate_slag@1	chera:lithium_leachate@500		180	96	0	0	specialty		将活化矿物中的锂转入硫酸盐溶液。留下的铝硅渣可磨成建材填料。	0
 lithium_filtration	filter		chera:lithium_leachate@500	chera:spent_tailings@1	chera:purified_lithium_liquor@400		100	48	0	0	specialty		滤去悬浮的脉石，含锂的硫酸盐留在滤液中。	0
 lithium_precipitation	dissolver	chera:soda_ash@1	chera:purified_lithium_liquor@400	chera:lithium_carbonate@1	chera:sodium_sulfate_liquor@300		120	64	0	0	specialty	Li₂SO₄ + Na₂CO₃ → Li₂CO₃↓ + Na₂SO₄	纯碱使碳酸锂析出。做电池时把碳酸锂留给正极和电芯辅料，母液送去结晶。	0
-aluminosilicate_milling	slow_mill	chera:aluminosilicate_slag@1		chera:spent_tailings@1			80	16	0	0	specialty		磨细的铝硅渣可作沥青和管片的填料，不能再提取锂。	0
+aluminosilicate_milling	slow_mill	chera:aluminosilicate_slag@1		chera:spent_tailings@1			80	16	0	0	specialty		磨细后的铝硅渣可作沥青混合料和盾构管片填料，不能再提取锂。	0
 lithium_chlorination	catalytic_pool	chera:lithium_carbonate@1	mhera:hydrochloric_acid@300		chera:lithium_chloride_solution@400,chera:carbon_dioxide@100		140	112	1	1	specialty	Li₂CO₃ + 2HCl → 2LiCl + H₂O + CO₂↑	需要金属锂时才把碳酸锂转为氯化锂。此处消耗的锂盐不能再用于正极。	0
 lithium_crystallization	crystallizer		chera:lithium_chloride_solution@400	chera:hydrated_lithium_chloride@1	minecraft:water@200		120	64	0	0	specialty		蒸发部分水后得到仍含结晶水的锂盐。剩余水分在下一步除去。	0
 lithium_drying	pyrolyzer	chera:hydrated_lithium_chloride@1		chera:dry_lithium_charge@1	minecraft:water@50		120	96	0	0	specialty		游戏将盐的精制和脱水合为一批。熔融电解池只接收无水炉料。	0
@@ -251,11 +251,11 @@ zinc_leaching	dissolver	chera:zinc_calcine@1	mhera:hydrochloric_acid@600	chera:s
 zinc_filtration	filter		chera:zinc_leachate@700	chera:spent_tailings@1	chera:purified_zinc_liquor@600		100	48	0	0	specialty		进一步滤去细颗粒，锌留在氯化物溶液里。	0
 zinc_crystallization	crystallizer		chera:purified_zinc_liquor@600	chera:hydrated_zinc_salt@1	minecraft:water@350		120	64	0	0	specialty		先回收大部分水，水合锌盐还要经过脱水工序。	0
 zinc_drying	pyrolyzer	chera:hydrated_zinc_salt@1		chera:dry_zinc_charge@1	minecraft:water@50		120	96	0	0	specialty		游戏将精制和脱水合并，氯化锌溶液不能直接进入熔融电解池。	0
-zinc_electrolysis	molten_electrolyzer	chera:dry_zinc_charge@1	chera:molten_flux@500	chera:zinc_ingot@4	mhera:chlorine@200,chera:molten_flux@400		240	224	0	0	specialty	ZnCl₂ → Zn + Cl₂↑	电解熔融的锌盐，收集四锭锌和氯气。每批回收四百毫桶熔盐。	0
+zinc_electrolysis	molten_electrolyzer	chera:dry_zinc_charge@1	chera:molten_flux@500	chera:zinc_ingot@4	mhera:chlorine@200,chera:molten_flux@400		240	224	0	0	specialty	ZnCl₂ → Zn + Cl₂↑	电解熔融的锌盐，收集 4 锭锌和氯气，每批回收 400 mB 熔盐。	0
 manganese_cell_filling	dissolver	chera:dry_manganese_pack@1	chera:potassium_hydroxide@100	chera:manganese_cell@2			80	32	0	0	specialty		锌和二氧化锰是电极活性材料。氢氧化钾溶液承担离子传导，一组可封装两枚电芯。	0
 nickel_copper_milling	slow_mill	chera:nickel_copper_sulfide@1		chera:nickel_copper_concentrate@1			180	28	0	0	specialty		混合硫化矿每块只磨成一份专用精矿。铜、镍和伴生品共用这一份矿。	0
 nickel_copper_roasting	pyrolyzer	chera:nickel_copper_concentrate@1	mhera:oxygen@600	chera:nickel_copper_calcine@1	mhera:sulfur_dioxide@400		200	128	0	0	specialty		焙烧将精矿中的部分硫转成二氧化硫。混合精矿的成分不固定，按批次计量。	0
-nickel_copper_leaching	dissolver	chera:nickel_copper_calcine@1	mhera:sulfuric_acid@700	chera:pgm_filter_cake@1	chera:nickel_copper_leachate@1000		180	96	0	0	specialty		镍、铜、钴进入浸出液，铂族成分留在滤饼。两路产物可以分厂处理。	0
+nickel_copper_leaching	dissolver	chera:nickel_copper_calcine@1	mhera:sulfuric_acid@700	chera:pgm_filter_cake@1	chera:nickel_copper_leachate@1000		180	96	0	0	specialty		镍、铜和钴进入浸出液，铂族成分留在滤饼，两路产物可分开处理。	0
 mixed_copper_recovery	catalytic_pool		chera:nickel_copper_leachate@1000,mhera:hydrogen@200	minecraft:copper_ingot@1	chera:nickel_cobalt_liquor@800,mhera:sulfuric_acid@100	chera:copper_catalyst	160	144	2	2	specialty	CuSO₄ + H₂ → Cu + H₂SO₄	方程式表示铜组分的净反应。铜以成锭形式分出，镍、钴留在溶液中。	0
 nickel_cobalt_separation	catalytic_pool		chera:nickel_cobalt_liquor@800,chera:industrial_solvent@100		chera:nickel_rich_liquor@600,chera:cobalt_mother_liquor@200		180	128	1	1	specialty		利用组分在两相中的分配差异分离镍和钴。每批得到一份可继续处理的含钴母液。	0
 nickel_reduction	catalytic_pool		chera:nickel_rich_liquor@600,mhera:hydrogen@600	chera:nickel_ingot@4	mhera:sulfuric_acid@100	chera:iron_catalyst	200	176	2	2	specialty	NiSO₄ + H₂ → Ni + H₂SO₄	方程式表示镍组分的净反应。每批还原四锭镍，回收的酸可送回浸出仓。	0
@@ -263,17 +263,17 @@ cobalt_precipitation	catalytic_pool		chera:cobalt_mother_liquor@200,mhera:sodium
 pgm_recovery	catalytic_pool	chera:pgm_filter_cake@1	minecraft:water@200	chera:pgm_residue@1@10000@1@625,chera:spent_tailings@1			120	112	2	2	specialty		每批滤饼至少分出一份铂族残渣，常规档有 6.25% 的概率多一份。贫化尾渣可铺路。	0
 cobalt_calcination	pyrolyzer	chera:cobalt_precipitate@8		chera:cobalt_oxide@1	minecraft:water@100		180	144	0	0	specialty	Co(OH)₂ → CoO + H₂O	以氢氧化钴分解示意。八份沉淀合为一份三元正极所需的氧化物原料。	0
 iridium_concentration	catalytic_pool	chera:pgm_residue@32	chera:industrial_solvent@200	chera:iridium_charge@1,chera:spent_tailings@1		chera:advanced_metal_catalyst	220	176	2	2	specialty		三十二份铂族残渣富集成一份含铱炉料。这里按固定数量收料，余料留给下一批。	0
-iridium_refining	molten_electrolyzer	chera:iridium_charge@1	chera:molten_flux@500	mhera:iridium_shard@1	chera:molten_flux@400		260	256	0	0	specialty		一份专用炉料固定回收一枚机电纪元铱碎片，另回收四百毫桶熔盐。通用矿渣不能代替炉料。	0
-lfp_precursor	catalytic_pool	mhera:iron_dust@2,chera:lithium_carbonate@1	chera:phosphoric_acid@250	chera:lfp_precursor@1	chera:carbon_dioxide@100		140	112	1	1	specialty		铁粉、碳酸锂和磷酸分别提供铁、锂和磷。前驱体还需烧结才能做成正极。	0
+iridium_refining	molten_electrolyzer	chera:iridium_charge@1	chera:molten_flux@500	mhera:iridium_shard@1	chera:molten_flux@400		260	256	0	0	specialty		1 份专用炉料固定回收 1 枚机电纪元铱碎片，另回收 400 mB 熔盐。通用矿渣不能代替炉料。	0
+lfp_precursor	catalytic_pool	mhera:iron_dust@2,chera:lithium_carbonate@1	chera:phosphoric_acid@250	chera:lfp_precursor@1	chera:carbon_dioxide@100		140	112	1	1	specialty		铁粉、碳酸锂和磷酸分别提供铁、锂与磷，所得前驱体还需烧结才能制成正极。	0
 lfp_sintering	pyrolyzer	chera:lfp_precursor@1		chera:lfp_cathode@2			180	144	0	0	specialty		一份前驱体烧结成两片磷酸铁锂正极，正好供一块电池使用。	0
-nmc_precursor	catalytic_pool	chera:nickel_ingot@1,chera:manganese_ingot@1,chera:cobalt_oxide@1,chera:lithium_carbonate@1	mhera:oxygen@300	chera:nmc_precursor@1	chera:carbon_dioxide@100		200	176	2	2	specialty		镍、锰、钴构成三元材料的过渡金属部分。游戏合并了精制和配料，数量不代表实际晶体组成。	0
+nmc_precursor	catalytic_pool	chera:nickel_ingot@1,chera:manganese_ingot@1,chera:cobalt_oxide@1,chera:lithium_carbonate@1	mhera:oxygen@300	chera:nmc_precursor@1	chera:carbon_dioxide@100		200	176	2	2	specialty		镍、锰和钴构成三元材料的过渡金属部分。精制和配料合并在同一工序中，投料数量不代表实际晶体组成。	0
 nmc_sintering	pyrolyzer	chera:nmc_precursor@1	mhera:oxygen@100	chera:nmc_cathode@2			240	192	0	0	specialty		在供氧条件下烧结，一批得到两片镍锰钴正极，可用于升级磷酸铁锂电池。	0
 lithium_cell_kit	catalytic_pool	chera:lithium_carbonate@1,chera:battery_separator@4	chera:industrial_solvent@200	chera:lithium_cell_kit@4			140	112	1	1	specialty		辅料包合并表示电解质加工和隔膜组装。每批可供四块磷酸铁锂电池。	0
-vanadium_oxidation	catalytic_pool		mhera:sulfur_dioxide@200,mhera:oxygen@100		mhera:sulfur_trioxide@200	chera:vanadium_catalyst	60	144	2	1	inorganic	2SO₂ + O₂ ⇌ 2SO₃	钒系催化剂加快氧化反应，反应平衡不随催化剂改变。三氧化硫送入机电纪元普通池吸收。	0
+vanadium_oxidation	catalytic_pool		mhera:sulfur_dioxide@200,mhera:oxygen@100		mhera:sulfur_trioxide@200	chera:vanadium_catalyst	60	144	2	1	inorganic	2SO₂ + O₂ ⇌ 2SO₃	钒系催化剂加快氧化反应，不改变反应平衡。三氧化硫送入机电纪元普通化学反应池吸收。	0
 sulfate_crystallization	crystallizer		chera:sodium_sulfate_liquor@300	mhera:sodium_sulfate_dust@1	minecraft:water@200		120	64	0	0	inorganic		中和、提锂和提钴留下的母液可合并结晶。三批钴母液处理的副产物刚好够一次结晶。	0
 ferric_etchant	catalytic_pool	chera:iron_oxide@1	mhera:hydrochloric_acid@600		chera:ferric_etchant@800		120	96	1	0	inorganic	Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O	用赤泥或钒钛磁铁矿回收的氧化铁配制蚀刻液。三价铁离子在后续蚀刻中氧化铜。	0
 etchant_copper_recovery	catalytic_pool	mhera:iron_dust@1	chera:spent_etchant@400	mhera:small_copper_dust@2	chera:ferrous_liquor@400		120	96	1	0	inorganic	Fe + CuCl₂ → FeCl₂ + Cu	铁置换出废液中的部分铜。回收的小撮铜粉只能并入精炼材料。	0
-etchant_regeneration	catalytic_pool		chera:ferrous_liquor@400,mhera:chlorine@100		chera:ferric_etchant@300,chera:saline_wastewater@100		140	112	1	1	inorganic	2FeCl₂ + Cl₂ → 2FeCl₃	亚铁离子被氧化。每批废液只能回收三百毫桶蚀刻液，缺额需要另补。	0
+etchant_regeneration	catalytic_pool		chera:ferrous_liquor@400,mhera:chlorine@100		chera:ferric_etchant@300,chera:saline_wastewater@100		140	112	1	1	inorganic	2FeCl₂ + Cl₂ → 2FeCl₃	亚铁离子被氧化。每批废液只能回收 300 mB 蚀刻液，缺额需要另补。	0
 wastewater_treatment	catalytic_pool		chera:saline_wastewater@100,mhera:sodium_hydroxide@50		minecraft:water@50		80	48	0	0	inorganic		将中和、分离与残盐处置合并为一步。回收少量清水，不能从废液中提锂或套取新盐。	0
 pulp_washing	filter		chera:paper_pulp@1000	chera:washed_fiber@4	minecraft:water@600		90	48	0	0	biomass		过滤纸浆收集纤维，四份洗净纸纤维可在机电纪元压缩机压成十二张纸。	0
 pulp_char	pyrolyzer	chera:wood_residue@4		chera:char_dust@1			140	48	0	0	biomass		收集制浆时分出的木质残渣，热解得到一份炭粉，可用于预混高炉炉料。	0

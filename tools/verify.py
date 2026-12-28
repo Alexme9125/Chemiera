@@ -86,6 +86,19 @@ def verify_wiki(files, jar):
             if entry['kind'] == 'machine':
                 item = 'chera:'+entry['id']
                 check(item in docs[item]['item_bindings'], 'Missing machine binding '+item)
+        recipe_cards = {
+            block['item']
+            for doc in docs.values()
+            for section in doc['sections']
+            for block in section['blocks']
+            if block.get('type') == 'recipe'
+        }
+        craft_outputs = {row['output'] for row in table('crafting') if row['output'].startswith('chera:')}
+        craft_outputs.update(('chera:carbon_crushed_charge', 'chera:dry_battery_pack'))
+        for item in sorted(craft_outputs):
+            check(item in docs, f'{lang} missing craftable wiki entry {item}')
+            check(item in docs[item]['item_bindings'], f'{lang} missing craftable binding {item}')
+            check(item in recipe_cards, f'{lang} missing crafting recipe card {item}')
         check(len([k for k in docs if k.startswith('chera:route_')]) == 12, 'Incomplete route list')
         for key in ('steel_ingot','blast_furnace','chemical_reaction_pool','heated_chemical_reaction_pool',
                     'advanced_re_battery','lithium_dust','carbon_plate','fertilizer','centrifuge'):

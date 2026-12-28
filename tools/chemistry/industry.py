@@ -10,10 +10,10 @@ ammonia_synthesis cat 240 240 23 iron_catalyst - nitrogen:400,m.hydrogen:1200 - 
 """)
 
 add("biomass", """
-cane_pyrolysis pyro 160 24 00 - v.sugar_cane:5 - plant_ash:2,v.charcoal wood_vinegar:120 | | 甘蔗受热分出炭和木醋液，后者可精制成乙酸。无机残留物折作草木灰。
+cane_pyrolysis pyro 160 24 00 - v.sugar_cane:5 - plant_ash:2,v.charcoal wood_vinegar:120 | | 甘蔗受热分出炭和木醋液，后者可精制成乙酸。无机残留物计为草木灰。
 kelp_pyrolysis pyro 180 28 00 - v.dried_kelp:6 - plant_ash:3,char_dust wood_vinegar:80 | | 干海带的无机盐含量较高，热解残留物可供钾盐生产。
-biomass_pyrolysis pyro 200 32 00 - m.plant_ball - plant_ash:3,v.charcoal wood_vinegar:250 | | 植物球中的有机成分炭化。收集冷凝液，剩余无机物折作草木灰。
-wood_pyrolysis pyro 180 32 00 - v.oak_log - plant_ash,v.charcoal wood_vinegar:150,coal_tar:60 | | 木焦油按可分馏的焦油合并收集，木醋液单独回收。残留的矿物质折成草木灰。
+biomass_pyrolysis pyro 200 32 00 - m.plant_ball - plant_ash:3,v.charcoal wood_vinegar:250 | | 植物球中的有机成分炭化。收集冷凝液，剩余无机物计为草木灰。
+wood_pyrolysis pyro 180 32 00 - v.oak_log - plant_ash,v.charcoal wood_vinegar:150,coal_tar:60 | | 木焦油按可分馏的焦油合并收集，木醋液单独回收。残留的矿物质计为草木灰。
 charcoal_milling mill 80 16 00 - v.charcoal - char_dust - | | 粉碎木炭，便于压制电极或送入气化工序。
 sugar_carbonization pyro 140 32 00 - v.sugar:6 - char_dust:2 v.water:180 | C12H22O11 → 12C + 11H2O | 蔗糖受热炭化。方程式只表示完全脱水的极限情形，实际还会形成多种有机物。
 char_activation pyro 200 64 00 - char_residue:2 m.steam:400 activated_carbon carbon_monoxide:100,m.hydrogen:100 | C + H2O → CO + H2 | 水蒸气在高温下消耗部分炭，留下多孔骨架。活性炭可作催化剂载体。
@@ -29,7 +29,7 @@ ash_filtration filter 80 16 00 - - ash_slurry:500 char_residue potash_liquor:450
 potash_crystallization evap 120 32 00 - - potash_liquor:450 potash:2 v.water:350 | | 蒸去水分，得到以碳酸钾为主的钾盐。冷凝水可送回浸取。
 limestone_calcination pyro 160 36 00 - limestone - quicklime carbon_dioxide:200 | CaCO3 → CaO + CO2↑ | 石灰石受热分解。生石灰可制石灰乳，二氧化碳可送去制碱。
 lime_slaking mix 80 16 00 - quicklime v.water:500 - calcium_hydroxide:500 | CaO + H2O → Ca(OH)2 | 生石灰与水放热反应。氢氧化钙微溶，过量固体分散在水中形成石灰乳。
-potash_causticization mix 120 32 00 - potash calcium_hydroxide:500 chalk potassium_hydroxide:400 | K2CO3 + Ca(OH)2 → 2KOH + CaCO3↓ | 碳酸钙沉淀使苛化反应得以进行，溶解仓分出沉淀，保留钾碱液。
+potash_causticization mix 120 32 00 - potash calcium_hydroxide:500 chalk potassium_hydroxide:400 | K2CO3 + Ca(OH)2 → 2KOH + CaCO3↓ | 碳酸钙沉淀促使苛化反应继续进行，搅拌溶解仓分出沉淀，保留氢氧化钾溶液。
 potassium_chloride_solution mix 100 36 00 - potash m.hydrochloric_acid:300 - potassium_brine:400 | K2CO3 + 2HCl → 2KCl + H2O + CO2↑ | 酸与碳酸盐反应生成盐、水和二氧化碳。气体在仓内处理，保留氯化钾溶液。
 potassium_chloride_crystals evap 120 32 00 - - potassium_brine:400 potassium_chloride:2 v.water:180 | | 蒸发浓缩，回收可用于钾肥的氯化钾晶体。
 sulfate_of_potash cat 100 48 00 - - potassium_hydroxide:400,m.sulfuric_acid:200 potassium_sulfate v.water:200 | 2KOH + H2SO4 → K2SO4 + 2H2O | 完全中和后浓缩取盐。硫酸钾可配肥，也可提供制取明矾所需的钾离子。
@@ -41,7 +41,7 @@ mirabilite_dehydration pyro 100 32 00 - mirabilite - m.sodium_sulfate_dust v.wat
 chalk_dissolution mix 80 24 00 - chalk m.hydrochloric_acid:200 - calcium_brine:300 | CaCO3 + 2HCl → CaCl2 + H2O + CO2↑ | 回收苛化沉淀中的钙。气体在仓内处理，氯化钙溶液可用于除杂。
 brine_drying evap 120 48 00 - - calcium_brine:300 calcium_chloride v.water:160 | | 回收氯化钙，供复合干燥剂和熔盐配料使用。
 carbonate_softening mix 80 24 00 - soda_ash calcium_brine:300 chalk m.sodium_chloride_solution:180 | CaCl2 + Na2CO3 → CaCO3↓ + 2NaCl | 让钙离子以碳酸钙析出。余下的氯化钠溶液能送入机电纪元电解机。
-potash_recovery cat 100 48 00 - - potassium_hydroxide:400,carbon_dioxide:200 potash v.water:150 | 2KOH + CO2 → K2CO3 + H2O | 让剩余钾碱液吸收少量二氧化碳，浓缩后取回钾盐。
+potash_recovery cat 100 48 00 - - potassium_hydroxide:400,carbon_dioxide:200 potash v.water:150 | 2KOH + CO2 → K2CO3 + H2O | 让剩余氢氧化钾溶液吸收少量二氧化碳，浓缩后取回碳酸钾。
 """)
 
 add("inorganic", """
@@ -56,9 +56,9 @@ sulfite_oxidation cat 120 64 00 - calcium_sulfite:2 m.oxygen:200,v.water:400 - g
 gypsum_exchange mix 100 32 00 - m.sodium_sulfate_dust calcium_brine:300 m.gypsum_dust m.sodium_chloride_solution:200 | Na2SO4 + CaCl2 → CaSO4↓ + 2NaCl | 在浓溶液中，微溶的硫酸钙可以析出。滤液仍可供电解。
 barite_conversion cat 220 160 30 - barite_powder,soda_ash - barium_carbonate,m.sodium_sulfate_dust - | BaSO4 + Na2CO3 → BaCO3 + Na2SO4 | 以高温熔融转化和后续水洗为一批，分出碳酸钡和可溶的硫酸钠。
 barium_calcination pyro 240 200 00 - barium_carbonate - barium_oxide carbon_dioxide:200 | BaCO3 → BaO + CO2↑ | 高温分解碳酸钡，分离气体。封闭槽内的氧化钡用于制碱。
-barium_hydration mix 100 48 00 - barium_oxide v.water:500 - barium_hydroxide:500 | BaO + H2O → Ba(OH)2 | 碱性氧化物与水化合，制得可溶钡碱。
+barium_hydration mix 100 48 00 - barium_oxide v.water:500 - barium_hydroxide:500 | BaO + H2O → Ba(OH)2 | 碱性氧化物与水化合，制得可溶的氢氧化钡溶液。
 barium_sulfate_precipitation mix 120 56 00 - m.sodium_sulfate_dust barium_hydroxide:500 barium_sulfate m.sodium_hydroxide:300 | Na2SO4 + Ba(OH)2 → BaSO4↓ + 2NaOH | 钡离子与硫酸根结合生成难溶沉淀。回收沉淀供钻井用，碱液回到铝土矿线。
-barium_neutralization cat 90 48 00 - - barium_hydroxide:500,m.sulfuric_acid:200 barium_sulfate v.water:300 | Ba(OH)2 + H2SO4 → BaSO4↓ + 2H2O | 中和与沉淀同时发生。将过量钡碱以稳定硫酸盐形式回收。
+barium_neutralization cat 90 48 00 - - barium_hydroxide:500,m.sulfuric_acid:200 barium_sulfate v.water:300 | Ba(OH)2 + H2SO4 → BaSO4↓ + 2H2O | 中和与沉淀同时发生，将过量氢氧化钡溶液以稳定的硫酸钡形式回收。
 silicate_gelation cat 120 64 00 - - m.sodium_silicate_solution:500,m.hydrochloric_acid:200 silica_gel:2 m.sodium_chloride_solution:200 | Na2SiO3 + 2HCl → H2SiO3↓ + 2NaCl | 酸化硅酸钠，以硅酸简式表示水合凝胶。干燥所得多孔材料可作催化剂载体。
 soda_glass pyro 160 96 00 - v.sand:3 soda_solution:400 v.glass:5 carbon_dioxide:200 | Na2CO3 + SiO2 → Na2SiO3 + CO2↑ | 式中只列纯碱与二氧化硅的反应。过量石英和其他组分形成玻璃。
 """)
@@ -90,8 +90,8 @@ aluminium_chloride mix 120 64 00 - aluminium_hydroxide m.hydrochloric_acid:300 a
 aluminium_sulfate mix 140 72 00 - aluminium_hydroxide:2 m.sulfuric_acid:300 - alum_liquor:500 | 2Al(OH)3 + 3H2SO4 → Al2(SO4)3 + 6H2O | 硫酸铝溶液可配制明矾，或用氨水回收铝。
 alum_crystals cold 100 56 00 - potassium_sulfate alum_liquor:500 alum:2 - | Al2(SO4)3 + K2SO4 + 24H2O → 2KAl(SO4)2·12H2O | 含钾盐与铝盐的溶液冷却后析出复盐晶体，结晶水来自溶液。
 aluminium_recovery cat 110 64 00 - - alum_liquor:500,aqueous_ammonia:1500 aluminium_hydroxide:2,ammonium_sulfate:2 - | Al2(SO4)3 + 6NH3 + 6H2O → 2Al(OH)3↓ + 3(NH4)2SO4 | 氨水足以沉淀氢氧化铝，过量氨水不能像强碱那样重新溶解沉淀。
-red_mud_washing mix 100 48 00 - red_mud:4 v.water:500 iron_oxide v.water:200 | | 赤泥经洗涤、分选得到富铁部分。仅回收伴生铁，无第二次判镓机会。
-aluminium_redissolution mix 100 80 00 - aluminium_hydroxide:2 m.sodium_hydroxide:500 - sodium_aluminate:500 | Al(OH)3 + NaOH → Na[Al(OH)4] | 加入强碱可使氢氧化铝再溶解。回收液已脱镓，不能再次提镓。
+red_mud_washing mix 100 48 00 - red_mud:4 v.water:500 iron_oxide v.water:200 | | 赤泥经洗涤和分选得到富铁部分。此步只回收伴生铁，不会再次判定伴生镓。
+aluminium_redissolution mix 100 80 00 - aluminium_hydroxide:2 m.sodium_hydroxide:500 - sodium_aluminate:500 | Al(OH)3 + NaOH → Na[Al(OH)4] | 加入强碱可使氢氧化铝重新溶解。回收液中已不含镓，不能再次提取镓。
 chloride_hydrolysis cat 100 64 00 - aluminium_chloride m.sodium_hydroxide:300 aluminium_hydroxide m.sodium_chloride_solution:200 | AlCl3 + 3NaOH → Al(OH)3↓ + 3NaCl | 氢氧化钠适量时铝盐沉淀，过量则会重新溶解。分离盐水后送回电解。
 """)
 
@@ -114,7 +114,7 @@ iron_leaching mix 180 88 00 - fine_iron_ore m.hydrochloric_acid:600 iron_tailing
 iron_refining cat 140 96 00 - - iron_leachate:1000,m.sodium_hydroxide:600 iron_hydroxide:4 iron_mother_liquor:200,m.sodium_chloride_solution:300 | FeCl3 + 3NaOH → Fe(OH)3↓ + 3NaCl | 分批加碱沉淀四份铁。母液仍含铁离子，分出的盐水可电解。
 iron_liquor_recovery cat 100 96 00 - - iron_mother_liquor:200,aqueous_ammonia:300 iron_hydroxide v.water:100 | FeCl3 + 3NH3 + 3H2O → Fe(OH)3↓ + 3NH4Cl | 氨水沉淀余下的铁。铵盐留在处理过的废液中，只回收少量冷凝水。
 iron_reduction pyro 120 96 00 - iron_hydroxide m.hydrogen:150 v.iron_ingot v.water:100 | 2Fe(OH)3 + 3H2 → 2Fe + 6H2O | 先脱水再用氢还原，冷凝水返回电解机。这是两步的总反应。
-iron_tail_recovery cat 160 176 20 advanced_metal_catalyst iron_tailings m.hydrogen:250 v.iron_ingot,spent_tailings v.water:100 | Fe2O3 + 3H2 → 2Fe + 3H2O | 尾矿还原回收最后一份铁。把无金属价值的贫渣分开。
+iron_tail_recovery cat 160 176 20 advanced_metal_catalyst iron_tailings m.hydrogen:250 v.iron_ingot,spent_tailings v.water:100 | Fe2O3 + 3H2 → 2Fe + 3H2O | 尾矿还原回收最后一份铁，同时分离出贫化尾渣。
 gold_leaching mix 180 96 00 - fine_gold_ore v.water:1000 gold_tailings gold_leachate:1000 | | 金以微细颗粒分散在矿浆中。重选先分出易富集部分，难选矿物留在尾矿中。
 gold_refining filter 180 96 00 - - gold_leachate:1000 gold_grains:4 gold_mother_liquor:600 | | 细筛截留较粗的金粒，细小金粒仍留在洗选余液中。
 gold_liquor_recovery mix 120 64 00 - alum gold_mother_liquor:600 gold_grains v.water:400 | | 明矾水解形成胶体，使细小颗粒聚集。沉降后收回余液中的金。
@@ -129,7 +129,7 @@ lead_leaching mix 180 96 00 - fine_lead_ore nitric_acid:500 lead_tailings lead_l
 lead_refining mix 160 80 00 - soda_ash:2 lead_leachate:1000 lead_carbonate:4 lead_mother_liquor:200 | Pb(NO3)2 + Na2CO3 → PbCO3↓ + 2NaNO3 | 碳酸根使铅离子沉淀。分离四份沉淀，母液继续精炼。
 lead_liquor_recovery mix 100 64 00 - potash lead_mother_liquor:200 lead_carbonate v.water:50 | Pb(NO3)2 + K2CO3 → PbCO3↓ + 2KNO3 | 用钾盐沉淀残余的铅。含杂质的盐液由设备内部处理，只收冷凝水。
 lead_reduction pyro 140 96 00 - lead_carbonate m.hydrogen:150 m.lead_ingot carbon_dioxide:100,v.water:80 | PbCO3 + H2 → Pb + CO2 + H2O | 碳酸铅先受热分解，氧化物再被氢还原。式中合并这两步。
-lead_tail_recovery cat 160 176 20 advanced_metal_catalyst lead_tailings carbon_monoxide:200 m.lead_ingot,spent_tailings carbon_dioxide:150 | PbO + CO → Pb + CO2 | 还原尾矿中残留的氧化铅，剩余贫渣送往封闭建材工序。
+lead_tail_recovery cat 160 176 20 advanced_metal_catalyst lead_tailings carbon_monoxide:200 m.lead_ingot,spent_tailings carbon_dioxide:150 | PbO + CO → Pb + CO2 | 还原尾矿中残留的氧化铅，剩余贫化尾渣可用于制作建筑材料。
 copper_culture_leaching cat 120 80 00 - fine_copper_ore m.sulfuric_acid:400,e.culture_medium:100 copper_tailings copper_leachate:1000 | | 环保纪元的培养液辅助浸取，节省三分之一硫酸。铜总量和后续回收路线不变。
 iron_gas_reduction cat 90 80 20 - iron_hydroxide e.water_gas:150 v.iron_ingot carbon_dioxide:60,v.water:60 | | 环保纪元的水煤气同时提供一氧化碳和氢。减少单独制氢的耗电，铁产量不变。
 """)
@@ -193,7 +193,7 @@ culture_ethanol cat 120 40 00 - glucose:2 e.culture_medium:80,v.water:200 - m.et
 oil_hydrolysis cat 160 96 22 - - vegetable_oil:300,v.water:200 - fatty_acid:240,glycerol_solution:150 | C57H104O6 + 3H2O ⇌ 3C18H34O2 + C3H8O3 | 用三油酸甘油酯代表植物油。酯键水解生成脂肪酸与甘油，分为两相收集。
 saponification cat 120 80 10 - - vegetable_oil:300,m.sodium_hydroxide:200 soap:4 glycerol_solution:150 | C57H104O6 + 3NaOH → 3C18H33O2Na + C3H8O3 | 植物油在碱性溶液中水解。脂肪酸钠可配制驱油剂，甘油分流回收。
 soap_recovery cat 80 48 00 - - fatty_acid:200,m.sodium_hydroxide:120 soap:3 v.water:60 | C18H34O2 + NaOH → C18H33O2Na + H2O | 脂肪酸中和也能制皂。这里没有甘油骨架，因而不副产甘油。
-biodiesel_ethanol cat 160 96 11 - - vegetable_oil:300,m.ethanol:150,potassium_hydroxide:20 - biodiesel:360,glycerol_solution:150 | C57H104O6 + 3C2H5OH ⇌ 3C20H38O2 + C3H8O3 | 乙醇与植物油酯交换，产物以油酸乙酯为例。少量钾碱用于补充碱性催化体系。
+biodiesel_ethanol cat 160 96 11 - - vegetable_oil:300,m.ethanol:150,potassium_hydroxide:20 - biodiesel:360,glycerol_solution:150 | C57H104O6 + 3C2H5OH ⇌ 3C20H38O2 + C3H8O3 | 乙醇与植物油发生酯交换，产物以油酸乙酯为例，另补少量氢氧化钾溶液维持碱性催化条件。
 biodiesel_methanol cat 120 96 11 - - vegetable_oil:300,methanol:100,m.sodium_hydroxide:20 - biodiesel:330,glycerol_solution:150 | C57H104O6 + 3CH3OH ⇌ 3C19H36O2 + C3H8O3 | 甲醇代替乙醇，生成的甲酯与乙酯按同一种生物柴油储运。
 glycerol_distillation still 100 80 00 - - glycerol_solution:150 - glycerol:80,v.water:50 | | 减压精制甘油，回收少量水。甘油可作银浆分散剂或酯类原料。
 ester_lubricant cat 140 112 11 acid_catalyst - fatty_acid:240,glycerol:80 - ester_oil:260,v.water:80 | 3C18H34O2 + C3H8O3 ⇌ C57H104O6 + 3H2O | 甘油含三个羟基，可与脂肪酸形成三酯。分水后精制为润滑基础油。
@@ -233,7 +233,7 @@ alkene_elimination cat 120 96 10 - - ethyl_chloride:150,potassium_hydroxide:150,
 ethanol_oxidation cat 110 88 10 copper_catalyst - m.ethanol:200,m.oxygen:100 - acetaldehyde:170,v.water:90 | 2C2H5OH + O2 → 2CH3CHO + 2H2O | 伯醇在铜催化下部分氧化为醛。分出乙醛可继续制酸。
 aldehyde_oxidation cat 100 72 10 oxide_catalyst - acetaldehyde:170,m.oxygen:90 - acetic_acid:170 | 2CH3CHO + O2 → 2CH3COOH | 醛基容易继续氧化为羧基。乙酸可用于制酯。
 ethyl_acetate cat 140 96 11 acid_catalyst - acetic_acid:200,m.ethanol:200 - ethanoate:280,v.water:100 | CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O | 羧酸与醇可逆酯化。分水有利于酯的生成，回收的乙酸乙酯供清洗催化剂。
-ester_hydrolysis cat 120 96 10 acid_catalyst - ethanoate:280,v.water:200 - acetic_acid:130,m.ethanol:130 | CH3COOC2H5 + H2O ⇌ CH3COOH + C2H5OH | 酸性条件下酯的水解是酯化的逆过程。盈余溶剂可转回酸和醇。
+ester_hydrolysis cat 120 96 10 acid_catalyst - ethanoate:280,v.water:200 - acetic_acid:130,m.ethanol:130 | CH3COOC2H5 + H2O ⇌ CH3COOH + C2H5OH | 酸性条件下酯水解是酯化的逆过程，盈余溶剂可转回酸和醇。
 propylene_hydration cat 120 96 22 acid_catalyst - propylene:200,m.steam:160 - isopropanol:170 | CH3CH=CH2 + H2O ⇌ CH3CH(OH)CH3 | 丙烯加成时羟基主要连接在中间的碳原子上，生成仲醇。
 isopropanol_oxidation cat 100 96 10 copper_catalyst - isopropanol:170,m.oxygen:90 - acetone:150,v.water:80 | 2CH3CH(OH)CH3 + O2 → 2CH3COCH3 + 2H2O | 仲醇氧化得到酮。丙酮和乙酸乙酯可以调配清洗溶剂。
 solvent_blend cat 60 48 00 - - acetone:150,ethanoate:100 - industrial_solvent:250 | | 调合两种溶剂，供树脂浸渍和脱脂。混合过程不改变分子结构。
@@ -273,7 +273,7 @@ phenolic_lamination press 180 128 00 - phenolic_sheet - composite_plate:2 - | | 
 # routes above. Each line changes the cost, coproduct or available operation.
 add("nitrogen", """
 granulated_fertilizer cat 160 112 10 - nitrogen_fertilizer,phosphate_fertilizer,potash_fertilizer,press_cake,chalk,m.gypsum_dust v.water:250 compound_fertilizer:7 v.water:80 | | 六格物料一起造粒，油粕和钙盐作有机质与矿物辅料。增加辅料能提高复合肥产量。
-culture_granulation cat 120 88 10 - nitrogen_fertilizer,phosphate_fertilizer,potash_fertilizer,press_cake,chalk,m.gypsum_dust e.culture_medium:100 compound_fertilizer:8 - | | 环保纪元培养液帮助处理油粕。用同样的六种固料，单批多得一份复合肥。
+culture_granulation cat 120 88 10 - nitrogen_fertilizer,phosphate_fertilizer,potash_fertilizer,press_cake,chalk,m.gypsum_dust e.culture_medium:100 compound_fertilizer:8 - | | 环保纪元培养液帮助处理油粕。投入同样的六种固体原料，单批可多得一份复合肥。
 """)
 add("specialty", """
 alloy_sorting cat 200 192 21 advanced_metal_catalyst titanomagnetite,rare_earth_ore,pyrolusite,argentite,apatite_ore,char_dust m.oxygen:400,v.water:750 iron_oxide,rare_earth_concentrate:2,pyrolusite_powder:2,silver_concentrate:2,phosphate_rock,vanadium_oxide titanium_slurry:500,gypsum_slurry:150 | | 多矿联合选别将焙烧、重选和水洗合并。六个托盘分收不同精矿，牺牲部分伴生物以减少分设产线。
@@ -288,7 +288,7 @@ oil_cake_digestion mix 110 48 00 - press_cake:2 e.culture_medium:200 m.fertilize
 solvent_recovery cat 80 64 00 - resin_fabric industrial_solvent:100,e.culture_medium:100 resin_prepreg industrial_solvent:40 | | 在预浸后利用培养液中的水相辅助分层，另行回收一部分溶剂。环保纪元提供培养液。
 """)
 add("mineral", """
-tailings_binding cat 110 64 10 - spent_tailings:3,pitch,v.gravel e.culture_medium:120 asphalt_mix:20 - | | 用培养液湿法制粒，回收三份贫化尾渣作为路面骨料。只增加路料，不再产出金属。
+tailings_binding cat 110 64 10 - spent_tailings:3,pitch,v.gravel e.culture_medium:120 asphalt_mix:20 - | | 用培养液湿法制粒，将三份贫化尾渣制成沥青混合料。此工序只产出沥青混合料，不再回收金属。
 """)
 add("biomass", """
 waste_heat_activation pyro 130 48 00 - char_residue:2 e.water_gas:200 activated_carbon carbon_monoxide:80 | | 环保纪元水煤气提供活化热量，减少外部用电，分离少量未耗尽的一氧化碳。
