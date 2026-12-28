@@ -13,6 +13,7 @@ TOPICS = {
     'ores': ('lithium copper gold iridium tailings quartz sulfur', '选矿与伴生回收', 'Ore processing and byproducts', 'chera:lithium_carbonate'),
     'cells': ('battery', '一次性电池与充电电池', 'Batteries', 'mhera:advanced_re_battery'),
     'materials': ('fiber rubber etching', '碳板、橡胶与电路板', 'Carbon, rubber and circuits', 'chera:etched_board'),
+    'electronics': ('', '从焊接到集成电路', 'From soldering to integrated circuits', 'chera:pending_board'),
     'farm': ('phosphate ferment sugar char pulp', '肥料、发酵与造纸', 'Fertilizer, fermentation and paper', 'chera:paper_pulp_bucket'),
     'chemistry': ('building gypsum glass crystal iodine cooling isotope', '建材、盐类与重水', 'Construction materials, salts and heavy water', 'chera:gypsum_slurry_bucket'),
     'gas': ('biogas methane syngas coke', '煤与燃气', 'Coal and fuel gases', 'chera:syngas_bucket'),
@@ -293,6 +294,26 @@ def organics(book):
     book.page('steam', 'gas')['overview'][1] = paragraph(t('蒸汽动能发生机装有蒸汽涡轮时，每刻消耗 100 mB 蒸汽，输出 200 KU/t，每十周期副产 1 mB 蒸馏水。冷凝机每 1,000 mB 蒸汽回收 1 mB 蒸馏水。将蒸汽与甲烷送入催化反应池可§<link;chera:process_methane_reforming#overview;制取氢气>。', 'With a turbine, the steam kinetic generator uses 100 mB of steam per tick for 200 KU/t and one mB of distilled water per ten cycles. A condenser recovers 1 mB of distilled water per 1,000 mB of steam. §<link;chera:process_methane_reforming#overview;Reform methane> with steam to produce hydrogen.'))
 
 
+def electronics(book):
+    t=book.t
+    page=book.page('advanced_circuit','electronics',t(
+        '用待焊板与分立元件焊接高级电路板，也可直接在普通电路板上装配晶体管。',
+        'Solder an unfinished board with discrete parts or fit transistors to a basic circuit.'))
+    page['overview'][:]=[
+        paragraph(t('先在工作台合成§<item;chera:pending_board>。用§<link;chera:electronic_workbench#overview;电子工作台>装上两个电阻、两个电容与四份焊锡丝。锗或硅晶体管投产后，也可直接使用普通电路板批量装配。','Craft an §<item;chera:pending_board>. At the §<link;chera:electronic_workbench#overview;electronics workbench>, add two resistors, two capacitors and four solder wires. Germanium and silicon transistors enable batch assembly from basic circuits.')),
+        recipe('chera:pending_board',t('待焊板配方','Unfinished board recipes')),
+        recipe('mhera:advanced_circuit',t('装配与用途','Assembly and uses'))]
+    for key,part,zh,en in (
+        ('mfsu','integrated_board','准备一块集成主控板，配合六枚兰波顿水晶、MFE 与高级机械外壳升级。','Combine a controller with six Lapotron Crystals, an MFE and an advanced machine casing.'),
+        ('replicator','replication_module','两块运算模块分别装有逻辑和存储芯片。液态 UU 仍可复制传统电路板，集成主控板与芯片需要自行制造。','Each module has a logic and a memory chip. Liquid UU can replicate traditional circuit boards. Integrated boards and chips require manufacturing.'),
+        ('quantum_helmet','signal_chip','两枚信号处理芯片负责头盔感知。','Fit two signal processing chips for helmet sensors.'),
+        ('quantum_chestplate','powered_plate','先用电源管理芯片和高级合金板制作两块供电合金板。','Prepare two powered alloy plates with power management chips.'),
+        ('quantum_leggings','logic_chip','在两份荧石粉之间安装逻辑芯片。','Mount a logic chip between the glowstone dust.'),
+        ('quantum_boots','power_chip','电源管理芯片安装在兰波顿水晶下方。','Fit a power management chip below the Lapotron Crystal.')):
+        if book.has(key):
+            book.page(key,'electronics')['overview'].append(paragraph(t(zh,en)+' §<item;chera:'+part+'>'))
+
+
 def generate(version, write):
     loader = 'forge' if version in ('1.19.2', '1.20.1') else 'neoforge'
     default = ROOT / '.mhera-libs' / f'mhera-{loader}-{version}-4.1.0.jar'
@@ -313,6 +334,6 @@ def generate(version, write):
                             if block.get('type') == 'paragraph':
                                 block['text'] = block['text'].replace('mhera:lead_acid_battery#overview', 'chera:route_cells#overview')
             write('assets/chera/era_wiki/entries/' + lang + '/machinera_changes', article)
-            for section in (furnaces, pools, ores, equipment, chemistry, organics):
+            for section in (furnaces, pools, ores, equipment, chemistry, organics, electronics):
                 section(book)
             book.output(write)

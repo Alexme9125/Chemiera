@@ -32,6 +32,22 @@ public final class Instruments {
 
     /** Reports an unavailable lane, or moves exactly the amount accepted by both sides. */
     public static boolean interact(ProcessNode node, Player player, InteractionHand hand) {
+        if (WorkshopControl.interact(node, player, hand)) return true;
+        ItemStack held = player.getItemInHand(hand);
+        boolean probe = held.is(Chemiera.item("mine_probe"));
+        boolean blueprint = held.is(Chemiera.item("plant_blueprint"));
+        if (node.mining != null || probe || blueprint) {
+            if (player instanceof ServerPlayer p
+                    && node.getLevel() instanceof ServerLevel level
+                    && node.stillValid(p)
+                    && MachineAccess.mayConfigure(node, p)) {
+                if (blueprint) WorkshopPlans.use(node, level, p, held);
+                else if (node.mining != null) node.mining.bind(level, p, probe);
+                else if (probe) Mining.report(level, node.getBlockPos(), p);
+            }
+            if (probe || blueprint) return true;
+        }
+        if (Electronics.use(node, player, hand)) return true;
         if (MachineRules.program(node, player, hand)) return true;
         var stack = player.getItemInHand(hand);
         boolean meter = stack.is(Chemiera.item("pipette"));
@@ -45,6 +61,13 @@ public final class Instruments {
         if (meter) transfer(node, p, stack);
         else assemble(node, level, p);
         return true;
+    }
+
+    /** Standalone core survey and blueprint mode selection for both branches of the item API. */
+    public static void engineeringTool(
+            ServerPlayer p, ServerLevel level, String id, ItemStack tool) {
+        if (id.equals("mine_probe")) Mining.report(level, p.blockPosition(), p);
+        else WorkshopPlans.mode(p, tool);
     }
 
     private static void transfer(ProcessNode node, ServerPlayer p, ItemStack stack) {

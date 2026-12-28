@@ -4,6 +4,7 @@ import com.chemiera.chera.data.Catalog;
 import com.chemiera.chera.data.Catalog.Part;
 import com.chemiera.chera.data.Catalog.Process;
 import com.chemiera.chera.data.LegacyMaterials;
+import com.chemiera.chera.machine.Fabrication;
 import com.chemiera.chera.machine.MachineLayout;
 import com.chemiera.chera.sync.ProcessWire;
 import java.util.*;
@@ -30,7 +31,8 @@ public final class ChemieraApi {
                     "oils",
                     "petroleum",
                     "organic",
-                    "polymer");
+                    "polymer",
+                    "electronics");
 
     private static final Pattern NAMESPACE = Pattern.compile("[a-z0-9_.-]+");
     private static final Pattern ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
@@ -82,6 +84,7 @@ public final class ChemieraApi {
         if (!id.equals(p.id())
                 || !GROUPS.contains(p.group())
                 || MachineLayout.FIELD_EQUIPMENT.contains(p.machine())
+                || !validProgram(p.machine(), id)
                 || p.ticks() > 1_000_000
                 || p.fe() > 1_000_000
                 || p.equation().length() > 512
@@ -100,6 +103,30 @@ public final class ChemieraApi {
         if (!p.catalyst().isEmpty()) material(p.catalyst(), id);
         for (var lane : List.of(p.itemsIn(), p.itemsOut(), p.fluidsIn(), p.fluidsOut()))
             for (Part part : lane) material(part.id(), id);
+    }
+
+    // Some blocks use their own tick loop. Drawing-based assembly needs a persistent,
+    // known design slot: an arbitrary process ID must never silently skip hand soldering.
+    private static boolean validProgram(String machine, String id) {
+        return switch (machine) {
+            case "workshop_controller",
+                    "field_meter",
+                    "power_cabinet",
+                    "metering_valve",
+                    "service_station",
+                    "cleanroom_controller",
+                    "smart_miner" ->
+                    false;
+            case "electronic_workbench", "soldering_machine", "smart_assembler" ->
+                    (machine.equals("electronic_workbench")
+                                    && id.startsWith("prototype_")
+                                    && Fabrication.CHIPS.contains(
+                                            id.substring("prototype_".length())))
+                            || (id.startsWith(machine + "_")
+                                    && Fabrication.DRAWINGS.contains(
+                                            id.substring(machine.length() + 1)));
+            default -> true;
+        };
     }
 
     private static void material(String value, String id) {

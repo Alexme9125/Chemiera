@@ -106,7 +106,10 @@ def add(group, raw):
                 require(ENTRIES[cat][1] == "catalyst", cat)
             catalyst = full(cat) if cat != "-" else ""
             sig = (machine, *[tuple(sorted(s.split(","))) for s in lanes[:2]], catalyst)
-            require(sig not in SIGS, ("Ambiguous inputs", key, SIGS.get(sig)))
+            # Only these two still programs deliberately share inputs. Their declaration
+            # order gives the fast program precedence when no process is selected.
+            conditioning = (SIGS.get(sig), key) == ("water_gas_quick", "water_gas_recovery")
+            require(sig not in SIGS or conditioning, ("Ambiguous inputs", key, SIGS.get(sig)))
             SIGS[sig] = key
             raw_equation = equation
             equation = check(equation)

@@ -78,6 +78,8 @@ final class FluidBank {
     int insert(int lane, String incoming, int amount, boolean commit) {
         if (amount <= 0 || !accepts(lane, incoming)) return 0;
         int n = Math.min(amount, CAPACITY - count[lane]);
+        if (owner.dispatch != null)
+            n = owner.dispatch.dose(LegacyMaterials.canonical(incoming), count[lane], n);
         if (commit && n > 0) set(lane, incoming, count[lane] + n);
         return n;
     }

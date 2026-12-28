@@ -5,6 +5,7 @@ import com.chemiera.chera.ProcessText;
 import com.chemiera.chera.api.CatalystRule;
 import com.chemiera.chera.data.Catalog.Part;
 import com.chemiera.chera.data.Catalog.Process;
+import com.chemiera.chera.data.DeepDeposit;
 import com.machinera.mhera.gui.AuthoredScreen;
 import com.machinera.mhera.gui.PanelCanvas;
 import java.util.ArrayList;
@@ -40,6 +41,9 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
     private static final Rect PRODUCT = new Rect(74, 115, 142, 14);
     private static final Rect PAUSE = new Rect(218, 115, 42, 14);
     private static final Rect CANCEL = new Rect(218, 130, 42, 14);
+    private static final Rect MINE_STOCK = new Rect(8, 115, 66, 14);
+    private static final Rect MINE_GATE = new Rect(76, 115, 68, 14);
+    private static final Rect MINE_RESET = new Rect(146, 115, 70, 14);
     private static final Rect PAGE_PREV = new Rect(32, 20, 16, 14);
     private static final Rect PAGE_NEXT = new Rect(85, 20, 16, 14);
     private static final Rect PAGE_AUTO = new Rect(177, 20, 39, 14);
@@ -79,12 +83,18 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
 
     private Component status() {
         int n = menu.value(8);
+        if (Mining.NAME.equals(menu.name) && n != ProcessNode.PAUSED) {
+            int mode = menu.value(18);
+            if (mode >= 0 && mode < Mining.STATUS.length) return tr("mine." + Mining.STATUS[mode]);
+        }
+        if (n >= Electronics.IRON && n <= Electronics.FILTERING) return tr("fab.state_" + n);
+        if (n == ProcessNode.MANAGED) return tr("dispatch.managed");
         if (n >= ProcessNode.OIL && n < ProcessNode.OIL + Plant.STATUS.length)
             return tr("oil." + Plant.STATUS[n - ProcessNode.OIL]);
         return tr(STATUS[n < STATUS.length ? n : 0]);
     }
 
-    private record Rect(int x, int y, int w, int h) {
+    record Rect(int x, int y, int w, int h) {
         boolean contains(int px, int py) {
             return px >= x && py >= y && px < x + w && py < y + h;
         }
@@ -150,7 +160,10 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
                 CatalystRule.find(p.catalyst()) != null
                         ? menu.value(now ? 16 : 11)
                         : ProcessMath.CATALYST_LIFE;
-        return ProcessMath.forecast(p, new ProcessMath.Settings(heat, pressure), activity);
+        var forecast = ProcessMath.forecast(p, new ProcessMath.Settings(heat, pressure), activity);
+        return Electronics.wafer(menu.name)
+                ? Fabrication.forecast(forecast, menu.value(36))
+                : forecast;
     }
 
     private Rect tank(int lane) {
@@ -250,8 +263,24 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
             caption(c, ProcessNode.TRAY_UPGRADE, "tray");
         } else {
             int factor = menu.value(12);
-            c.fittedText(factor > 1 ? tr("boost", factor) : tr("batch"), MID, 48, 78, INK);
-            c.fittedText(text(progress + " / " + max), MID, 62, 78, TEAL);
+            Component label = factor > 1 ? tr("boost", factor) : tr("batch");
+            Component measure = text(progress + " / " + max);
+            if (Mining.NAME.equals(menu.name)) label = tr("mine.units", menu.value(20));
+            if (Electronics.wafer(menu.name) || menu.name.equals(Electronics.ROOM)) {
+                label = tr("fab.air", menu.value(35));
+                measure =
+                        menu.name.equals(Electronics.ROOM)
+                                ? text(menu.value(36) + " FE/t")
+                                : (menu.value(36) == 0
+                                        ? tr("fab.state_16")
+                                        : tr("fab.dies", menu.value(36)));
+            } else if (Electronics.assembly(menu.name)) {
+                label = tr("fab.patterns", Integer.bitCount(menu.value(35)));
+                if (max == 0 && menu.name.equals(Electronics.BENCH))
+                    measure = tr("fab.pads", menu.value(36));
+            }
+            c.fittedText(label, MID, 48, 78, INK);
+            c.fittedText(measure, MID, 62, 78, TEAL);
         }
         boolean paused = menu.value(13) != 0;
         boolean canPick = !menu.recipes.isEmpty();
@@ -263,7 +292,14 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
         }
         long percent = max > 0 ? Math.min(100, 100L * progress / max) : 0;
         c.fittedText(text(percent + "%"), 157, 79, 38, INK);
-        if (controls()) {
+        if (Mining.NAME.equals(menu.name)) {
+            int flags = menu.value(23);
+            HEAT.button(c, tr((flags & 1) == 0 ? "mine.local" : "mine.deep"), mx, my);
+            PRESSURE.button(c, tr("mine.zone_" + Mining.zone(flags)), mx, my);
+        } else if (Electronics.wafer(menu.name)) {
+            HEAT.button(c, tr("fab.recipe"), mx, my);
+            PRESSURE.button(c, tr(menu.value(37) == 0 ? "fab.quick" : "fab.save"), mx, my);
+        } else if (controls()) {
             int heat = menu.value(9), pressure = menu.value(10);
             HEAT.button(c, tr("heat", heat == 0 ? "A" : Integer.toString(heat)), mx, my);
             PRESSURE.button(
@@ -275,6 +311,10 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
 
     private Component help() {
         if (menu.recovering) return tr(menu.value(34) != 0 ? "profile_cancel" : "profile_reclaim");
+        if (menu.name.equals(Electronics.BENCH)) return tr("fab.manual");
+        if (Electronics.assembly(menu.name)) return tr("fab.automatic");
+        if (menu.name.equals(Electronics.ROOM)) return tr("fab.room");
+        if (Electronics.wafer(menu.name)) return tr("fab.grades");
         if (!menu.recipes.isEmpty()) return tr("recipe_hint");
         if (MachineLayout.FIELD_EQUIPMENT.contains(menu.name)) return tr(menu.name + "_help");
         return tr("profile_empty");
@@ -282,6 +322,34 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
 
     private void selection(PanelCanvas c, int mx, int my, Process p) {
         boolean paused = menu.value(13) != 0;
+        if (Mining.NAME.equals(menu.name)) {
+            int flags = menu.value(23);
+            int low = Mining.low(flags);
+            MINE_STOCK.button(c, tr("mine.threshold", low, low * 4), mx, my);
+            MINE_GATE.button(c, tr("mine.gate_" + Mining.gate(flags)), mx, my);
+            MINE_RESET.button(c, tr("mine.rescan"), mx, my);
+            PAUSE.button(c, tr(paused ? "resume" : "pause"), mx, my);
+            var line = new Rect(8, 130, 252, 14);
+            line.readout(c, false, false);
+            int resource = menu.value(21);
+            var deposits = DeepDeposit.Resource.values();
+            if (resource > 0 && resource <= deposits.length) {
+                var field = deposits[resource - 1];
+                int reserve = menu.value(22);
+                var output = reserve == 0 ? field.poor : field.rich;
+                line.label(
+                        c,
+                        tr(
+                                "mine.deposit",
+                                Mining.label(output),
+                                output.quantity(),
+                                tr(reserve > 0 ? "mine.rich" : "mine.poor"),
+                                reserve,
+                                menu.value(24)),
+                        LCD);
+            } else line.label(c, tr("smart_miner_help"), LCD);
+            return;
+        }
         boolean canPick = !menu.recipes.isEmpty();
         if (canPick) {
             PREV.button(c, text("<"), mx, my);
@@ -311,12 +379,22 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
                             : parts(next.items().subList(0, 1), List.of());
             result = text(prefix + first + " …");
         }
+        if (menu.name.equals("wafer_processor") && menu.value(36) == 0 && !next.items().isEmpty()) {
+            result = tr("fab.range", Chemiera.stack(next.items().get(0).id(), 1).getHoverName());
+        }
         product.label(c, result, TEXT);
         String summary = p.equation().isBlank() ? parts(p.itemsIn(), p.fluidsIn()) : p.equation();
         equation.label(c, text(summary), LCD);
     }
 
     private void telemetry(PanelCanvas c, Process p) {
+        if (Mining.NAME.equals(menu.name)) {
+            meter(c, 28, 154, tr("mine.marked"), Integer.toString(menu.value(19)));
+            meter(c, 28, 192, tr("mine.reserve"), Integer.toString(menu.value(22)));
+            meter(c, 240, 154, text("FE/t"), Integer.toString(menu.value(25)));
+            meter(c, 240, 192, tr("scale"), "×" + menu.value(20));
+            return;
+        }
         var forecast = p == null ? null : preview(p);
         int multiplier = Math.max(1, menu.value(12));
         int time = forecast == null ? 0 : (forecast.ticks() + multiplier - 1) / multiplier;
@@ -346,7 +424,7 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
         } else meter(c, 240, 192, tr("scale"), "×" + menu.value(12));
     }
 
-    private static void meter(PanelCanvas c, int x, int y, Component title, String value) {
+    static void meter(PanelCanvas c, int x, int y, Component title, String value) {
         c.fittedText(title, x, y, 38, INK);
         Rect box = new Rect(x - 20, y + 11, 40, 15);
         box.readout(c, false, false);
@@ -403,7 +481,11 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
         c.blit("infobutton", INFO.x, INFO.y, 0, 0, INFO.w, INFO.h);
         power(c);
         Process p = view();
-        if (menu.page() > 0) browser(c, mx, my);
+        if (WorkshopControl.device(menu.name)) {
+            paintTanks(c, mx, my);
+            DispatchPanel.paint(menu, c, mx, my);
+            PAUSE.button(c, tr(menu.value(13) == 0 ? "pause" : "resume"), mx, my);
+        } else if (menu.page() > 0) browser(c, mx, my);
         else {
             INPUT_LABEL.label(c, tr("input"), INK);
             OUTPUT_LABEL.label(c, tr("output"), INK);
@@ -415,7 +497,8 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
         c.fill(7, 146, ProcessMenu.WIDTH - 7, 147, 0xff6b7786);
         c.fill(7, 147, ProcessMenu.WIDTH - 7, 148, 0xffd6dee6);
         c.inventory(ProcessMenu.PLAYER_X, ProcessMenu.PLAYER_Y, ProcessMenu.HOTBAR_Y);
-        telemetry(c, p);
+        if (WorkshopControl.device(menu.name)) DispatchPanel.telemetry(menu, c);
+        else telemetry(c, p);
     }
 
     @Override
@@ -432,6 +515,21 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
             return -1;
         }
         if (PAUSE.contains(x, y)) return 0;
+        if (WorkshopControl.device(menu.name)) {
+            int action = DispatchPanel.action(menu, x, y);
+            if (action >= 0) return action;
+        }
+        if (Mining.NAME.equals(menu.name)) {
+            if (HEAT.contains(x, y)) return Mining.MODE;
+            if (PRESSURE.contains(x, y)) return Mining.ZONE;
+            if (MINE_GATE.contains(x, y)) return Mining.GATE;
+            if (MINE_STOCK.contains(x, y)) return Mining.STOCK;
+            if (MINE_RESET.contains(x, y)) return Mining.RESCAN;
+        }
+        if (Electronics.wafer(menu.name)) {
+            if (PRESSURE.contains(x, y)) return 14;
+            if (HEAT.contains(x, y)) return 9;
+        }
         if (menu.value(13) != 0 && CANCEL.contains(x, y)) return 6;
         if (!menu.recipes.isEmpty()) {
             if (PRODUCT.contains(x, y)
@@ -456,6 +554,8 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
                     || !new Rect(menu.slotX(i) - 1, menu.slotY(i) - 1, 18, 18).contains(x, y))
                 continue;
             if (!menu.active(i)) return tr("tray_upgrade");
+            if (Mining.NAME.equals(menu.name) && i < ProcessNode.OUTPUT)
+                return tr("mine.slot_" + i);
             return switch (i) {
                 case ProcessNode.BATTERY -> tr("battery");
                 case ProcessNode.TANK_UPGRADE -> tr("tank_upgrade");
@@ -509,9 +609,23 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
                     amount,
                     FluidBank.CAPACITY);
         }
+        if (WorkshopControl.device(menu.name)) return DispatchPanel.tip(menu, x, y);
+        if (Electronics.wafer(menu.name) && PRESSURE.contains(x, y)) return tr("fab.strategy");
+        if (Electronics.wafer(menu.name) && x >= 101 && x < 185 && y >= 44 && y < 74)
+            return tr("fab.grades");
+        if (Electronics.assembly(menu.name) && x >= 101 && x < 185 && y >= 44 && y < 74)
+            return help();
         if (ENERGY_LINE.contains(x, y))
             return text(menu.full(0) + " / " + ProcessNode.CAPACITY + " FE");
         if (STATUS_LINE.contains(x, y)) return status();
+        if (Mining.NAME.equals(menu.name)) {
+            if (HEAT.contains(x, y)) return tr("mine.mode_help");
+            if (PRESSURE.contains(x, y)) return tr("mine.zone_help");
+            if (MINE_GATE.contains(x, y)) return tr("mine.gate_help");
+            if (MINE_STOCK.contains(x, y)) return tr("mine.stock_help");
+            if (MINE_RESET.contains(x, y)) return tr("mine.reset_help");
+            if (y >= 130 && y < 144) return tr("smart_miner_help");
+        }
         if (controls() && (HEAT.contains(x, y) || PRESSURE.contains(x, y))) return tr("adjust");
         if (!menu.recipes.isEmpty()
                 && (PREV.contains(x, y) || AUTO.contains(x, y) || NEXT.contains(x, y)))
@@ -528,6 +642,7 @@ final class ProcessScreen extends AuthoredScreen<ProcessMenu> {
         if (PROGRESS.contains(x, y) || OUTPUT_LABEL.contains(x, y)) {
             if (p == null) return menu.recipes.isEmpty() ? status() : tr("browse");
             var next = preview(p);
+            if (menu.name.equals("wafer_processor") && menu.value(36) == 0) return tr("fab.grades");
             return text(parts(next.items(), next.fluids()));
         }
         if (x >= 8 && x < (menu.value(13) == 0 ? 260 : 216) && y >= 130 && y < 144) {

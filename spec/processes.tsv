@@ -282,3 +282,88 @@ syngas_separation	vacuum_still		chera:syngas@400		chera:carbon_monoxide@200,mher
 crude_spinning_pitch	pyrolyzer		chera:coal_tar@600	chera:spinning_pitch@1			160	64	0	0	coal		初期直接提浓煤焦油，得到一份可纺沥青。挤压原丝后再炭化。	0
 refined_spinning_pitch	pyrolyzer		chera:tar_pitch@120	chera:spinning_pitch@3			140	96	0	0	coal		先分馏再处理煤沥青，一批可制三份纺丝料。用于纺丝的煤沥青不能同时铺路。	0
 pitch_carbonization	pyrolyzer	chera:pitch_fiber@1		mhera:carbon_fibre@1			180	96	0	0	coal		沥青原丝经过稳定化和炭化制得粗制碳纤维。两份可织成碳纤维网。	0
+electronic_workbench_redstone	electronic_workbench	chera:pending_board@1,chera:carbon_resistor@2,chera:paper_capacitor@2,chera:solder@4		mhera:advanced_circuit@1			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
+soldering_machine_redstone	soldering_machine	chera:pending_board@1,chera:carbon_resistor@2,chera:paper_capacitor@2,chera:solder@4		mhera:advanced_circuit@1			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+smart_assembler_redstone	smart_assembler	chera:pending_board@1,chera:carbon_resistor@2,chera:paper_capacitor@2,chera:solder@4		mhera:advanced_circuit@1			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+electronic_workbench_silicon	electronic_workbench	mhera:circuit@1,chera:transistor@1,chera:diode@1,chera:solder@2		mhera:advanced_circuit@2			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
+soldering_machine_silicon	soldering_machine	mhera:circuit@1,chera:transistor@1,chera:diode@1,chera:solder@2		mhera:advanced_circuit@2			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+smart_assembler_silicon	smart_assembler	mhera:circuit@1,chera:transistor@1,chera:diode@1,chera:solder@2		mhera:advanced_circuit@2			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+electronic_workbench_germanium	electronic_workbench	mhera:circuit@1,chera:germanium_transistor@1,chera:diode@1,chera:solder@2		mhera:advanced_circuit@2			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
+soldering_machine_germanium	soldering_machine	mhera:circuit@1,chera:germanium_transistor@1,chera:diode@1,chera:solder@2		mhera:advanced_circuit@2			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+smart_assembler_germanium	smart_assembler	mhera:circuit@1,chera:germanium_transistor@1,chera:diode@1,chera:solder@2		mhera:advanced_circuit@2			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+electronic_workbench_si_control	electronic_workbench	mhera:circuit@1,chera:transistor@2,chera:carbon_resistor@1,chera:solder@2		chera:transistor_board@1			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
+soldering_machine_si_control	soldering_machine	mhera:circuit@1,chera:transistor@2,chera:carbon_resistor@1,chera:solder@2		chera:transistor_board@1			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+smart_assembler_si_control	smart_assembler	mhera:circuit@1,chera:transistor@2,chera:carbon_resistor@1,chera:solder@2		chera:transistor_board@1			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+electronic_workbench_ge_control	electronic_workbench	mhera:circuit@1,chera:germanium_transistor@2,chera:carbon_resistor@1,chera:solder@2		chera:transistor_board@1			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
+soldering_machine_ge_control	soldering_machine	mhera:circuit@1,chera:germanium_transistor@2,chera:carbon_resistor@1,chera:solder@2		chera:transistor_board@1			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+smart_assembler_ge_control	smart_assembler	mhera:circuit@1,chera:germanium_transistor@2,chera:carbon_resistor@1,chera:solder@2		chera:transistor_board@1			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+electronic_workbench_laminate	electronic_workbench	chera:resin_board@1,chera:transistor@2,chera:diode@1,chera:solder@2		chera:transistor_board@3			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
+soldering_machine_laminate	soldering_machine	chera:resin_board@1,chera:transistor@2,chera:diode@1,chera:solder@2		chera:transistor_board@3			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+smart_assembler_laminate	smart_assembler	chera:resin_board@1,chera:transistor@2,chera:diode@1,chera:solder@2		chera:transistor_board@3			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+electronic_workbench_integrated	electronic_workbench	chera:resin_board@1,chera:power_chip@1,chera:transistor_board@1,chera:solder@4		chera:integrated_board@1			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
+soldering_machine_integrated	soldering_machine	chera:resin_board@1,chera:power_chip@1,chera:transistor_board@1,chera:solder@4		chera:integrated_board@1			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+smart_assembler_integrated	smart_assembler	chera:resin_board@1,chera:power_chip@1,chera:transistor_board@1,chera:solder@4		chera:integrated_board@1			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
+zone_silicon	catalytic_pool	mhera:silicon_dioxide_dust@4,chera:char_dust@8		chera:pure_silicon@2	chera:carbon_monoxide@800		280	180	0	0	electronics	SiO₂ + 2C → Si + 2CO	二氧化硅经碳热还原，再以区熔法分离杂质。游戏合并了精炼步骤。	0
+recover_germanium	catalytic_pool	chera:zinc_calcine@1,chera:activated_carbon@1	mhera:hydrochloric_acid@600	chera:pure_germanium@1,chera:spent_tailings@1	chera:zinc_leachate@700		200	100	0	0	electronics		锌浸出时额外分离含锗残留物，合并还原提纯，锌浸出液继续送过滤机。	0
+purify_cleaner	catalytic_pool	chera:activated_carbon@1	mhera:distilled_water@800,mhera:ethanol@200		chera:electronic_cleaner@900		120	96	0	0	electronics		活性炭吸附杂质，精滤后的溶剂能提高分立器件的合格率。	0
+mix_resist	catalytic_pool	chera:phenolic@1	chera:ethanoate@250,chera:electronic_cleaner@150		chera:photoresist@400		160	120	0	0	electronics		酚醛树脂溶于溶剂，配成可在硅片表面成膜的光刻胶。	0
+grow_silicon	crystal_slicer	chera:pure_silicon@1	mhera:distilled_water@200	chera:silicon_wafer@4			160	96	0	0	electronics		提拉单晶，再切成均匀的薄片。蒸馏水带走切屑。	0
+devices_silicon	discrete_fabricator	chera:silicon_wafer@1,mhera:copper_plate@1	mhera:distilled_water@250	chera:transistor@4,chera:diode@4			120	72	0	0	electronics		封闭机台内完成掺杂和接线。改用电子级清洗液可以多回收一半器件。	0
+devices_silicon_clean	discrete_fabricator	chera:silicon_wafer@1,mhera:copper_plate@1	chera:electronic_cleaner@100	chera:transistor@6,chera:diode@6			120	72	0	0	electronics		封闭机台内完成掺杂和接线。改用电子级清洗液可以多回收一半器件。	0
+grow_germanium	crystal_slicer	chera:pure_germanium@1	mhera:distilled_water@200	chera:germanium_wafer@2			160	96	0	0	electronics		提拉单晶，再切成均匀的薄片。蒸馏水带走切屑。	0
+devices_germanium	discrete_fabricator	chera:germanium_wafer@1,mhera:copper_plate@1	mhera:distilled_water@250	chera:germanium_transistor@2,chera:diode@2			120	72	0	0	electronics		封闭机台内完成掺杂和接线。改用电子级清洗液可以多回收一半器件。	0
+devices_germanium_clean	discrete_fabricator	chera:germanium_wafer@1,mhera:copper_plate@1	chera:electronic_cleaner@100	chera:germanium_transistor@3,chera:diode@3			120	72	0	0	electronics		封闭机台内完成掺杂和接线。改用电子级清洗液可以多回收一半器件。	0
+prototype_power	electronic_workbench	chera:transistor_board@1,mhera:coil@2,chera:resin_board@1,chera:solder@4		chera:power_prototype@1			80	24	0	0	electronics		手焊后，持原型板右击正在工作的长晶切片机进行验证。	0
+mask_power	crystal_slicer	chera:power_design@1,chera:mask_blank@1	chera:electronic_cleaner@50	chera:power_mask@1,chera:power_design@1			100	80	0	0	electronics		验证样板可以反复制版。	0
+expose_power	lithographer	chera:silicon_wafer@1,chera:power_mask@1	chera:photoresist@100,chera:electronic_cleaner@100	chera:power_pattern@1,chera:power_mask@1			200	160	0	0	electronics		洁净室内涂胶、曝光和显影，掩模可回收。	0
+dice_power	wafer_processor	chera:power_pattern@1	chera:electronic_cleaner@150,chera:ferric_etchant@100	chera:power_die@4	chera:spent_etchant@100		240	192	0	0	electronics		开工前可查看本批合格裸片数。洁净度过低时暂停，恢复后继续原批次。	0
+package_power	chip_packager	chera:power_die@1,chera:conductive_paste@2,chera:polyethylene@1		chera:power_chip@1			90	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+package_power_fast	chip_packager	chera:power_die@1,chera:silver_palladium_paste@1,chera:polyethylene@1		chera:power_chip@1			36	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+prototype_logic	electronic_workbench	chera:transistor_board@2,chera:diode@2,chera:resin_board@1,chera:solder@4		chera:logic_prototype@1			80	24	0	0	electronics		手焊后，持原型板右击正在工作的分立器件制造机进行验证。	0
+mask_logic	crystal_slicer	chera:logic_design@1,chera:mask_blank@1	chera:electronic_cleaner@50	chera:logic_mask@1,chera:logic_design@1			100	80	0	0	electronics		验证样板可以反复制版。	0
+expose_logic	lithographer	chera:silicon_wafer@1,chera:logic_mask@1	chera:photoresist@100,chera:electronic_cleaner@100	chera:logic_pattern@1,chera:logic_mask@1			200	160	0	0	electronics		洁净室内涂胶、曝光和显影，掩模可回收。	0
+dice_logic	wafer_processor	chera:logic_pattern@1	chera:electronic_cleaner@150,chera:ferric_etchant@100	chera:logic_die@4	chera:spent_etchant@100		240	192	0	0	electronics		开工前可查看本批合格裸片数。洁净度过低时暂停，恢复后继续原批次。	0
+package_logic	chip_packager	chera:logic_die@1,chera:conductive_paste@2,chera:polyethylene@1		chera:logic_chip@1			90	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+package_logic_fast	chip_packager	chera:logic_die@1,chera:silver_palladium_paste@1,chera:polyethylene@1		chera:logic_chip@1			36	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+prototype_memory	electronic_workbench	chera:transistor_board@1,chera:paper_capacitor@4,chera:resin_board@1,chera:solder@4		chera:memory_prototype@1			80	24	0	0	electronics		手焊后，持原型板右击正在工作的自动焊接机进行验证。	0
+mask_memory	crystal_slicer	chera:memory_design@1,chera:mask_blank@1	chera:electronic_cleaner@50	chera:memory_mask@1,chera:memory_design@1			100	80	0	0	electronics		验证样板可以反复制版。	0
+expose_memory	lithographer	chera:silicon_wafer@1,chera:memory_mask@1	chera:photoresist@100,chera:electronic_cleaner@100	chera:memory_pattern@1,chera:memory_mask@1			200	160	0	0	electronics		洁净室内涂胶、曝光和显影，掩模可回收。	0
+dice_memory	wafer_processor	chera:memory_pattern@1	chera:electronic_cleaner@150,chera:ferric_etchant@100	chera:memory_die@4	chera:spent_etchant@100		240	192	0	0	electronics		开工前可查看本批合格裸片数。洁净度过低时暂停，恢复后继续原批次。	0
+package_memory	chip_packager	chera:memory_die@1,chera:conductive_paste@2,chera:polyethylene@1		chera:memory_chip@1			90	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+package_memory_fast	chip_packager	chera:memory_die@1,chera:silver_palladium_paste@1,chera:polyethylene@1		chera:memory_chip@1			36	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+prototype_signal	electronic_workbench	chera:transistor_board@1,chera:sensor@1,chera:resin_board@1,chera:solder@4		chera:signal_prototype@1			80	24	0	0	electronics		手焊后，持原型板右击正在工作的过滤机进行验证。	0
+mask_signal	crystal_slicer	chera:signal_design@1,chera:mask_blank@1	chera:electronic_cleaner@50	chera:signal_mask@1,chera:signal_design@1			100	80	0	0	electronics		验证样板可以反复制版。	0
+expose_signal	lithographer	chera:silicon_wafer@1,chera:signal_mask@1	chera:photoresist@100,chera:electronic_cleaner@100	chera:signal_pattern@1,chera:signal_mask@1			200	160	0	0	electronics		洁净室内涂胶、曝光和显影，掩模可回收。	0
+dice_signal	wafer_processor	chera:signal_pattern@1	chera:electronic_cleaner@150,chera:ferric_etchant@100	chera:signal_die@4	chera:spent_etchant@100		240	192	0	0	electronics		开工前可查看本批合格裸片数。洁净度过低时暂停，恢复后继续原批次。	0
+package_signal	chip_packager	chera:signal_die@1,chera:conductive_paste@2,chera:polyethylene@1		chera:signal_chip@1			90	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+package_signal_fast	chip_packager	chera:signal_die@1,chera:silver_palladium_paste@1,chera:polyethylene@1		chera:signal_chip@1			36	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+prototype_processor	electronic_workbench	chera:logic_chip@1,chera:memory_chip@1,chera:power_chip@1,chera:signal_chip@1,chera:resin_board@1,chera:solder@4		chera:processor_prototype@1			80	24	0	0	electronics		手焊后，持原型板右击正在工作的晶圆加工机进行验证。	0
+mask_processor	crystal_slicer	chera:processor_design@1,chera:mask_blank@1	chera:electronic_cleaner@50	chera:processor_mask@1,chera:processor_design@1			100	80	0	0	electronics		验证样板可以反复制版。	0
+expose_processor	lithographer	chera:silicon_wafer@1,chera:processor_mask@1	chera:photoresist@100,chera:electronic_cleaner@100	chera:processor_pattern@1,chera:processor_mask@1			200	160	0	0	electronics		洁净室内涂胶、曝光和显影，掩模可回收。	0
+dice_processor	wafer_processor	chera:processor_pattern@1	chera:electronic_cleaner@150,chera:ferric_etchant@100	chera:processor_die@4	chera:spent_etchant@100		240	192	0	0	electronics		开工前可查看本批合格裸片数。洁净度过低时暂停，恢复后继续原批次。	0
+package_processor	chip_packager	chera:processor_die@1,chera:conductive_paste@2,chera:polyethylene@1		chera:dedicated_processor@1			90	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+package_processor_fast	chip_packager	chera:processor_die@1,chera:silver_palladium_paste@1,chera:polyethylene@1		chera:dedicated_processor@1			36	96	0	0	electronics		封装保护裸片，银钯浆可加快引线接合。封装机无需洁净室。	0
+assemble_mobile_phone	consumer_assembler	chera:integrated_board@1,chera:signal_chip@1,chera:memory_chip@1,chera:optical_crystal@1,chera:manganese_cell@1,chera:polyethylene@1		chera:mobile_phone@1			240	160	0	0	electronics		将封装后的芯片装入整机。成品可交给签约村庄的电子店。	0
+assemble_laptop	consumer_assembler	chera:integrated_board@1,chera:dedicated_processor@1,chera:memory_chip@2,chera:aluminium_plate@2,chera:optical_crystal@2,mhera:lithium_iron_phosphate_battery@1		chera:laptop@1			240	160	0	0	electronics		将封装后的芯片装入整机。成品可交给签约村庄的电子店。	0
+assemble_graphics_card	consumer_assembler	chera:resin_board@1,chera:logic_chip@2,chera:memory_chip@2,chera:signal_chip@1,mhera:copper_plate@2,mhera:electric_motor@1		chera:graphics_card@1			240	160	0	0	electronics		将封装后的芯片装入整机。成品可交给签约村庄的电子店。	0
+pgm_flotation	catalytic_pool	chera:flotation_agent@1	chera:pgm_pulp@1000	chera:pgm_concentrate@1			240	224	1	1	specialty		浮选药剂使含铂族金属的矿粒随气泡上浮，收集的精矿含铂、钯和铱。	0
+lean_pgm_flotation	catalytic_pool	chera:flotation_agent@1	chera:lean_pgm_pulp@1000	chera:pgm_tailings@1			240	224	1	1	specialty		贫矿的有用组分分散在细粒尾矿中。先收集四份尾矿，再集中处理。	0
+pgm_retreatment	catalytic_pool	chera:pgm_tailings@4,chera:flotation_agent@2	chera:industrial_solvent@240	chera:pgm_concentrate@1,chera:spent_tailings@1			320	256	2	2	specialty		将四批细粒尾矿再选，回收一份混合精矿。贫化尾渣不再含有可回收金属。	0
+lean_nickel_leaching	catalytic_pool	chera:flotation_agent@1	chera:lean_nickel_pulp@1000,mhera:sulfuric_acid@500	chera:lean_nickel_tailings@1	chera:nickel_rich_liquor@600		240	192	2	2	specialty		主线只分出镍富液。铜、钴与铂族组分均留在待再选的尾渣里。	0
+lean_nickel_recovery	catalytic_pool	chera:lean_nickel_tailings@4,chera:flotation_agent@2	chera:industrial_solvent@240,mhera:hydrogen@400	minecraft:copper_ingot@4,chera:cobalt_precipitate@2,chera:pgm_residue@2,chera:spent_tailings@1			360	224	2	2	specialty		四批尾渣一起分离还原，铜直接成锭。含钴沉淀和铂族残渣分别送入原有精炼线。	0
+lean_bauxite_leaching	catalytic_pool		chera:lean_bauxite_pulp@1000,mhera:sodium_hydroxide@500	chera:gallium_tailings@1	chera:sodium_aluminate@500		200	160	2	1	specialty		碱液浸出铝。铝酸钠溶液直接冷却析晶，只有浸渣能继续提镓。	0
+gallium_retreatment	catalytic_pool	chera:gallium_tailings@12,chera:flotation_agent@2	chera:industrial_solvent@300	chera:gallium_ingot@1,chera:spent_tailings@1			360	224	2	2	specialty		积攒十二份浸渣，合并萃取和精炼，回收一锭镓。	0
+pgm_first_platinum	catalytic_pool	chera:pgm_concentrate@1	mhera:hydrochloric_acid@240	chera:platinum_charge@1	chera:palladium_iridium_liquor@600		300	224	2	2	specialty		将浸出和选择性分离合为一批。先取含铂炉料，钯铱留在母液里供下一单使用。	0
+split_palladium_iridium	catalytic_pool		chera:palladium_iridium_liquor@600,mhera:hydrogen@180	chera:palladium_charge@1,chera:iridium_charge@1			280	208	2	1	specialty		回收母液中余下的两种金属，分别得到含钯炉料和含铱炉料。	0
+platinum_refining	molten_electrolyzer	chera:platinum_charge@1	chera:molten_flux@500	chera:platinum_ingot@1	chera:molten_flux@400		260	256	0	0	specialty		精炼一份含铂炉料得到一锭铂，回收四百毫桶熔盐。	0
+pgm_first_palladium	catalytic_pool	chera:pgm_concentrate@1	chera:industrial_solvent@240	chera:palladium_charge@1	chera:platinum_iridium_liquor@600		300	224	2	2	specialty		将浸出和选择性分离合为一批。先取含钯炉料，铂铱留在母液里供下一单使用。	0
+split_platinum_iridium	catalytic_pool		chera:platinum_iridium_liquor@600,mhera:hydrogen@180	chera:platinum_charge@1,chera:iridium_charge@1			280	208	2	1	specialty		回收母液中余下的两种金属，分别得到含铂炉料和含铱炉料。	0
+palladium_refining	molten_electrolyzer	chera:palladium_charge@1	chera:molten_flux@500	chera:palladium_ingot@1	chera:molten_flux@400		260	256	0	0	specialty		精炼一份含钯炉料得到一锭钯，回收四百毫桶熔盐。	0
+pgm_first_iridium	catalytic_pool	chera:pgm_concentrate@1	mhera:chlorine@240	chera:iridium_charge@1	chera:platinum_palladium_liquor@600		300	224	2	2	specialty		将浸出和选择性分离合为一批。先取含铱炉料，铂钯留在母液里供下一单使用。	0
+split_platinum_palladium	catalytic_pool		chera:platinum_palladium_liquor@600,mhera:hydrogen@180	chera:platinum_charge@1,chera:palladium_charge@1			280	208	2	1	specialty		回收母液中余下的两种金属，分别得到含铂炉料和含钯炉料。	0
+platinum_regeneration	pyrolyzer	chera:spent_advanced_platinum_catalyst@1	mhera:hydrogen@240	chera:advanced_platinum_catalyst@1	minecraft:water@80		260	144	0	0	specialty		用氢气还原失活催化剂表面的氧化物，恢复金属活性。	0
+premium_platinum	catalytic_pool		chera:diesel@500,chera:fuel_additive@60		chera:premium_fuel@520	chera:advanced_platinum_catalyst	120	144	2	2	specialty		铂催化剂加快柴油改质，常规工况下每支可用五百一十二批。燃油收率不变。	0
+trial_balance_1	trial_station	chera:trial_log@1,chera:drilling_mud@32,chera:conductive_paste@16	chera:biodiesel@360	chera:plant_blueprint@1,chera:drilling_mud@32,chera:conductive_paste@16	chera:biodiesel@360		400	192	0	0	specialty		核验 32 份钻井泥浆、16 份银浆与 360 mB 生物柴油。回收全部样品，记录册转为可重复使用的工程图。	0
+trial_balance_2	trial_station	chera:trial_log@1,chera:drilling_mud@16,chera:conductive_paste@16	chera:biodiesel@720	chera:plant_blueprint@1,chera:drilling_mud@16,chera:conductive_paste@16	chera:biodiesel@720		400	192	0	0	specialty		核验 16 份钻井泥浆、16 份银浆与 720 mB 生物柴油。回收全部样品，记录册转为可重复使用的工程图。	0
+water_gas_quick	vacuum_still		ecera:water_gas@1000		chera:syngas@600		120	96	0	0	coal		水煤气经快速净化和配比调整后得到合成气。每桶用时 120 刻，损失 400 mB。	1
+water_gas_recovery	vacuum_still		ecera:water_gas@1000		chera:syngas@800		200	96	0	0	coal		延长分离时间，回收更多合成气。每桶用时 200 刻，损失 200 mB。出口不足 800 mB 时等待腾空。	1

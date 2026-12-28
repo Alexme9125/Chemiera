@@ -34,6 +34,8 @@ public abstract class WorkshopGear extends GearData {
 
     static void operate(ServerPlayer player, ServerLevel level, String id, ItemStack held) {
         switch (id) {
+            case "mine_probe", "plant_blueprint" ->
+                    Instruments.engineeringTool(player, level, id, held);
             case "prospector" ->
                     Gear.say(player, Plant.survey(level, player.blockPosition()), false);
             case "assembler" ->

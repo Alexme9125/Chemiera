@@ -47,6 +47,8 @@ def jars(args, group, mc):
     eco = args.ecosystem / "Ecolera"
     host_base = {"old35": old, "old75": eco / ".mhera-libs",
                  "paired": args.machinera / "src" / loader / mc / "build/libs"}[group]
+    if group == "paired" and args.paired_libs:
+        host_base = args.paired_libs
     eco_base = old if group == "old35" else eco / "src" / loader / mc / "build/libs"
     return host_base / ("mhera-" + stem), eco_base / ("ecera-" + stem)
 
@@ -136,7 +138,8 @@ def stage_fixture(work, mc, java, res):
     }
 }
 '''
-    write(java / "NativeQa.java", text)
+    # The fixture's Chemiera extension registrar is absent in a host-only world.
+    write(java / "NativeQa.java", text.replace("ProcessExtensionChecks.register();", ""))
     grid = (source / bridge / "java/com/chemiera/qa/Recipes.java").read_text()
     grid = grid[:grid.index('    static ItemStack craft(')] + grid[grid.index('    static ItemStack grid('):]
     grid = grid.replace("package com.chemiera.qa;", "package control;")
@@ -225,6 +228,8 @@ def parse():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--ecosystem", type=Path, required=True)
     parser.add_argument("--machinera", type=Path, required=True)
+    parser.add_argument("--paired-libs", type=Path,
+                        help="Read paired Machinera release jars directly from this directory")
     parser.add_argument("--sets", nargs="+", choices=SETS, default=SETS)
     parser.add_argument("--states", nargs="+", choices=("solo", "eco"), default=("solo", "eco"))
     parser.add_argument("--targets", nargs="+", choices=MATRIX, default=list(MATRIX))

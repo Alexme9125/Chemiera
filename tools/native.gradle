@@ -7,13 +7,21 @@ def forgeTest = versionName in ['1.19.2', '1.20.1']
 def modernTest = versionName.startsWith('26.')
 def fixture = rootProject.layout.projectDirectory.dir('src/qa')
 def bridge = forgeTest ? 'forge' : (modernTest ? 'neo26' : 'neo21')
+def computer = versionName == '26.1.2' && providers.gradleProperty('chera.qa.computer').isPresent()
 def nativeGroup = sourceSets.create('nativeQa') {
     java.srcDirs = [fixture.dir('shared/java'), fixture.dir(bridge + '/java')]
     if (forgeTest) java.srcDir(fixture.dir((versionName == '1.19.2' ? 'forge19' : 'forge20') + '/java'))
     if (!modernTest) java.srcDir(fixture.dir('common1/java'))
+    java.srcDir(fixture.dir(computer ? 'computera/java' : 'manual/java'))
     resources.srcDirs = []
     compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
     runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
+if (computer) {
+    def library = rootProject.file(providers.gradleProperty('chera.qa.computer').get())
+    if (!library.isFile()) throw new GradleException("Missing Computera test library: $library")
+    nativeGroup.compileClasspath += files(library)
+    nativeGroup.runtimeClasspath += files(library)
 }
 def loader = forgeTest ? project.legacyForge : project.neoForge
 def fixtureResources = layout.buildDirectory.dir('generated/nativeQa')
@@ -98,7 +106,8 @@ tasks.named('runNativeQa',JavaExec) {
         if (!file.isFile()) throw new GradleException("GameTest log missing: $file")
         def evidence = file.getText('UTF-8')
         if (providers.gradleProperty('chera.qa.processPackDir').isPresent() && (!evidence.contains('CHERA-QA PASS process_pack ') || !evidence.contains('CHERA-QA PASS gameplay_pack '))) throw new GradleException("Pack reload verification missing: $file")
-        ['mixin_selection','extensions','survival_power','survival_batch','worldgen','integration','machine_ports','first_fertilizer','catalysis','recovery','linkage','copper','assembly','oilfield','earthworks','earthworks_range'].each { key ->
+        if (computer && !evidence.contains('CHERA-QA PASS computer_script ')) throw new GradleException("Missing Computera barrel trial: $file")
+        ['mixin_selection','extensions','survival_power','survival_batch','worldgen','integration','machine_ports','electronics','workshop','mining','first_fertilizer','catalysis','recovery','linkage','copper','assembly','oilfield','earthworks','earthworks_range'].each { key ->
             if (!evidence.contains("CHERA-QA PASS " + key + " ")) {
                 throw new GradleException("GameTest evidence missing: $key ($file)")
             }

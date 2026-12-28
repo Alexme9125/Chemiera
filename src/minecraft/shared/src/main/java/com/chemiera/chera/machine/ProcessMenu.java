@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 public final class ProcessMenu extends DeviceAccessMenu {
     static final int WIDTH = 268, HEIGHT = 234, PLAYER_X = 53, PLAYER_Y = 151, HOTBAR_Y = 209;
     static final int IN_X = 63, OUT_X = 223, CENTER_X = (IN_X + OUT_X) / 2;
-    private static final int FIELDS = 35;
+    private static final int FIELDS = 38;
     private final long version;
     final boolean recovering;
     static final int PAGE_SIZE = 8;
@@ -109,6 +109,8 @@ public final class ProcessMenu extends DeviceAccessMenu {
                                 return false;
                             if (node != null) return node.canPlaceItem(slot, stack);
                             String path = Chemiera.itemId(stack);
+                            if (Mining.NAME.equals(name) && slot < ProcessNode.OUTPUT)
+                                return Mining.accepts(slot, path);
                             if (slot == ProcessNode.TANK_UPGRADE)
                                 return path.equals(ProcessNode.FLUID_EXPANSION);
                             if (slot == ProcessNode.TRAY_UPGRADE)
@@ -121,6 +123,8 @@ public final class ProcessMenu extends DeviceAccessMenu {
 
                         @Override
                         public int getMaxStackSize() {
+                            if (Mining.NAME.equals(name) && slot > 0 && slot < ProcessNode.OUTPUT)
+                                return 1;
                             return slot >= ProcessNode.CATALYST ? 1 : super.getMaxStackSize();
                         }
 
@@ -174,6 +178,7 @@ public final class ProcessMenu extends DeviceAccessMenu {
 
     boolean present(int i) {
         if (i == ProcessNode.BATTERY) return true;
+        if (WorkshopControl.device(name)) return false;
         if (page() > 0) return false;
         if (i == ProcessNode.CATALYST) return layout.catalyst();
         if (i == ProcessNode.TRAY_UPGRADE) return layout.trayUpgrade();
@@ -244,7 +249,9 @@ public final class ProcessMenu extends DeviceAccessMenu {
     protected boolean clickDeviceButton(Player player, int button) {
         if (node == null || !current() || !canEdit(player)) return false;
         boolean changed;
-        if (page() > 0 || button == 9) changed = browse(button);
+        if (WorkshopControl.device(name) && button >= 28 && button <= 39)
+            changed = node.dispatch.configure(button);
+        else if (page() > 0 || button == 9) changed = browse(button);
         else if (button >= 20 && button < 28) changed = transfer(button - 20, player);
         else changed = node.control(button);
         if (changed) broadcastChanges();

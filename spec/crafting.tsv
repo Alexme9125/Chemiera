@@ -88,3 +88,42 @@ pickled_casing	chera:casing	4	SAS/BM /SAS	S=chera:clean_steel_plate,A=chera:alum
 battery_separator	chera:battery_separator	2	*	A=minecraft:paper,B=minecraft:paper,C=mhera:rubber
 copper_clad_board	chera:copper_clad_board	2	CC/II	C=mhera:copper_plate,I=mhera:iron_plate
 vanadium_catalyst	chera:vanadium_catalyst	1	*	A=chera:vanadium_oxide,B=mhera:silicon_dioxide_dust,C=mhera:silicon_dioxide_dust
+electronics_bench	chera:electronic_workbench	1	GIG/PCP/IMI	G=minecraft:glass,I=mhera:iron_plate,P=mhera:copper_plate,C=mhera:circuit,M=mhera:machine
+iron_tip	chera:soldering_iron	1	  C/ T /I  	C=mhera:copper_plate,T=mhera:tin_cable,I=mhera:iron_casing
+solder_wire	chera:solder	16	*	A=mhera:tin_ingot,B=mhera:copper_cable
+carbon_resistor	chera:carbon_resistor	8	*	A=minecraft:charcoal,B=mhera:copper_cable
+paper_capacitor	chera:paper_capacitor	8	*	A=minecraft:paper,B=mhera:tin_plate
+soldering_machine	chera:soldering_machine	1	GIG/BCB/PMP	G=minecraft:glass,I=chera:soldering_iron,B=chera:transistor_board,C=mhera:electric_motor,P=mhera:iron_plate,M=mhera:machine
+crystal_slicer	chera:crystal_slicer	1	GOG/AMA/PBP	G=mhera:reinforced_glass,O=chera:optical_crystal,A=mhera:advanced_circuit,M=mhera:electric_motor,P=chera:aluminium_plate,B=mhera:machine
+discrete_fabricator	chera:discrete_fabricator	1	GTG/ACA/PMP	G=mhera:reinforced_glass,T=mhera:iron_tank,A=mhera:advanced_circuit,C=mhera:coil,P=chera:aluminium_plate,M=mhera:machine
+mask_blank	chera:mask_blank	2	*	A=chera:optical_crystal,B=mhera:reinforced_glass
+resin_board	chera:resin_board	2	*	A=chera:phenolic_sheet,B=chera:etched_board,C=mhera:copper_plate
+clean_panel	chera:clean_panel	8	GPG/PSP/GLG	G=minecraft:glass,P=chera:aluminium_plate,S=mhera:steel_plate,L=chera:seal
+clean_filter	chera:clean_filter	2	FCF/MEM/FPF	F=chera:filter_mesh,C=chera:activated_carbon,M=chera:magnet,E=mhera:electric_motor,P=chera:clean_panel
+cleanroom_controller	chera:cleanroom_controller	1	FSF/TCT/PMP	F=chera:clean_filter,S=chera:sensor,T=chera:transistor_board,C=mhera:advanced_circuit,P=chera:clean_panel,M=mhera:advanced_machine
+lithographer	chera:lithographer	1	GOG/STS/PMP	G=mhera:reinforced_glass,O=chera:optical_crystal,S=chera:sensor,T=chera:transistor_board,P=chera:clean_panel,M=mhera:advanced_machine
+wafer_processor	chera:wafer_processor	1	GTG/BCB/PMP	G=mhera:reinforced_glass,T=mhera:iron_tank,B=chera:transistor_board,C=mhera:coil,P=chera:clean_panel,M=mhera:advanced_machine
+chip_packager	chera:chip_packager	1	GIG/BEB/PMP	G=mhera:reinforced_glass,I=chera:soldering_iron,B=chera:transistor_board,E=mhera:electric_motor,P=chera:aluminium_plate,M=mhera:machine
+smart_assembler	chera:smart_assembler	1	LPL/BSB/AMA	L=chera:logic_chip,P=chera:dedicated_processor,B=chera:integrated_board,S=chera:soldering_machine,A=chera:memory_chip,M=mhera:advanced_machine
+consumer_assembler	chera:consumer_assembler	1	GTG/ESE/PBP	G=mhera:reinforced_glass,T=chera:integrated_board,E=mhera:electric_motor,S=chera:soldering_machine,P=chera:aluminium_plate,B=mhera:advanced_machine
+smart_miner	chera:smart_miner	1	ASA/CMC/PGP	A=chera:vanadium_steel,S=chera:sensor,C=chera:integrated_board,M=mhera:advanced_miner,P=chera:power_chip,G=chera:signal_chip
+survey_array	chera:survey_array	1	SSS/ACA/MPM	S=chera:sensor,A=chera:aluminium_plate,C=chera:signal_chip,M=chera:memory_chip,P=chera:casing
+excavation_unit	chera:excavation_unit	1	TDT/ECE/TPT	T=chera:titanium_ingot,D=mhera:diamond_drill,E=mhera:electric_motor,C=chera:casing,P=chera:power_chip
+deep_drill	chera:deep_drill	1	TDT/SCS/PHP	T=chera:titanium_ingot,D=mhera:diamond_drill,S=chera:vanadium_steel,C=chera:drilling_rig,P=mhera:mining_pipe,H=chera:hydraulic_cylinder
+mine_probe	chera:mine_probe	1	 S /BCB/ H 	S=chera:sensor,B=chera:aluminium_plate,C=chera:signal_chip,H=mhera:advanced_scanner
+mine_logic_card	chera:mine_logic_card	1	*	A=chera:logic_chip,B=chera:memory_chip,C=chera:resin_board
+mine_supply_card	chera:mine_supply_card	1	*	A=chera:mine_logic_card,B=chera:signal_chip,C=chera:integrated_board
+mine_dispatch_card	chera:mine_dispatch_card	1	*	A=chera:mine_supply_card,B=chera:dedicated_processor,C=chera:memory_chip
+trial_station	chera:trial_station	1	GSG/BCB/PDP	G=mhera:reinforced_glass,S=chera:sensor,B=chera:integrated_board,C=mhera:advanced_machine,P=mhera:steel_tank,D=chera:dedicated_processor
+trial_log	chera:trial_log	1	*	A=minecraft:book,B=chera:memory_chip,C=chera:conductive_paste
+flotation_agent	chera:flotation_agent	8	*	A=chera:soap,B=chera:char_dust,C=mhera:sulfur_dust
+advanced_platinum_catalyst	chera:advanced_platinum_catalyst	1	*	A=chera:platinum_ingot,B=chera:alumina,C=chera:char_dust
+silver_palladium_paste	chera:silver_palladium_paste	16	*	A=chera:palladium_ingot,B=chera:conductive_paste,C=chera:conductive_paste,D=chera:conductive_paste,E=chera:conductive_paste
+signal_wire	chera:signal_wire	12	RCR/WWW/RCR	R=mhera:rubber,C=chera:conductive_paste,W=mhera:insulated_copper_cable
+dispatch_card	chera:dispatch_card	1	 S /CBC/ R 	S=chera:sensor,C=chera:conductive_paste,B=chera:transistor_board,R=mhera:rubber
+field_meter	chera:field_meter	1	GSG/CBC/AAA	G=minecraft:glass,S=chera:sensor,C=mhera:insulated_copper_cable,B=chera:transistor_board,A=chera:aluminium_plate
+metering_valve	chera:metering_valve	1	SBS/TPT/ARA	S=chera:seal,B=chera:transistor_board,T=mhera:iron_tank,P=mhera:pump,A=chera:aluminium_plate,R=chera:sensor
+power_cabinet	chera:power_cabinet	1	CSC/BMB/III	C=mhera:coil,S=chera:sensor,B=chera:transistor_board,M=mhera:machine,I=mhera:iron_plate
+service_station	chera:service_station	1	PSP/TMT/VCV	P=mhera:pump,S=chera:field_meter,T=mhera:steel_tank,M=mhera:advanced_machine,V=chera:metering_valve,C=chera:transistor_board
+workshop_controller	chera:workshop_controller	1	SCL/AMA/DPD	S=chera:signal_chip,C=chera:dispatch_card,L=chera:logic_chip,A=chera:composite_plate,M=mhera:advanced_machine,D=chera:memory_chip,P=chera:integrated_board
+wireless_terminal	chera:wireless_terminal	1	 A /MSM/CBC	A=minecraft:iron_bars,M=chera:magnet,S=chera:signal_chip,C=mhera:coil,B=chera:integrated_board

@@ -79,6 +79,7 @@ public final class ProcessNode extends MachineHost
             UNAVAILABLE = 11,
             PROFILE_REMOVED = 12,
             PROFILE_CONFLICT = 13,
+            MANAGED = 18,
             OIL = 20;
     static final int CAPACITY = 2_000_000;
     static final String FLUID_EXPANSION = "mhera:fluid_tank_expansion_upgrade";
@@ -98,7 +99,11 @@ public final class ProcessNode extends MachineHost
     final FluidBank tanks = new FluidBank(this);
     final NonNullList<ItemStack> inventory = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 
-    /** Persistent plant-specific data for the drilling rig and pumpjack. */
+    final Mining mining;
+    WorkshopControl dispatch;
+    long waterBoostUntil = Long.MIN_VALUE;
+
+    /** Persistent plant-specific data for drilling, pumping and mine controllers. */
     public final long[] aux = new long[8];
 
     private long lastTick = Long.MIN_VALUE;
@@ -118,7 +123,9 @@ public final class ProcessNode extends MachineHost
     ProcessNode(BlockPos pos, BlockState state) {
         super(pos, state);
         frame = ((ProcessBlock) state.getBlock()).machine();
+        mining = Mining.NAME.equals(frame) ? new Mining(this) : null;
         name = frame;
+        if (WorkshopControl.device(name)) dispatch = new WorkshopControl(this);
         bindLayout(MachineLayout.of(name));
         recipes = recipesFor(name);
     }
@@ -313,7 +320,33 @@ public final class ProcessNode extends MachineHost
         return true;
     }
 
-    private Process selected() {
+    final Electronics fab = new Electronics();
+
+    /** Prioritizes maximum yield for future batches. Never changes a running reservation. */
+    public void preferYield(boolean enabled) {
+        if (Electronics.wafer(name) && fab.conserve != enabled) {
+            fab.conserve = enabled;
+            setChanged();
+        }
+    }
+
+    boolean ranRecently(long tick) {
+        return status == Electronics.FILTERING && (lastTick == tick || lastTick == tick - 1);
+    }
+
+    void fabStatus(int code) {
+        status = code;
+        running = code == Electronics.FILTERING;
+    }
+
+    Process solderCandidate() {
+        refreshRecipes();
+        if (paused || !unavailable.isEmpty()) return null;
+        for (var recipe : recipes) if (permitted(recipe) && match(recipe) == RUNNING) return recipe;
+        return null;
+    }
+
+    Process selected() {
         return selection >= 0 && selection < recipes.size() ? recipes.get(selection) : null;
     }
 
@@ -352,6 +385,8 @@ public final class ProcessNode extends MachineHost
     boolean validFluid(String id) {
         refreshRecipes();
         if (suspended != null) return false;
+        if (name.equals(WorkshopUtilities.STATION)) return WorkshopUtilities.WATER.equals(id);
+        if (name.equals(WorkshopUtilities.VALVE)) return Chemiera.fluid(id) != Fluids.EMPTY;
         if (name.equals("pumpjack")) return FieldRules.acceptsFluid(id);
         for (var recipe : recipes) {
             if (permitted(recipe))
@@ -458,6 +493,7 @@ public final class ProcessNode extends MachineHost
             return false;
         }
         if (slot < 0 || slot >= layout.inputItems(tray())) return false;
+        if (mining != null) return Mining.accepts(slot, id);
         if (name.equals("drilling_rig"))
             return id.equals("mhera:mining_pipe") || id.equals("chera:drilling_mud");
         if (name.equals("pumpjack")) return FieldRules.acceptsItem(id);
@@ -475,6 +511,7 @@ public final class ProcessNode extends MachineHost
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+        if (mining != null && slot != 0) return false;
         return (slot < OUTPUT || slot == CATALYST)
                 && canPlaceItem(slot, stack)
                 && MachineAccess.permits(this, side, MachineAccess.Channel.ITEM, true);
@@ -490,6 +527,7 @@ public final class ProcessNode extends MachineHost
 
     @Override
     public int automationLimit(int slot, ItemStack stack) {
+        if (mining != null && slot > 0 && slot < OUTPUT) return 1;
         return slot >= CATALYST ? 1 : stack.getMaxStackSize();
     }
 
@@ -510,7 +548,24 @@ public final class ProcessNode extends MachineHost
 
     @Override
     public long maxExtract() {
-        return 0;
+        return name.equals(WorkshopUtilities.CABINET) ? DispatchMath.MAX_POWER : 0;
+    }
+
+    @Override
+    public long faceLimit(Direction side, boolean input) {
+        if (!input && name.equals(WorkshopUtilities.CABINET))
+            return dispatch.utilities.allowance(side);
+        return Long.MAX_VALUE;
+    }
+
+    @Override
+    public double offer() {
+        return name.equals(WorkshopUtilities.CABINET) ? dispatch.utilities.offer() : 0;
+    }
+
+    @Override
+    public double draw(double requested) {
+        return name.equals(WorkshopUtilities.CABINET) ? dispatch.utilities.draw(requested) : 0;
     }
 
     @Override
@@ -541,7 +596,7 @@ public final class ProcessNode extends MachineHost
 
     @Override
     public EnergyGraph.Ports energyPorts() {
-        return PORTS;
+        return name.equals(WorkshopUtilities.CABINET) ? WorkshopUtilities.CABINET_PORTS : PORTS;
     }
 
     @Override
@@ -633,9 +688,13 @@ public final class ProcessNode extends MachineHost
         if (suspended != null) status = profileStatus;
         else if (!unavailable.isEmpty()) status = UNAVAILABLE;
         else if (paused) status = PAUSED;
+        else if (name.equals(Electronics.ROOM)) fab.filter(this, server);
+        else if (WorkshopControl.device(name)) dispatch.tick(server);
+        else if (mining != null) mining.tick(server);
         else if (MachineLayout.FIELD_EQUIPMENT.contains(name)) {
             if (!Plant.tick(this, server)) status = IDLE;
         } else if (factor < 1) status = INCOMPLETE;
+        else if (dispatch != null && job == null && !dispatch.authorized(server)) status = MANAGED;
         else if (poll || job != null || (lastTick + worldPosition.asLong()) % 5 == 0) run(server);
         if (!isRemoved()) {
             int phase = (int) ((lastTick / 6) & 3);
@@ -755,6 +814,10 @@ public final class ProcessNode extends MachineHost
                 for (var option : recipes) {
                     int s = match(option);
                     if (s == RUNNING) {
+                        s = fab.permit(option, server);
+                        if (s != RUNNING) status = s;
+                    }
+                    if (s == RUNNING) {
                         candidate = option;
                         break;
                     }
@@ -766,6 +829,7 @@ public final class ProcessNode extends MachineHost
                 if (candidate == null) return;
             }
             status = match(candidate);
+            if (status == RUNNING) status = fab.permit(candidate, server);
             if (status != RUNNING) return;
             Settings point = new Settings(heat, pressure);
             int remaining =
@@ -773,6 +837,8 @@ public final class ProcessNode extends MachineHost
                             ? activity()
                             : ProcessMath.CATALYST_LIFE;
             Forecast work = ProcessMath.forecast(candidate, point, remaining);
+            int grade = Electronics.wafer(name) ? fab.count(server) : 0;
+            if (grade > 0) work = Fabrication.forecast(work, grade);
             if (!tanks.fits(work.fluids()) || !fitsItems(work.items(), outputCopy())) {
                 status = NO_ROOM;
                 return;
@@ -781,6 +847,7 @@ public final class ProcessNode extends MachineHost
                 status = NO_ENERGY;
                 return;
             }
+            fab.start(candidate, grade);
             job = candidate;
             active = point;
             heldActivity = remaining;
@@ -792,10 +859,13 @@ public final class ProcessNode extends MachineHost
             setChanged();
         }
         status = match(job);
+        if (status == RUNNING && Electronics.wafer(name)) status = fab.permit(job, server);
         if (status != RUNNING) return;
         // Native automation cannot insert into outputs; reserve space again at commit
         // in case the world was saved and later loaded with different stack limits.
-        int step = Math.min(factor, ticks - progress);
+        // Utility cooling increases throughput. The extra work still pays normal FE.
+        int bonus = lastTick < waterBoostUntil && lastTick % 4 == 0 ? 1 : 0;
+        int step = Math.min(factor + bonus, ticks - progress);
         if (step <= 0) {
             cancel();
             return;
@@ -842,6 +912,8 @@ public final class ProcessNode extends MachineHost
                 fillOutput(p.id(), p.amount());
         }
         for (int i = 0; i < out.size(); i++) inventory.set(OUTPUT + i, out.get(i));
+        if (dispatch != null) dispatch.finished(job, rolled, estimate.fluids());
+        fab.finish(job);
         var catalyst = CatalystRule.find(job.catalyst());
         if (catalyst != null) {
             int n = catalyst.afterBatch(used(getItem(CATALYST)), job, active);
@@ -855,6 +927,7 @@ public final class ProcessNode extends MachineHost
     }
 
     private void cancel() {
+        fab.cancel();
         job = null;
         estimate = null;
         progress = 0;
@@ -877,9 +950,14 @@ public final class ProcessNode extends MachineHost
     }
 
     boolean control(int button) {
+        if (mining != null && button != 0) return mining.control(button);
         if (suspended != null && button != 0 && button != 6) return false;
         switch (button) {
             case 0 -> paused = !paused;
+            case 14 -> {
+                if (!Electronics.wafer(name)) return false;
+                preferYield(!fab.conserve);
+            }
             case 1 -> {
                 selection = -1;
                 unavailable = "";
@@ -915,6 +993,8 @@ public final class ProcessNode extends MachineHost
     }
 
     int value(int i) {
+        if (WorkshopControl.device(name) && WorkshopControl.panelField(i)) return dispatch.value(i);
+        if (mining != null && i >= 18 && i < 26) return mining.value(i);
         return switch (i) {
             case 0 -> (int) (energy & 65535);
             case 1 -> (int) (energy >>> 16);
@@ -935,6 +1015,8 @@ public final class ProcessNode extends MachineHost
             case 16 -> heldActivity;
             case 17 -> (freeUpgrade(TANK_UPGRADE) ? 0 : 1) | (freeUpgrade(TRAY_UPGRADE) ? 0 : 2);
             case 34 -> reserved() ? 1 : 0;
+            case 35, 36 -> fab.value(this, i);
+            case 37 -> fab.conserve ? 1 : 0;
             default -> {
                 int n = (i - 18) / 2;
                 yield i % 2 == 0 ? Machines.fluidIndex(tanks.id(n)) : tanks.count(n);
@@ -943,6 +1025,8 @@ public final class ProcessNode extends MachineHost
     }
 
     void write(ObjLongConsumer<String> number, BiConsumer<String, String> text) {
+        if (dispatch != null) dispatch.save(number, text);
+        if (mining != null) mining.save(text);
         if (!name.equals(frame)) {
             text.accept("MachineProfile", name);
             number.accept("MachineLayout", layout.packed());
@@ -961,6 +1045,7 @@ public final class ProcessNode extends MachineHost
     }
 
     void writeBatch(ObjLongConsumer<String> number, BiConsumer<String, String> text) {
+        fab.save(number);
         text.accept(
                 "Choice",
                 !unavailable.isEmpty() ? unavailable : selected() == null ? "" : selected().id());
@@ -982,6 +1067,8 @@ public final class ProcessNode extends MachineHost
     }
 
     void read(ToLongFunction<String> number, Function<String, String> text) {
+        dispatch = WorkshopControl.load(this, number, text);
+        if (mining != null) mining.load(text);
         energy = clamp(number.applyAsLong("Power"), CAPACITY);
         paused = number.applyAsLong("Pause") != 0;
         heat = clamp(number.applyAsLong("Heat"), 3);
@@ -1018,6 +1105,7 @@ public final class ProcessNode extends MachineHost
     }
 
     void readBatch(ToLongFunction<String> number, Function<String, String> text) {
+        fab.read(number);
         source = Catalog.processes();
         recipes = recipesFor(name);
         String choiceKey = java.util.Objects.requireNonNullElse(text.apply("Choice"), "");
@@ -1052,7 +1140,7 @@ public final class ProcessNode extends MachineHost
                             clamp(number.applyAsLong("BatchHeat"), 3),
                             clamp(number.applyAsLong("BatchPressure"), 3));
             heldActivity = clamp(number.applyAsLong("Activity"), ProcessMath.CATALYST_LIFE);
-            estimate = ProcessMath.forecast(job, active, heldActivity);
+            estimate = fab.restore(ProcessMath.forecast(job, active, heldActivity));
             ticks = estimate.ticks();
             progress = clamp(number.applyAsLong("Progress"), ticks - 1);
         }

@@ -15,15 +15,15 @@ EXTERNAL = {
     "minecraft": """bone_meal book brick charcoal clay_ball coal copper_ingot dirt dried_kelp furnace
          glass gold_ingot gravel iron_bars iron_ingot oak_log piston potato pumpkin_seeds raw_copper
          raw_gold raw_iron redstone sand stone string sugar sugar_cane sunflower water wheat
-         calcite cobblestone exposed_copper flint iron_ore oxidized_copper rotten_flesh weathered_copper paper""",
-    "mhera": """advanced_circuit advanced_scanner alloy bio_chaff coal_dust coil copper_plate
+         lapis_lazuli glowstone_dust calcite cobblestone exposed_copper flint iron_ore oxidized_copper rotten_flesh weathered_copper paper""",
+    "mhera": """advanced_miner tin_plate advanced_scanner alloy bio_chaff coal_dust coil copper_plate
          crushed_copper crushed_gold crushed_iron crushed_lead crushed_tin diamond_drill electric_jetpack
          electric_motor energy_crystal iron_casing iron_plate iron_shaft iron_tank lead_ingot machine
          mining_pipe oil_berry plant_ball pump quantum_boots quantum_chestplate quantum_helmet
          quantum_leggings raw_lead raw_tin reinforced_glass silver_dust silver_ingot steam
          tin_casing tin_ingot item_tray_upgrade fluid_tank_expansion_upgrade blast_furnace bronze_casing
          canner clay_dust coke_kiln copper_cable distilled_water double_insulated_gold_cable empty_cell
-         fermenter fluid_cell gold_plate heat_conductor iron_furnace lapis_dust lapotron_crystal
+         fermenter fluid_cell gold_plate heat_conductor iron_furnace lapis_dust
          lead_dust lead_plate metal_former mineral_salt pahoehoe_lava purified_iron resin stone_dust
          tank tin_cable treetap sulfur_dust""",
     "ecera": "culture_medium natural_gas water_gas",
@@ -31,7 +31,7 @@ EXTERNAL = {
 ROOTS = {f"{ns}:{path}" for ns, paths in EXTERNAL.items() for path in paths.split()}
 # Final materials from the linked machines are deliberately absent from ROOTS.
 DERIVED = set(map(full, """
-    m.advanced_re_battery m.boiler_descaler m.carbon_mesh m.carbon_plate m.construction_foam
+    m.lapotron_crystal m.mfe m.mfsu m.advanced_circuit m.advanced_re_battery m.boiler_descaler m.carbon_mesh m.carbon_plate m.construction_foam
     m.coolant m.electric_heat_generator m.electrolyzer m.generator m.heated_chemical_reaction_pool
     m.hydrolysate m.insulated_tin_cable m.iodine m.iridium_ore m.iridium_shard m.kelp_extract
     m.lead_acid_battery m.lithium_dust m.precipitated_silica m.re_battery m.single_use_battery
@@ -85,6 +85,12 @@ def inputs(p):
             required.add("mhera:fluid_tank_expansion_upgrade")
         if any(len(stacks(p[i])) > 4 for i in (2, 4)):
             required.add("mhera:item_tray_upgrade")
+    if p[1] in ("lithographer", "wafer_processor"):
+        required.update(map(full, ("cleanroom_controller", "clean_filter", "clean_panel")))
+    if p[1] == "electronic_workbench":
+        required.add(full("soldering_iron"))
+    if p[1] in ("soldering_machine", "smart_assembler"):
+        required.add(full("drawing_" + p[0][len(p[1])+1:]))
     if p[1] == "distillation_tower":
         required.update(map(full, ("tower_segment", "condenser", "casing")))
     return required
@@ -108,6 +114,17 @@ def reach(oil, eco, guaranteed=False, blocked=()):
         if p[6].startswith("chera:advanced_"):
             result.add(full("spent_" + p[6][6:]))
         rules[p[0]] = inputs(p), result
+    from electronics import BOARDS, CHIPS
+    from mining import MINE_OUTPUTS
+    rules["replication_module"] = {full("logic_chip"), full("memory_chip")}, {full("replication_module")}
+    rules["powered_plate"] = {full("power_chip"), full("m.alloy")}, {full("powered_plate")}
+    rules["redstone_pending"] = set(map(full, ("m.circuit", "v.redstone", "v.lapis_lazuli", "v.glowstone_dust"))), {full("pending_board")}
+    for path in BOARDS:
+        needed = inputs(PROC["electronic_workbench_"+path])
+        rules["draw_"+path] = needed | {full("v.paper")}, {full("drawing_"+path)}
+    for path, bench in zip(CHIPS, ("crystal_slicer", "discrete_fabricator", "soldering_machine", "filter", "wafer_processor")):
+        rules["validate_"+path] = {full(path+"_prototype"), full(bench)}, {full(path+"_design")}
+    rules["deep_mining"] = set(map(full, ("smart_miner", "survey_array", "deep_drill", "excavation_unit"))), set(map(full, MINE_OUTPUTS))
     if oil:
         rules["pumping"] = set(map(full, ("drilling_rig", "pumpjack", "casing", "drilling_mud",
                                           "tower_segment", "m.mining_pipe", "prospector"))), {full("crude_oil")}
@@ -161,9 +178,27 @@ def check_graph():
     made = set().union(*(r[1] for r in rules.values()))
     require((used | made) <= all_known, ("Unknown external ID", (used | made) - all_known))
     terminal = {"drive_conversion_kit", "displacement_agent", "gas_injector", "premium_fuel"}
+    terminal.update(("powered_plate", "replication_module", "graphics_card", "mobile_phone", "laptop", "mine_probe", "mine_dispatch_card", "plant_blueprint"))
     unused = {k for k, kind, *_ in ENTRIES.values()
               if kind in ("fluid", "item", "catalyst") and full(k) not in used and k not in terminal}
     require(not unused, ("No consumers", unused))
+    # Neither transistor line may depend on the other one, an imported drawing, or an MFSU.
+    factory = set(map(full, ("m.mfe","m.lapotron_crystal","soldering_machine","cleanroom_controller",
+                             "crystal_slicer","discrete_fabricator","lithographer","wafer_processor",
+                             "chip_packager","power_chip","integrated_board","drawing_integrated")))
+    for material in ("germanium_transistor","transistor"):
+        blocked = {full(material), full("m.mfsu")}
+        state = reach(False, False, guaranteed=True, blocked=blocked)[0]
+        require(factory <= state, ("MFE start blocked", material, factory-state))
+        require(full("m.mfsu") in reach(False,False,True,{full(material)})[0], ("MFSU",material))
+    chips = {"logic_chip","power_chip","memory_chip","signal_chip"}
+    for key in chips:
+        state = reach(False, False, True, set(map(full,chips-{key})))[0]
+        require(full(key) in state and full("dedicated_processor") not in state, ("Independent research",key))
+    for key in ("cleanroom_controller","electronic_cleaner","resin_board","soldering_iron","pending_board"):
+        state = reach(True,True,blocked={full(key)})[0]
+        require(full("m.mfsu") not in state, ("MFSU bypass",key))
+    print("  Both transistor starts, MFE wafer line, four parallel chip designs and MFSU gates verified")
     for name in ADVANCED:
         restore = [p for p in PROC.values() if full(name) in process(p)[0]]
         require(len(restore) == 1, name)
@@ -175,7 +210,7 @@ def check_graph():
         state = reach(False, False, blocked={full(missing)})[0]
         require(full(machine) in state, ("Bootstrap cycle", machine, missing))
     state = reach(False, False, blocked={"mhera:chemical_reaction_pool", "mhera:advanced_circuit"})[0]
-    for path in ("pyrolyzer", "dissolver", "slow_mill", "filter", "crystallizer"):
+    for path in ("electronic_workbench", "pending_board", "soldering_iron", "carbon_resistor", "paper_capacitor", "solder", "pyrolyzer", "dissolver", "slow_mill", "filter", "crystallizer"):
         require(full(path) in state, ("First workshop gated", path))
     first = PROC["plant_pyrolysis"]
     require(first[8] <= 40 and not first[3] and full("plant_ash") in process(first)[1], first)
@@ -318,7 +353,7 @@ def exchanges(eco):
                    "mhera:coke": 32000, "mhera:ethanol": 96, "mhera:creosote": 32,
                    "mhera:biogas": 64, "mhera:scrap": 1760, "mhera:scrap_box": 16000})
     if eco:
-        prices.update({"mhera:hydrogen": 24, "ecera:natural_gas": 40, "ecera:water_gas": 40})
+        prices.update({"mhera:hydrogen": 24, "ecera:natural_gas": 40, "ecera:water_gas": 40, "chera:syngas": 40, "chera:methane": 40})
     for fuel, rate in prices.items():
         record("burn/" + fuel, {fuel: 1}, {}, -rate)
 

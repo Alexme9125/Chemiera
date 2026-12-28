@@ -55,7 +55,7 @@
 
 机器会自动匹配配方。点击进度箭头或产物栏可[选定工艺](docs/screenshots/recipes.png)，鼠标指向“原料”或“产物”能看每批完整用量。安装百科纪元后，按 `H` 进入“化工纪元”，即可根据生产目标、设备或物料查询工艺。机电纪元分区里的[高炉](docs/screenshots/blast-furnace.png)和[高级充电电池](docs/screenshots/battery.png)等词条也会列出变动后的做法。
 
-[生产指南](docs/PROCESS.md) · [机器界面与百科](docs/WIKIERA.md) · [完整工艺表](spec/processes.tsv) · [工艺和物料变动](docs/LINKAGE.md)
+[后工业生存试玩指南](docs/SURVIVAL.md) · [生产指南](docs/PROCESS.md) · [机器界面与百科](docs/WIKIERA.md) · [完整工艺表](spec/processes.tsv) · [工艺和物料变动](docs/LINKAGE.md)
 
 ## 纪元（Era）模组生态
 

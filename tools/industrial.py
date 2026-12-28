@@ -67,6 +67,30 @@ def resources(version, write, zh, en):
         owner, key = path.split(':')
         write('data/' + owner + folder + key, recipe)
 
+    # Overlay the host IDs only in games with Chemiera. The two orientations remain valid.
+    tag = '#forge:' if forge else '#c:'
+    glow, lapis = tag + 'dusts/glowstone', tag + 'gems/lapis'
+    for suffix, top, side in (('', glow, lapis), ('_vertical', lapis, glow)):
+        create('mhera:observed/advanced_circuit' + suffix, 'chera:pending_board', 1, 'ABA/CDC/ABA',
+               A=tag+'dusts/redstone', B=top, C=side, D=tag+'circuits/basic')
+    create('mhera:uu/advanced_circuit', 'chera:pending_board', 1, U='mhera:uu_matter',
+           B=tag+'circuits/basic', G=glow, H=glow)
+    shaped = 'mhera:industry/shaped/'
+    create(shaped+'mfsu', 'mhera:mfsu', 1, 'ABA/ACA/ADA', A='mhera:lapotron_crystal',
+           B='chera:integrated_board', C='mhera:mfe', D='mhera:advanced_machine')
+    create(shaped+'replicator', 'mhera:replicator', 1, 'ABA/CCC/DED', A='chera:replication_module',
+           B='mhera:reinforced_glass', C='mhera:teleporter', D='mhera:hv_transformer', E='mhera:mfe')
+    create('chera:replication_module', 'chera:replication_module', 1, S='mhera:reinforced_stone',
+           L='chera:logic_chip', M='chera:memory_chip')
+    for armor, layout, extra in (
+        ('helmet', 'ABA/CDC/EFE', dict(A='mhera:reinforced_glass',B='mhera:nano_helmet',E='chera:signal_chip',F='mhera:hazmat_helmet')),
+        ('chestplate', 'ABA/CDC/CEC', dict(A='chera:powered_plate',B='mhera:nano_chestplate',E='mhera:energy_pack')),
+        ('leggings', 'ABA/CDC/ELE', dict(A='mhera:machine',B='mhera:lapotron_crystal',D='mhera:nano_leggings',E=glow,L='chera:logic_chip')),
+        ('boots', 'ABA/CDC/ P ', dict(A='mhera:iridium',B='mhera:nano_boots',C='mhera:rubber_boots',P='chera:power_chip'))):
+        keys = dict(C='mhera:iridium', D='mhera:lapotron_crystal')
+        keys.update(extra)
+        create(shaped+'quantum_'+armor, 'mhera:quantum_'+armor, 1, layout, **keys)
+    create('chera:powered_plate', 'chera:powered_plate', 1, A=tag+'plates/advanced_alloy', P='chera:power_chip')
     create('mhera:industry/shapeless/fertilizer', 'mhera:fertilizer', 2, O='chera:press_cake', B='minecraft:bone_meal')
     # Use a false load condition on the old ID so the underlying recipe cannot reappear.
     create('mhera:industry/shapeless/fertilizer_2', 'mhera:fertilizer', 1,

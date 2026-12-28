@@ -18,6 +18,7 @@ GROUPS = {
     "oils": ("油脂与生物质", "Oils and biofuels", "vegetable_oil"),
     "petroleum": ("石油炼制", "Oil refining", "crude_oil"),
     "organic": ("有机合成", "Organic synthesis", "ethylene"),
+    "electronics": ("电子工业", "Electronics", "electronic_workbench"),
     "polymer": ("高分子材料", "Polymers", "composite_plate"),
 }
 
@@ -83,12 +84,20 @@ def lines(name):
     return [line.split("|") for line in (DATA / name).read_text(encoding="utf8").splitlines() if line.strip()]
 
 
+def extension_rows(kind):
+    with (DATA.parents[1] / "spec/extensions.tsv").open(encoding="utf8") as stream:
+        yield from (row for row in csv.DictReader(stream, delimiter="\t") if row["type"] == kind)
+
+
 def localize(zh, en):
+    for row in extension_rows("text"):
+        zh[row["id"]], en[row["id"]] = row["zh"], row["en"]
     zh["wiki.chera.language"], en["wiki.chera.language"] = "zh_cn", "en_us"
     for path, (a, b, _) in GROUPS.items():
         key = "wiki.chera.group." + path
         zh[key], en[key] = a, b
     titles = {path: (a, b) for path, a, b in lines("process_titles.txt")}
+    titles.update({r["id"]: (r["zh"], r["en"]) for r in extension_rows("process")})
     for metal, name in (("copper", "铜"), ("iron", "铁"), ("gold", "金"), ("tin", "锡"), ("lead", "铅")):
         titles[metal + "_fine_milling"] = ("粗" + name + "研磨", f"Raw {metal} milling")
         titles[metal + "_crushed_milling"] = ("粉碎" + name + "矿石研磨", f"Crushed {metal} milling")
@@ -165,6 +174,10 @@ def generate(out, names, zh, en, write):
 
     articles = {k: (a, b) for k, a, b in lines("guide.txt")}
     summaries = {k: (a, b) for k, a, b in lines("wiki_summaries.txt")}
+    for row in extension_rows("guide"):
+        key = row["id"]
+        articles[key] = row["zh"], row["en"]
+        summaries[key] = row["zh"].split("。")[0] + "。", row["en"].split(". ")[0].rstrip(".") + "."
     routes = {k: (items.split(","), (a, b), (text_a, text_b))
               for k, items, a, b, text_a, text_b in lines("route_guide.txt")}
     if set(routes) != set(ROUTE_GROUPS):
@@ -184,6 +197,8 @@ def generate(out, names, zh, en, write):
     if mismatch:
         raise ValueError("Check Wikiera summaries: " + str(sorted(mismatch)))
 
+    with (DATA.parents[1]/"spec/processes.tsv").open(encoding="utf8") as stream:
+        with_recipes = {row["machine"] for row in csv.DictReader(stream, delimiter="\t")}
     for i, (lang, label) in enumerate((("zh_cn", "zh"), ("en_us", "en"))):
         def tr(a, b):
             return (a, b)[i]
@@ -252,7 +267,7 @@ def generate(out, names, zh, en, write):
             if path in articles:
                 blocks.append(paragraph(articles[path][i]))
             if kind == "machine":
-                if path not in ("drilling_rig", "pumpjack"):
+                if path in with_recipes:
                     blocks.append(paragraph(link("by_machine_" + path, tr("查看本机工艺", "Machine processes"))))
                     related.append(link("machine_operation", tr("机器操作与扩建", "Operating machines")))
                 if path == "pumpjack":
@@ -288,7 +303,7 @@ def intro(create, tr, show, route_link, group_link):
                                     "Craft one plant ash with one bone meal for three Machinera fertilizer. Leach surplus ash with water, filter the slurry, then crystallize the liquor for potassium carbonate.")),
                        show(tr("从热解到结晶", "From wheat to potash"), ["pyrolyzer", "dissolver", "filter", "crystallizer"])),
                section("lookup", tr("配方与反应原理", "Recipes and chemistry"),
-                       bullets([index, machines, changes, gear]),
+                       bullets([index, link("electronics",tr("从第一块电路板到智能工厂","From the first board to smart production")), machines, changes, gear]),
                        note(tr("查询物品", "Item lookup"),
                             tr("在背包或机器界面将鼠标停在物品上，按 §<key;key.wikiera.open_wiki> 可打开对应词条。配方卡右上角可切换合成与用途。",
                                "Hover over an item in an inventory or machine and press §<key;key.wikiera.open_wiki> to open its article. The buttons on each recipe card switch between recipes and uses."))),
@@ -297,6 +312,36 @@ def intro(create, tr, show, route_link, group_link):
                                     "Use brine to make alkali for bauxite leaching. Aluminium plates go into vacuum stills and catalytic pools. Production needs equipment, materials and upgrades. Advancements only record milestones.")),
                        bullets(route_link(key) for key in ROUTE_GROUPS))],
            tags=("化工纪元", "Chemiera", "肥料", "fertilizer"))
+
+    create("electronics", "routes", 6, tr("电子工业与智能工厂", "Electronics and smart production"),
+           tr("用红石工艺生产第一批高级电路板，在 MFE 阶段建成洁净室。", "Solder your first advanced circuits and build a cleanroom at the MFE stage."),
+           "electronic_workbench", [
+               section("overview", tr("手焊与留样", "Soldering and drawings"),
+                       paragraph(tr("按原有摆法制作待焊板。接上电源，给电子工作台装入一块待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击四次。完成后取出高级电路板。用纸右击导出图纸，在另一台工作台或自动焊接机上右击即可导入。",
+                                    "Craft an unfinished board using the familiar layout. Supply the bench with power, one board, two resistors, two capacitors and four solder wires. Use the iron four times. Take the advanced circuit and copy its design with paper. Use the drawing on another bench or a soldering machine.")),
+                       show(tr("制板工具", "Workbench supplies"), ["pending_board","electronic_workbench","soldering_iron","drawing_redstone"])),
+               section("parts", tr("两条分立元件产线", "Two discrete device routes"),
+                       paragraph(tr("炼锌时可从焙砂回收锗。也可以直接用二氧化硅粉和炭粉制取高纯硅。长晶切片后，两种晶片均能用蒸馏水生产晶体管和二极管。改用电子级清洗液，合格数量增加一半。用任意一种晶体管都能造出自动焊接机。",
+                                    "Recover germanium while refining zinc or reduce silica with charcoal. Grow and slice either material. Distilled water is sufficient for transistors and diodes. Electronic cleaner yields 50% more. Either type of transistor can power your first soldering machine.")),
+                       show(tr("共用设备", "Shared equipment"), ["crystal_slicer","discrete_fabricator","transistor_board","soldering_machine"])),
+               section("prototypes", tr("验证原型板", "Commissioning a design"),
+                       paragraph(tr("手焊原型板，手持原型板右击下表对应的运行中设备。用验证样板、掩模基片和清洗液在长晶切片机制版。样板和掩模都能重复使用。四类基础芯片可以按任意顺序研发，专用处理器原型需要全部四类。",
+                                    "Hand-solder a prototype and use it on the matching machine while it runs. Combine the validated design, a mask blank and cleaner in the crystal slicer. Reuse designs and masks. Research the first four in any order, then use all four to prototype a dedicated processor.")),
+                       table([tr("原型板", "Prototype"), tr("验证设备", "Running machine"),tr("用途","Applications")],[
+                           [link("power_prototype",tr("电源管理","Power")),tr("长晶切片机","Crystal slicer"),tr("MFSU、量子护甲","MFSU and quantum armor")],
+                           [link("logic_prototype",tr("逻辑","Logic")),tr("分立器件制造机","Discrete fabricator"),tr("复制机、显卡","Replicator and graphics card")],
+                           [link("memory_prototype",tr("存储","Memory")),tr("自动焊接机","Soldering machine"),tr("复制机、手提电脑","Replicator and laptop")],
+                           [link("signal_prototype",tr("信号处理","Signal")),tr("过滤机","Filter"),tr("量子头盔、手机","Quantum helmet and phone")],
+                           [link("processor_prototype",tr("专用处理器","Processor")),tr("晶圆加工机","Wafer processor"),tr("智能装配、矿场调度","Smart assembly and mine dispatch")]])),
+               section("cleanroom", tr("建造洁净室", "Building a cleanroom"),
+                       paragraph(tr("先试建外尺寸 5 × 5 × 4 的厂房。控制器放在西北底角，向东、南、上三条棱都用壁板。屋顶中央装过滤单元，侧墙装铁门，剩余表面用壁板或玻璃封闭。给控制器和两台室内设备分别供电。开门会暂时降低洁净度。封装机可放在室外。",
+                                    "Start with a 5 × 5 × 4 outer shell. From the northwest floor corner controller, run panel edges east, south and up. Install a roof filter and an iron door. Seal all other faces with panels or glass. Power the controller and both indoor machines separately. Opening the door briefly lowers purity. Package the dies outside.")),
+                       show(tr("晶圆线", "Wafer line"), ["cleanroom_controller","lithographer","wafer_processor","chip_packager"]),
+                       note(tr("良率", "Yield"),tr("交付优先达到 60 即可开工，合格两枚。达到 80 时合格三枚。节料优先等到 95，合格四枚。开工后洁净度不足，整批暂停，物料与进度保留。","Fast mode starts at 60 for two dies. At 80 you get three. Yield mode waits for 95 and delivers four. A drop below the reserved grade pauses production with progress and supplies intact."))),
+               section("supply", tr("扩建工厂", "Expanding the factory"),
+                       paragraph(tr("先给 MFSU 焊好集成主控板，再选择矿场、消费电子或车间联产。工厂间要接通实际物流。无线通信终端传递订单，装卸货仍由运输设备完成。",
+                                    "Solder an integrated controller for the MFSU, then expand into mining, consumer products or workshop orders. Connect actual transport links between plants. Radio carries orders while logistics devices carry cargo.")),
+                       bullets([group_link("electronics"),link("workshop_controller",tr("车间订单","Workshop orders")),link("smart_miner",tr("矿场","Mining")),link("service_station",tr("公共水电","Utilities")),link("plant_blueprint",tr("异地施工","Remote construction"))]))])
 
     create("process_index", "routes", 2, tr("工艺总目", "Process index"),
            tr("按原料或生产目的查找当前世界的工艺。", "Find processes available in this world by material or purpose."),

@@ -68,6 +68,9 @@ smelt_resin - m.resin m.rubber
 tin_wire - m.rubber,m.tin_cable m.insulated_tin_cable
 copper_wire - m.rubber,m.copper_cable m.insulated_copper_cable
 battery - m.insulated_tin_cable,m.tin_casing:4,v.redstone:2 m.re_battery
+mfe - m.energy_crystal:4,m.machine,m.double_insulated_gold_cable:4 m.mfe
+lapotron - m.energy_crystal,m.advanced_circuit:2,m.lapis_dust:6 m.lapotron_crystal
+mfsu - m.mfe,m.advanced_machine,m.lapotron_crystal:6,integrated_board m.mfsu
 generator - m.re_battery,m.iron_plate:3,m.iron_furnace m.generator
 circuit - m.iron_plate,m.insulated_copper_cable:6,v.redstone:2 m.circuit
 board - etched_board:2,v.redstone:4,m.rubber:2 m.circuit:2
