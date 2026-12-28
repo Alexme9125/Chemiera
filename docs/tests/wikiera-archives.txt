@@ -1,0 +1,5 @@
+chera-forge-1.19.2-4.1.0.jar 433 items, 543 textures, 2369 translations, 119 Chemiera articles, 41 Machinera articles, 41 advancements
+chera-forge-1.20.1-4.1.0.jar 433 items, 543 textures, 2369 translations, 119 Chemiera articles, 41 Machinera articles, 41 advancements
+chera-neoforge-1.21.1-4.1.0.jar 433 items, 543 textures, 2369 translations, 119 Chemiera articles, 41 Machinera articles, 41 advancements
+chera-neoforge-26.1.2-4.1.0.jar 433 items, 543 textures, 2369 translations, 119 Chemiera articles, 41 Machinera articles, 41 advancements
+chera-neoforge-26.2-4.1.0.jar 433 items, 543 textures, 2369 translations, 119 Chemiera articles, 41 Machinera articles, 41 advancements

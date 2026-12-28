@@ -1,0 +1,5 @@
+forge 1.19.2 264 item tags (456/456), 189 fluid tags (226/226)
+forge 1.20.1 264 item tags (456/456), 189 fluid tags (226/226)
+neoforge 1.21.1 260 item tags (456/456), 189 fluid tags (226/226)
+neoforge 26.1.2 260 item tags (456/456), 189 fluid tags (226/226)
+neoforge 26.2 260 item tags (456/456), 189 fluid tags (226/226)

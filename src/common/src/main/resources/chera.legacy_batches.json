@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.chemiera.chera.batchmixin",
+  "plugin": "com.chemiera.chera.previous.LegacyMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["ChannelAccess", "PoolGuard", "WorkshopGuard", "ControllerUse"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,77 @@
+{
+  "total": 34,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.chemiera.chera.api.ChemieraApiTest",
+      "passed": [
+        "registrationOrderAndConflictingDefaults()",
+        "defaultsThenJavaThenPackThenWithdrawal()",
+        "badLayoutAndIdentifiersAreRefused()",
+        "failedBatchAndMissingTargetsPreserveIdentity()",
+        "activeServerAndRemoteSnapshotsDoNotLeakAcrossDisconnect()"
+      ]
+    },
+    {
+      "name": "com.chemiera.chera.data.CatalogTest",
+      "passed": [
+        "everyProcessFitsAndAllContentResolves()",
+        "regeneratedCatalystsAlwaysHaveSpentForms()"
+      ]
+    },
+    {
+      "name": "com.chemiera.chera.data.LegacyMaterialsTest",
+      "passed": [
+        "legacyStockIsRetainedAndOnlyProductsChangeWithTheHost()"
+      ]
+    },
+    {
+      "name": "com.chemiera.chera.data.ReservoirTest",
+      "passed": [
+        "signedRegionsShareOneSeededReserve()",
+        "rejectCorruptSaveData()",
+        "everyRecoveryOrderIsFiniteAcrossRestarts()",
+        "staggeredPumpsCannotMultiplyFlowOrBypassCommit()"
+      ]
+    },
+    {
+      "name": "com.chemiera.chera.machine.ProcessMathTest",
+      "passed": [
+        "ammoniaKeepsNitrogenAndHydrogenBalancedAtEveryOperatingPoint()",
+        "automaticSettingsMatchTheCatalogEvenWithOptionalIntegration()",
+        "tankAndTrayUpgradesWorkIndependently()",
+        "recoverySettingsNeverScaleTheGuaranteedAmountOrExchangeRate()",
+        "fixedAndAdditionalOutputsShareOneReservation()",
+        "catalystLossChangesKineticsButCannotMultiplyMetalRecovery()",
+        "aBadProbabilityCannotCreateAnUnreservedStack()"
+      ]
+    },
+    {
+      "name": "com.chemiera.chera.sync.ProcessWireTest",
+      "passed": [
+        "stoppedServersAndReplacedPlayersCannotReceiveQueuedBroadcasts()",
+        "sameServerRejoinsAndLateEventsAreScopedByConnectionIdentity()",
+        "staleFramesCannotReopenACompletedTransfer()",
+        "fragmentsCanArriveBackwardsAndBeRepeatedButCommitOnce()",
+        "switchingServersCleansPartialAndPublishedStateWithoutTouchingAnIntegratedWorld()",
+        "invalidOrAmbiguousPacketsNeverProduceAReplacement()",
+        "localProviderConflictsCannotReplaceARemoteSnapshotOrEraseValidLocalChanges()",
+        "bundledAndExternalProcessesPreserveEveryFieldInOrder()",
+        "aNewJavaBroadcastDuringAnOldOneCannotMixBatchesAcrossRecipients()",
+        "maximumCatalogUsesFullFramesAndRejectsOneExtraByte()",
+        "decodedContentsAreCheckedEvenWhenTheChecksumMatches()",
+        "preflightBoundsEachFieldAndTheTotalPayload()"
+      ]
+    },
+    {
+      "name": "com.chemiera.chera.vehicle.DriveTest",
+      "passed": [
+        "tankCannotBlendOrMintFuel()",
+        "residualEnergySurvivesRefuelingSavingAndConversion()",
+        "controlExpiresOnDriverChangeSilenceOrRelease()"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+${loaderMetadata}
+license="LGPL-3.0-only"
+issueTrackerURL="https://github.com/Alexme9125/Chemiera/issues"
+
+[[mods]]
+modId="chera"
+version="${version}"
+displayName="Chemiera (化工纪元)"
+displayURL="https://github.com/Alexme9125/Chemiera"
+${iconKey}="logo.png"
+logoBlur=false
+authors="Alex9125"
+description="Industrial chemistry for Machinera. Separate ores, synthesize materials, refine fuels and drive heavy machinery."
+
+[[dependencies.chera]]
+modId="neoforge"
+type="required"
+versionRange="[${neoForgeVersion},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.chera]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraftVersion}]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.chera]]
+modId="mhera"
+type="required"
+versionRange="[4.0.0,5.0.0)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="chera.legacy_batches.json"
+
+<% if (minecraftVersion.startsWith('26.')) { %>
+[[mixins]]
+config="chera.legacy_ore_tags.json"
+<% } %>

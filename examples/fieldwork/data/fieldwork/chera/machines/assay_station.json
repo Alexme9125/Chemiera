@@ -1,0 +1,12 @@
+{
+  "input_items": 2,
+  "input_fluids": 1,
+  "output_items": 3,
+  "output_fluids": 1,
+  "catalyst": true,
+  "controls": false,
+  "expandable": false,
+  "icon": "minecraft:spyglass",
+  "name": "淘洗分析台",
+  "translation": "machine.fieldwork.assay_station"
+}

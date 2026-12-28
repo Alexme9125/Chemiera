@@ -1,0 +1,59 @@
+plugins {
+    id 'base'
+    id 'com.diffplug.spotless' version '8.0.0'
+    id 'net.neoforged.moddev' apply false
+    id 'net.neoforged.moddev.legacyforge' apply false
+}
+
+allprojects {
+    group = 'com.chemiera.chera'
+    version = rootProject.property('mod_version')
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    plugins.withId('java') {
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+        }
+        tasks.withType(AbstractArchiveTask).configureEach {
+            preserveFileTimestamps = false
+            reproducibleFileOrder = true
+        }
+    }
+}
+
+tasks.named('build') {
+    dependsOn subprojects.collect { it.tasks.matching { it.name == 'build' } }
+}
+
+spotless {
+    java {
+        target fileTree('src') { include '**/java/**/*.java'; exclude '**/build/**','**/run/**' }
+        googleJavaFormat('1.28.0').aosp()
+    }
+}
+tasks.named('check') {
+    dependsOn subprojects.collect { it.tasks.matching { it.name == 'check' } }
+}
+tasks.register('checkCommonImports') {
+    def shared = fileTree('src/common/src/main/java') { include '**/*.java' }
+    inputs.files(shared)
+    doLast {
+        shared.each { f ->
+            if (f.getText('UTF-8') =~ /(?m)^\s*import\s+(?:static\s+)?net\.(minecraft|neoforged|minecraftforge)\./) {
+                throw new GradleException("Common code imports a platform class in $f")
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'checkCommonImports' }
+
+tasks.register('checkAssetIsolation', Exec) {
+    dependsOn ':neoforge:1.21.1:generateChemieraResources'
+    commandLine providers.gradleProperty('chera.python').getOrElse('python3'),
+            file('tools/verify.py'), '--assets'
+}
+tasks.named('check') { dependsOn 'checkAssetIsolation' }

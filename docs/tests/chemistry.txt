@@ -1,0 +1,12 @@
+  oil=0 eco=0: 254/266 entries, 212 runnable processes, 61 guaranteed goals
+  oil=0 eco=1: 256/266 entries, 226 runnable processes, 61 guaranteed goals
+  oil=1 eco=0: 266/266 entries, 224 runnable processes, 61 guaranteed goals
+  oil=1 eco=1: 266/266 entries, 236 runnable processes, 61 guaranteed goals
+  5 metals × raw/crushed × base/eco: 64 raw equivalents -> 256 -> 320 -> 384 ingots
+  eco=0: 369 closed material balances with free power
+  eco=0: 354 batch and fuel rules, closed gain 0 FE
+  Host reference: free water gives +320 FE per scrap, +3040 FE per scrap box
+  eco=1: 372 closed material balances with free power
+  eco=1: 376 batch and fuel rules, closed gain 0 FE
+  Host reference: free water gives +320 FE per scrap, +3040 FE per scrap box
+236 processes (132 balanced equations, 104 operations), 12 optional. 83 crafting, 4 workshop, 266 registry rows.

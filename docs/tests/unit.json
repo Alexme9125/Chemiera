@@ -1,0 +1,23 @@
+{
+  "com.chemiera.chera.data.CatalogTest": [
+    "everyProcessFitsAndAllContentResolves()",
+    "regeneratedCatalystsAlwaysHaveSpentForms()"
+  ],
+  "com.chemiera.chera.data.ReservoirTest": [
+    "signedRegionsShareOneSeededReserve()",
+    "rejectCorruptSaveData()",
+    "everyRecoveryOrderIsFiniteAcrossRestarts()",
+    "staggeredPumpsCannotMultiplyFlowOrBypassCommit()"
+  ],
+  "com.chemiera.chera.machine.ProcessMathTest": [
+    "ammoniaKeepsNitrogenAndHydrogenBalancedAtEveryOperatingPoint()",
+    "automaticSettingsMatchTheCatalogEvenWithOptionalIntegration()",
+    "tankAndTrayUpgradesWorkIndependently()",
+    "catalystLossChangesKineticsButCannotMultiplyMetalRecovery()"
+  ],
+  "com.chemiera.chera.vehicle.DriveTest": [
+    "tankCannotBlendOrMintFuel()",
+    "residualEnergySurvivesRefuelingSavingAndConversion()",
+    "controlExpiresOnDriverChangeSilenceOrRelease()"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "gui.chera.profile_changed": "机型已切换为 %s（%s）",
+  "gui.chera.profile_busy": "请先结束批次，清空各槽和储罐，再切换机型。",
+  "gui.chera.profile_help": "%s · 主手持高级电路板右击空机可切换机型",
+  "gui.chera.profile_removed": "机型已移除",
+  "gui.chera.profile_conflict": "槽位已变更",
+  "gui.chera.profile_cancel": "可恢复原机型，或先暂停再取消旧批次。",
+  "gui.chera.profile_reclaim": "请取回余料和升级件，或恢复原机型。",
+  "gui.chera.profile_empty": "此机型暂无可用配方。"
+}

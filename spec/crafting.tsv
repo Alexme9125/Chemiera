@@ -1,0 +1,90 @@
+id	output	count	pattern	ingredients
+pyrolyzer	chera:pyrolyzer	1	ICI/GMG/IFI	I=mhera:iron_plate,C=mhera:circuit,G=minecraft:glass,M=mhera:machine,F=minecraft:furnace
+ash_fertilizer	mhera:fertilizer	3	*	A=chera:plant_ash,B=minecraft:bone_meal
+filter_mesh	chera:filter_mesh	2	SIS/ISI/SIS	S=minecraft:string,I=minecraft:iron_bars
+slow_mill	chera:slow_mill	1	SIS/CMC/SPS	S=minecraft:stone,I=mhera:iron_shaft,C=mhera:circuit,M=mhera:machine,P=mhera:iron_plate
+dissolver	chera:dissolver	1	GSG/TMT/ICI	G=minecraft:glass,S=mhera:iron_shaft,T=mhera:iron_tank,M=mhera:machine,I=mhera:iron_plate,C=mhera:circuit
+filter	chera:filter	1	IWI/GMG/ICI	I=mhera:iron_plate,W=chera:filter_mesh,G=minecraft:glass,M=mhera:machine,C=mhera:circuit
+crystallizer	chera:crystallizer	1	GGG/PMP/CHC	G=minecraft:glass,P=mhera:copper_plate,M=mhera:machine,C=mhera:circuit,H=mhera:coil
+refractory	chera:refractory_brick	4	BSB/ICI/BSB	B=minecraft:brick,S=minecraft:sand,I=mhera:iron_plate,C=minecraft:clay_ball
+molten_electrolyzer	chera:molten_electrolyzer	1	ECE/BRB/SMS	E=chera:carbon_electrode,C=mhera:advanced_circuit,B=chera:refractory_brick,R=mhera:iron_tank,S=mhera:steel_casing,M=mhera:machine
+freezer	chera:freezer	1	PEP/CKC/TMT	P=mhera:copper_plate,E=mhera:compressor,C=mhera:circuit,K=mhera:coolant_cell,T=mhera:iron_tank,M=mhera:machine
+condenser	chera:condenser	2	PGP/CTC/PGP	P=mhera:copper_plate,G=minecraft:glass,C=mhera:coil,T=mhera:iron_tank
+vacuum_still	chera:vacuum_still	1	GCG/TPT/AMA	G=minecraft:glass,C=chera:condenser,T=mhera:iron_tank,P=mhera:pump,A=chera:aluminium_plate,M=mhera:machine
+catalytic_pool	chera:catalytic_pool	1	ATA/GPG/CRC	A=chera:aluminium_plate,T=mhera:iron_tank,G=mhera:reinforced_glass,P=mhera:chemical_reaction_pool,C=mhera:advanced_circuit,R=chera:refractory_brick
+steel_mold	chera:steel_mold	1	P P/P P/PPP	P=mhera:steel_plate
+polymer_press	chera:polymer_press	1	PEP/RMR/CSC	P=minecraft:piston,E=mhera:electric_motor,R=mhera:rubber,M=mhera:machine,C=mhera:advanced_circuit,S=chera:steel_mold
+casing	chera:casing	4	SAS/BMB/SAS	S=mhera:steel_plate,A=chera:aluminium_plate,B=chera:refractory_brick,M=mhera:machine
+tower_segment	chera:tower_segment	2	PGP/WTW/PGP	P=chera:aluminium_plate,G=mhera:reinforced_glass,W=chera:filter_mesh,T=chera:casing
+reaction_chamber	chera:reaction_chamber	2	CLG/ATA/GLC	C=mhera:advanced_circuit,L=chera:lining,G=mhera:reinforced_glass,A=chera:casing,T=mhera:steel_tank
+electrode_block	chera:electrode_block	2	ECE/SMS/ECE	E=chera:carbon_electrode,C=mhera:insulated_copper_cable,S=mhera:steel_plate,M=chera:casing
+drilling_rig	chera:drilling_rig	1	PSP/MAM/DCD	P=mhera:mining_pipe,S=mhera:steel_shaft,M=mhera:electric_motor,A=mhera:advanced_machine,D=chera:manganese_steel,C=chera:sensor
+pumpjack	chera:pumpjack	1	SCS/HMP/ATA	S=mhera:steel_shaft,C=chera:bearing,H=chera:hydraulic_cylinder,M=mhera:advanced_machine,P=mhera:pump,A=mhera:steel_plate,T=mhera:steel_tank
+distillation_tower	chera:distillation_tower	1	GCG/TMT/ARA	G=mhera:reinforced_glass,C=chera:condenser,T=chera:tower_segment,M=mhera:advanced_machine,A=chera:casing,R=mhera:advanced_circuit
+potash_fertilizer	chera:potash_fertilizer	2	*	A=chera:potash,B=minecraft:bone_meal
+chloride_fertilizer	chera:potash_fertilizer	3	*	A=chera:potassium_chloride,B=chera:potassium_chloride,C=minecraft:bone_meal
+sulfate_fertilizer	chera:potash_fertilizer	3	*	A=chera:potassium_sulfate,B=minecraft:bone_meal
+phosphate_fertilizer	chera:phosphate_fertilizer	2	*	A=chera:superphosphate,B=minecraft:dirt
+diammonium_fertilizer	chera:phosphate_fertilizer	4	*	A=chera:ammonium_phosphate,B=minecraft:dirt
+nitrogen_fertilizer	chera:nitrogen_fertilizer	3	*	A=chera:ammonium_sulfate,B=minecraft:dirt
+urea_fertilizer	chera:nitrogen_fertilizer	4	*	A=chera:urea,B=minecraft:dirt
+nitrate_fertilizer	chera:nitrogen_fertilizer	3	*	A=chera:calcium_nitrate,B=minecraft:dirt
+bicarbonate_fertilizer	chera:nitrogen_fertilizer	2	*	A=chera:ammonium_bicarbonate,B=minecraft:dirt
+compound_fertilizer	chera:compound_fertilizer	4	*	A=chera:nitrogen_fertilizer,B=chera:phosphate_fertilizer,C=chera:potash_fertilizer
+blend_fertilizer	mhera:fertilizer	4	*	A=chera:compound_fertilizer
+nitrogen_blend	mhera:fertilizer	2	*	A=chera:nitrogen_fertilizer
+phosphate_blend	mhera:fertilizer	2	*	A=chera:phosphate_fertilizer
+potash_blend	mhera:fertilizer	2	*	A=chera:potash_fertilizer
+alumina_charge	chera:alumina_charge	1	*	A=chera:alumina,B=chera:alumina,C=chera:char_dust,D=chera:char_dust,E=chera:char_dust
+copper_catalyst	chera:copper_catalyst	1	*	A=mhera:copper_dust,B=mhera:copper_dust,C=chera:activated_carbon
+acid_catalyst	chera:acid_catalyst	1	*	A=chera:aluminium_chloride,B=chera:silica_gel,C=mhera:silicon_dioxide_dust
+oxide_catalyst	chera:oxide_catalyst	1	*	A=chera:pyrolusite_powder,B=mhera:iron_dust,C=chera:alumina
+carbon_support	chera:carbon_support	2	*	A=chera:activated_carbon,B=chera:activated_carbon,C=chera:silica_gel
+zeolite_catalyst	chera:advanced_zeolite_catalyst	1	SAS/CRC/SAS	S=mhera:silicon_dioxide_dust,A=chera:alumina,C=chera:carbon_support,R=chera:rare_earth_concentrate
+metal_catalyst	chera:advanced_metal_catalyst	1	III/CSC/III	I=mhera:iron_dust,C=mhera:copper_dust,S=chera:carbon_support
+polymer_catalyst	chera:advanced_polymer_catalyst	1	AOA/CSC	A=chera:aluminium_chloride,O=chera:titanium_dioxide,C=chera:carbon_support,S=mhera:silicon_dioxide_dust
+manganese_cell	chera:dry_manganese_pack	1	CPC/IGI/CSC	C=chera:char_dust,P=chera:pyrolusite_powder,I=mhera:iron_casing,G=minecraft:redstone,S=chera:zinc_ingot
+magnet	chera:magnet	2	III/RCR/III	I=mhera:iron_dust,R=chera:rare_earth_alloy,C=mhera:coil
+detector	chera:detector	2	GCG/SRS/GCG	G=minecraft:glass,C=chera:cinnabar,S=chera:conductive_paste,R=mhera:circuit
+optical_crystal	chera:optical_crystal	2	GSG/ARA/GSG	G=minecraft:glass,S=mhera:silicon_dioxide_dust,A=chera:aluminium_plate,R=chera:realgar
+sensor	chera:sensor	4	SDS/CGC/OPO	S=chera:conductive_paste,D=chera:detector,C=mhera:circuit,G=chera:gallium_ingot,O=chera:optical_crystal,P=chera:aluminium_plate
+sensor_standard	chera:sensor	1	SDS/CAC/OPO	S=chera:conductive_paste,D=chera:detector,C=mhera:circuit,A=mhera:advanced_circuit,O=chera:optical_crystal,P=chera:aluminium_plate
+prospector	chera:prospector	1	 S /ACA/MBM	S=chera:sensor,A=chera:aluminium_plate,C=mhera:advanced_scanner,M=chera:magnet,B=chera:manganese_cell
+pipette	chera:pipette	1	 S /GLG/ C 	S=chera:seal,G=minecraft:glass,L=chera:lining,C=mhera:circuit
+assembler	chera:assembler	1	MCM/PAP/IBI	M=mhera:electric_motor,C=chera:sensor,P=chera:composite_plate,A=mhera:advanced_circuit,I=chera:insulator,B=chera:manganese_cell
+drilling_mud	chera:drilling_mud	4	*	A=chera:barite_powder,B=minecraft:clay_ball,C=minecraft:clay_ball,D=chera:soap
+recovered_drilling_mud	chera:drilling_mud	4	*	A=chera:barium_sulfate,B=minecraft:clay_ball,C=minecraft:clay_ball,D=chera:soap
+displacement_agent	chera:displacement_agent	2	*	A=chera:soap,B=chera:soap,C=chera:polyethylene,D=mhera:sodium_sulfate_dust
+asphalt_mix	chera:asphalt_mix	12	*	A=chera:pitch,B=minecraft:gravel,C=minecraft:gravel,D=minecraft:sand
+tailings_asphalt	chera:asphalt_mix	16	*	A=chera:pitch,B=chera:spent_tailings,C=chera:spent_tailings,D=minecraft:gravel
+asphalt	chera:asphalt	2	MM/MM	M=chera:asphalt_mix
+tunnel_segment	chera:tunnel_segment	12	SCS/GAG/SCS	S=minecraft:stone,C=mhera:iron_plate,G=mhera:gypsum_dust,A=chera:composite_plate
+gangue_lining	chera:tunnel_segment	16	SGS/CAC/SGS	S=chera:spent_tailings,G=mhera:gypsum_dust,C=mhera:iron_plate,A=chera:composite_plate
+hydraulic_cylinder	chera:hydraulic_cylinder	2	PLP/SRS/PLP	P=mhera:steel_plate,L=chera:solid_lubricant,S=chera:seal,R=mhera:steel_shaft
+bearing	chera:bearing	4	AMA/SLI/AMA	A=chera:aluminium_plate,M=chera:manganese_steel,S=chera:seal,L=chera:solid_lubricant,I=chera:insulator
+diesel_engine	chera:diesel_engine	1	PHP/BMB/ICI	P=minecraft:piston,H=chera:hydraulic_cylinder,B=chera:bearing,M=mhera:advanced_machine,I=chera:insulator,C=mhera:advanced_circuit
+chassis	chera:chassis	1	MBM/HCH/MBM	M=chera:manganese_steel,B=chera:bearing,H=chera:hydraulic_cylinder,C=chera:casing
+drive_battery	chera:drive_battery	1	ISI/BCB/IPI	I=chera:insulator,S=chera:conductive_paste,B=mhera:lithium_iron_phosphate_battery,C=mhera:advanced_circuit,P=chera:composite_plate
+drive_conversion_kit	chera:drive_conversion_kit	1	MIM/BCB/APA	M=mhera:electric_motor,I=chera:insulator,B=chera:drive_battery,C=chera:sensor,A=chera:magnet,P=chera:composite_plate
+excavator	chera:excavator	1	 HH/ CM/BED	H=chera:hydraulic_cylinder,C=chera:sensor,M=chera:manganese_steel,B=chera:chassis,E=chera:diesel_engine,D=mhera:steel_plate
+bulldozer	chera:bulldozer	1	MMM/HCH/BEB	M=chera:manganese_steel,H=chera:hydraulic_cylinder,C=chera:sensor,B=chera:chassis,E=chera:diesel_engine
+tunnel_borer	chera:tunnel_borer	1	TMT/HCH/BEB	T=chera:titanium_ingot,M=chera:manganese_steel,H=chera:hydraulic_cylinder,C=chera:sensor,B=chera:chassis,E=chera:diesel_engine
+reinforced_tunnel_borer	chera:tunnel_borer	1	VRV/HCH/BEB	V=chera:vanadium_steel,R=mhera:diamond_drill,H=chera:hydraulic_cylinder,C=chera:sensor,B=chera:chassis,E=chera:diesel_engine
+road_roller	chera:road_roller	1	 S /MEM/BPB	S=chera:sensor,M=chera:manganese_steel,E=chera:diesel_engine,B=chera:bearing,P=chera:chassis
+engineering_helmet	chera:engineering_helmet	1	ASA/VCV	A=chera:aluminium_plate,S=chera:sensor,V=chera:visor,C=mhera:advanced_circuit
+engineering_chestplate	chera:engineering_chestplate	1	T T/PEP/IBI	T=chera:titanium_ingot,P=chera:composite_plate,E=mhera:electric_jetpack,I=chera:insulator,B=mhera:energy_crystal
+engineering_leggings	chera:engineering_leggings	1	PMP/H H/B B	P=chera:composite_plate,M=chera:magnet,H=chera:hydraulic_cylinder,B=chera:bearing
+engineering_boots	chera:engineering_boots	1	M M/S S/A A	M=chera:magnet,S=chera:seal,A=chera:aluminium_plate
+quantum_engineering_helmet	chera:quantum_engineering_helmet	1	IPI/EQA/IPI	I=chera:insulator,P=chera:composite_plate,E=chera:engineering_helmet,Q=mhera:quantum_helmet,A=mhera:alloy
+quantum_engineering_chestplate	chera:quantum_engineering_chestplate	1	IPI/EQA/IPI	I=chera:insulator,P=chera:composite_plate,E=chera:engineering_chestplate,Q=mhera:quantum_chestplate,A=mhera:alloy
+quantum_engineering_leggings	chera:quantum_engineering_leggings	1	IPI/EQA/IPI	I=chera:insulator,P=chera:composite_plate,E=chera:engineering_leggings,Q=mhera:quantum_leggings,A=mhera:alloy
+quantum_engineering_boots	chera:quantum_engineering_boots	1	IPI/EQA/IPI	I=chera:insulator,P=chera:composite_plate,E=chera:engineering_boots,Q=mhera:quantum_boots,A=mhera:alloy
+resin_fabric	chera:resin_fabric	2	FUF/ACA/FUF	F=chera:woven_fiber,U=chera:urea_resin,A=chera:acetate_film,C=mhera:carbon_fibre
+phenolic_sheet	chera:phenolic_sheet	2	FPF/CMC/FPF	F=chera:woven_fiber,P=chera:phenolic,C=mhera:carbon_fibre,M=chera:acetate_film
+iron_charge	chera:carbon_iron_charge	1	*	A=minecraft:iron_ingot,B=chera:char_dust
+dust_charge	chera:carbon_dust_charge	1	*	A=mhera:iron_dust,B=chera:char_dust
+reduced_iron_charge	chera:carbon_iron_charge	1	*	A=chera:reduced_iron,B=chera:char_dust
+pickled_casing	chera:casing	4	SAS/BM /SAS	S=chera:clean_steel_plate,A=chera:aluminium_plate,B=chera:refractory_brick,M=mhera:machine
+battery_separator	chera:battery_separator	2	*	A=minecraft:paper,B=minecraft:paper,C=mhera:rubber
+copper_clad_board	chera:copper_clad_board	2	CC/II	C=mhera:copper_plate,I=mhera:iron_plate
+vanadium_catalyst	chera:vanadium_catalyst	1	*	A=chera:vanadium_oxide,B=mhera:silicon_dioxide_dust,C=mhera:silicon_dioxide_dust

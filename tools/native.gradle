@@ -1,0 +1,107 @@
+import java.time.Duration
+
+// Test sources and resources never join the release source set.
+// Each invocation gets a fresh, dedicated GameTest world beneath this project's build directory.
+def versionName = project.ext.minecraftVersion.toString()
+def forgeTest = versionName in ['1.19.2', '1.20.1']
+def modernTest = versionName.startsWith('26.')
+def fixture = rootProject.layout.projectDirectory.dir('src/qa')
+def bridge = forgeTest ? 'forge' : (modernTest ? 'neo26' : 'neo21')
+def nativeGroup = sourceSets.create('nativeQa') {
+    java.srcDirs = [fixture.dir('shared/java'), fixture.dir(bridge + '/java')]
+    if (forgeTest) java.srcDir(fixture.dir((versionName == '1.19.2' ? 'forge19' : 'forge20') + '/java'))
+    if (!modernTest) java.srcDir(fixture.dir('common1/java'))
+    resources.srcDirs = []
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
+def loader = forgeTest ? project.legacyForge : project.neoForge
+def fixtureResources = layout.buildDirectory.dir('generated/nativeQa')
+def qaData = tasks.register('generateNativeQaData', Exec) {
+    inputs.file(rootProject.file('tools/native_fixture.py'))
+    outputs.dir(fixtureResources)
+    commandLine providers.gradleProperty('chera.python').getOrElse('python3'),
+            rootProject.file('tools/native_fixture.py'),versionName,fixtureResources.get().asFile
+}
+tasks.named('processNativeQaResources') {
+    dependsOn qaData
+    from(fixtureResources)
+}
+def qaMod = loader.mods.create('chera_qa') {
+    sourceSet nativeGroup
+}
+def work = layout.buildDirectory.dir("native-tests/${UUID.randomUUID()}")
+def ecosystem = providers.gradleProperty('chera.qa.ecoJar').orElse(
+        providers.gradleProperty('chera.qa.ecoDir').map { dir ->
+            def platform = forgeTest ? 'forge' : 'neoforge'
+            def ecoVersion = providers.gradleProperty('mhera_version').get()
+            "${dir}/src/${platform}/${versionName}/build/libs/ecera-${platform}-${versionName}-${ecoVersion}.jar".toString()
+        })
+if (ecosystem.present) {
+    def jar = rootProject.file(ecosystem.get())
+    if (!jar.isFile()) throw new GradleException("Missing optional Ecolera test JAR: $jar")
+    if (forgeTest) {
+        repositories {
+            exclusiveContent {
+                forRepository {
+                    ivy {
+                        name = 'NativeQaEcolera'
+                        url = jar.parentFile.toURI()
+                        patternLayout { artifact '[artifact]-[revision](.[ext])' }
+                        metadataSources { artifact() }
+                    }
+                }
+                filter { includeGroup('com.ecolera.ecera') }
+            }
+        }
+        configurations.create('nativeQaEco')
+        obfuscation.createRemappingConfiguration(configurations.nativeQaEco)
+        def ecoVersion = providers.gradleProperty('mhera_version').get()
+        dependencies.add('modNativeQaEco', "com.ecolera.ecera:ecera-forge-${versionName}:${ecoVersion}")
+        nativeGroup.runtimeClasspath += configurations.nativeQaEco
+    } else {
+        nativeGroup.runtimeClasspath += files(jar)
+    }
+}
+loader.runs.create('nativeQa') {
+    type = 'gameTestServer'
+    sourceSet = nativeGroup
+    loadedMods.set([loader.mods.getByName('chera'),qaMod])
+    gameDirectory.set(work)
+    systemProperty forgeTest?'forge.enabledGameTestNamespaces':'neoforge.enabledGameTestNamespaces','chera_qa'
+    systemProperty 'chera.qa.run', 'true'
+    if (providers.gradleProperty('chera.qa.processPackDir').isPresent()) {
+        def pack = rootProject.file(providers.gradleProperty('chera.qa.processPackDir').get() + '/stoneworks-' + versionName + '.zip')
+        if (!pack.isFile()) throw new GradleException("Missing example pack $pack")
+        systemProperty 'chera.qa.processPack', pack.absolutePath
+        def fieldwork = new File(pack.parentFile, "fieldwork-" + versionName + ".zip")
+        if (!fieldwork.isFile()) throw new GradleException("Missing rules pack $fieldwork")
+        systemProperty 'chera.qa.gameplayPack', fieldwork.absolutePath
+    }
+    def stockDir = providers.gradleProperty('chera.qa.stockDir')
+    if (stockDir.present) {
+        def fileName = (forgeTest ? 'forge-' : 'neoforge-') + versionName + '.nbt'
+        systemProperty 'chera.qa.stockFile', new File(rootProject.file(stockDir.get()), fileName).absolutePath
+    }
+    systemProperty 'chera.qa.eco',String.valueOf(ecosystem.present)
+}
+tasks.named('runNativeQa',JavaExec) {
+    timeout.set(Duration.ofMinutes(6))
+    doFirst {
+        def dir = work.get().asFile
+        dir.mkdirs()
+        new File(dir, 'server.properties').setText('level-seed=78092191\nspawn-protection=0\n', 'UTF-8')
+        logger.lifecycle("Chemiera native GameTest directory: $dir")
+    }
+    doLast {
+        def file = work.get().file('logs/latest.log').asFile
+        if (!file.isFile()) throw new GradleException("GameTest log missing: $file")
+        def evidence = file.getText('UTF-8')
+        if (providers.gradleProperty('chera.qa.processPackDir').isPresent() && (!evidence.contains('CHERA-QA PASS process_pack ') || !evidence.contains('CHERA-QA PASS gameplay_pack '))) throw new GradleException("Pack reload verification missing: $file")
+        ['mixin_selection','extensions','survival_power','survival_batch','worldgen','integration','machine_ports','first_fertilizer','catalysis','recovery','linkage','copper','assembly','oilfield','earthworks','earthworks_range'].each { key ->
+            if (!evidence.contains("CHERA-QA PASS " + key + " ")) {
+                throw new GradleException("GameTest evidence missing: $key ($file)")
+            }
+        }
+    }
+}

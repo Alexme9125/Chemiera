@@ -1,0 +1,5 @@
+{
+  "info.chera.legacy_converted": "Converted legacy stock to %s × %s",
+  "info.chera.legacy_help": "Sneak and use in the air to switch to the Machinera item.",
+  "info.chera.legacy_balance": "Keeps the stack size, volume, charge and container data."
+}

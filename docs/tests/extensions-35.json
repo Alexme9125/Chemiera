@@ -1,0 +1,316 @@
+{
+  "ok": true,
+  "errors": [],
+  "runs": [
+    {
+      "target": "forge/1.19.2",
+      "ecolera": false,
+      "id": "f8e5a7c7-e06e-4047-8020-364fc6a9ae79",
+      "checks": {
+        "oilfield": "two bores, 514 + 492 mB, shared cap 1006 mB",
+        "integration": "275 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=false",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "mixin_selection": "batch=true ore=absent",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=60 wood=1 blast=8 full IDs and crafting verified",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 2016 FE stored in pyrolyzer, 2784 FE spent after 116 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=78092191 chunks=64 xz=96..223 totals={apatite_ore=1758, argentite=1119, bauxite=1294, cinnabar=503, limestone=29482, mirabilite=390, nickel_copper_sulfide=970, perovskite=1163, pyrolusite=1973, rare_earth_ore=917, realgar=671, sphalerite=1610, spodumene=1138, titanomagnetite=82} river=215 inland=175 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "forge/1.19.2",
+      "ecolera": true,
+      "id": "607942d8-f071-4809-b083-14d5ee1ec0cb",
+      "checks": {
+        "oilfield": "two bores, 514 + 492 mB, shared cap 1006 mB",
+        "integration": "287 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=true",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "mixin_selection": "batch=true ore=absent",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=77 wood=1 blast=14 full IDs and crafting verified",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 2016 FE stored in pyrolyzer, 2784 FE spent after 116 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=78092191 chunks=64 xz=96..223 totals={apatite_ore=1840, argentite=1103, bauxite=1191, cinnabar=534, limestone=29337, mirabilite=382, nickel_copper_sulfide=970, perovskite=1110, pyrolusite=1959, rare_earth_ore=867, realgar=639, sphalerite=1653, spodumene=1204, titanomagnetite=72} river=225 inland=157 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "forge/1.20.1",
+      "ecolera": false,
+      "id": "d878f729-65d2-40c4-af88-4e430f96d165",
+      "checks": {
+        "oilfield": "two bores, 514 + 492 mB, shared cap 1006 mB",
+        "integration": "275 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=false",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "mixin_selection": "batch=true ore=absent",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=60 wood=1 blast=8 full IDs and crafting verified",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 2016 FE stored in pyrolyzer, 2784 FE spent after 116 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=78092191 chunks=64 xz=96..223 totals={apatite_ore=1762, argentite=1063, bauxite=1371, cinnabar=560, limestone=29463, mirabilite=393, nickel_copper_sulfide=977, perovskite=1124, pyrolusite=1928, rare_earth_ore=909, realgar=687, sphalerite=1696, spodumene=1201, titanomagnetite=92} river=216 inland=177 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "forge/1.20.1",
+      "ecolera": true,
+      "id": "9190c930-86ff-44f9-b2d5-255303fdb6a0",
+      "checks": {
+        "oilfield": "two bores, 514 + 492 mB, shared cap 1006 mB",
+        "integration": "287 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=true",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "mixin_selection": "batch=true ore=absent",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=77 wood=1 blast=14 full IDs and crafting verified",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 2016 FE stored in pyrolyzer, 2784 FE spent after 116 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=78092191 chunks=64 xz=96..223 totals={apatite_ore=1761, argentite=1066, bauxite=1371, cinnabar=560, limestone=29458, mirabilite=381, nickel_copper_sulfide=882, perovskite=1138, pyrolusite=2074, rare_earth_ore=928, realgar=639, sphalerite=1617, spodumene=1139, titanomagnetite=103} river=217 inland=164 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "neoforge/1.21.1",
+      "ecolera": false,
+      "id": "8523d43e-4ab3-48e7-a2c7-93246e93e13b",
+      "checks": {
+        "oilfield": "two bores, 410 + 384 mB, shared cap 794 mB",
+        "integration": "275 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=false",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "mixin_selection": "batch=true ore=absent",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=60 wood=1 blast=8 full IDs and crafting verified",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 2016 FE stored in pyrolyzer, 2784 FE spent after 116 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=0 chunks=64 xz=96..223 totals={apatite_ore=1909, argentite=1077, bauxite=1377, cinnabar=495, limestone=31034, mirabilite=465, nickel_copper_sulfide=901, perovskite=1197, pyrolusite=2019, rare_earth_ore=927, realgar=639, sphalerite=1598, spodumene=1216, titanomagnetite=82} river=294 inland=171 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "neoforge/1.21.1",
+      "ecolera": true,
+      "id": "da597a35-dd26-472b-aad9-85eaab013472",
+      "checks": {
+        "oilfield": "two bores, 410 + 384 mB, shared cap 794 mB",
+        "integration": "287 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=true",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "mixin_selection": "batch=true ore=absent",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=77 wood=1 blast=14 full IDs and crafting verified",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 2016 FE stored in pyrolyzer, 2784 FE spent after 116 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=0 chunks=64 xz=96..223 totals={apatite_ore=1910, argentite=1076, bauxite=1374, cinnabar=495, limestone=30987, mirabilite=461, nickel_copper_sulfide=958, perovskite=1156, pyrolusite=2034, rare_earth_ore=893, realgar=645, sphalerite=1669, spodumene=1154, titanomagnetite=93} river=292 inland=169 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "neoforge/26.1.2",
+      "ecolera": false,
+      "id": "4bcc72fc-d527-4996-be9b-ab3caa00c1ce",
+      "checks": {
+        "integration": "274 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=false",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "mixin_selection": "batch=true ore=true",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=60 wood=1 blast=8 full IDs and crafting verified",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "oilfield": "two bores, 410 + 384 mB, shared cap 794 mB",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 1944 FE stored in pyrolyzer, 2856 FE spent after 119 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=0 chunks=64 xz=96..223 totals={apatite_ore=1909, argentite=1077, bauxite=1376, cinnabar=495, limestone=31054, mirabilite=457, nickel_copper_sulfide=901, perovskite=1197, pyrolusite=2019, rare_earth_ore=927, realgar=639, sphalerite=1598, spodumene=1218, titanomagnetite=82} river=287 inland=170 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "neoforge/26.1.2",
+      "ecolera": true,
+      "id": "9b4bc3fc-2135-4b73-b478-db34f0a6eb57",
+      "checks": {
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "oilfield": "two bores, 410 + 384 mB, shared cap 794 mB",
+        "integration": "286 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=true",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "mixin_selection": "batch=true ore=true",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=77 wood=1 blast=14 full IDs and crafting verified",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 1992 FE stored in pyrolyzer, 2808 FE spent after 117 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=0 chunks=64 xz=96..223 totals={apatite_ore=1910, argentite=1076, bauxite=1374, cinnabar=495, limestone=31004, mirabilite=456, nickel_copper_sulfide=958, perovskite=1156, pyrolusite=2034, rare_earth_ore=893, realgar=646, sphalerite=1669, spodumene=1154, titanomagnetite=93} river=285 inland=171 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "neoforge/26.2",
+      "ecolera": false,
+      "id": "b86de950-e242-4a12-8dd0-0d5feee84250",
+      "checks": {
+        "integration": "274 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=false",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "oilfield": "two bores, 410 + 384 mB, shared cap 794 mB",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "mixin_selection": "batch=true ore=true",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=60 wood=1 blast=8 full IDs and crafting verified",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 1944 FE stored in pyrolyzer, 2856 FE spent after 119 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=0 chunks=64 xz=96..223 totals={apatite_ore=1909, argentite=1077, bauxite=1376, cinnabar=495, limestone=31031, mirabilite=457, nickel_copper_sulfide=901, perovskite=1197, pyrolusite=2025, rare_earth_ore=927, realgar=639, sphalerite=1598, spodumene=1216, titanomagnetite=82} river=287 inland=170 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    },
+    {
+      "target": "neoforge/26.2",
+      "ecolera": true,
+      "id": "843fed34-68bc-4fa2-9cb0-762c341d5990",
+      "checks": {
+        "oilfield": "two bores, 410 + 384 mB, shared cap 794 mB",
+        "assembly": "obstruction, resume, 4 segments + condenser, controller and contents recovered once",
+        "recovery": "both byproducts reserve two items, survive full outputs and reload, and commit once",
+        "integration": "287 active process definitions, 4 workshop recipes, 4 armour transfers, Ecolera=true",
+        "worldgen": "all deposits and both freshwater contexts",
+        "machine_ports": "six faces, masking, FE pause, NBT, probability, buckets, cells and menu",
+        "legacy_stock": "host=35 handoff=local acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+        "mixin_selection": "batch=true ore=true",
+        "legacy_migration": "held automatic acid pickling, full CO2 outlet, one fermentation restart, charged blast furnace across saves",
+        "linkage": "host=35 active=77 wood=1 blast=14 full IDs and crafting verified",
+        "extensions": "Java provider, JSON replace/disable, missing dependency, bonus, live edit, rollback and signed save",
+        "process_pack": "live server reload, example ZIP, restore built-in, drop deleted ID",
+        "earthworks_range": "chest interlock, 3x3 bore, occluded dig, reuse spoil",
+        "earthworks": "4 vehicles, 3 lanes, driver interlock, recovered 991 mB, electric conversion and 4096 FE transfer",
+        "survival_power": "one coal, 2040 FE stored in pyrolyzer, 2760 FE spent after 115 process ticks",
+        "survival_batch": "4 wheat, 3840 FE, 2 ash and 1 charcoal",
+        "first_fertilizer": "blocked output, 3840 FE, 2 ash, charcoal and 3 fertilizer",
+        "catalysis": "tank upgrade, iron catalyst, 600 ammonia + 100 nitrogen + 300 hydrogen",
+        "copper": "1 raw copper, 4 + 1 + 1 ingots, 380 mB acid returned"
+      },
+      "worldgen": {
+        "SAMPLE": "seed=0 chunks=64 xz=96..223 totals={apatite_ore=1913, argentite=1076, bauxite=1374, cinnabar=495, limestone=30989, mirabilite=455, nickel_copper_sulfide=958, perovskite=1156, pyrolusite=2033, rare_earth_ore=893, realgar=645, sphalerite=1669, spodumene=1154, titanomagnetite=93} river=285 inland=170 exposed=0",
+        "PASS": "all deposits and both freshwater contexts"
+      },
+      "errors": []
+    }
+  ]
+}

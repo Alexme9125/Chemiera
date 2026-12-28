@@ -1,0 +1,127 @@
+import java.time.Duration
+
+// Launch only in a disposable client profile. The probe is never packaged with Chemiera.
+def v = project.ext.minecraftVersion.toString()
+def old = v in ['1.19.2', '1.20.1']
+def variant = old ? 'forge' : 'neo'
+def tour = v == '1.21.1' && providers.gradleProperty('chera.tour').isPresent()
+def online = providers.gradleProperty('chera.connect').isPresent()
+def selected = providers.gradleProperty('chera.viewers').getOrElse('none')
+def liveDir = providers.gradleProperty('chera.live.dir').getOrElse('')
+def port = providers.gradleProperty('chera.live.port').getOrElse('')
+def viewer = { n -> !(selected in ['jei','emi']) || ((n == 'jei') == (selected == 'jei')) }
+if (online && old && selected != 'none') {
+    configurations.compatTestMods.dependencies.findAll { viewer(it.name) }.each { dep ->
+        dependencies.add('modLocalRuntime', dep.copy())
+    }
+    // Local Forge release jars must pass through the same SRG-to-development remapper as JEI.
+    if (providers.gradleProperty('chera.mezz').isPresent()) {
+        def jar = rootProject.file(providers.gradleProperty('chera.mezz').get())
+        def moduleName = jar.name - '.jar'
+        repositories.exclusiveContent {
+            forRepository {
+                project.repositories.ivy {
+                    name = 'LocalMezzConfig'
+                    url = jar.parentFile.toURI()
+                    patternLayout { artifact '[artifact].[ext]' }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeGroup('com.chemiera.clientqa') }
+        }
+        dependencies.add('modLocalRuntime', "com.chemiera.clientqa:${moduleName}:1")
+    }
+}
+def probe = sourceSets.create('cheraClientProbe') {
+    java.srcDirs = ["${rootDir}/src/clientqa/shared/java", "${rootDir}/src/clientqa/${variant}/java"]
+    def screenSource = v=='26.2'?'after26_2':v=='26.1.2'?'before26_2':'before26'
+    java.srcDir(rootProject.file("src/clientqa/${screenSource}/java"))
+    if(v.startsWith("26.")) java.srcDir(rootProject.file("src/clientqa/notice26/java"))
+    if (online) {
+        for (def section : ['live',v.startsWith('26.')?'live_26':'live_pre26','live_'+v]) {
+            java.srcDir(rootProject.file("src/clientqa/${section}/java"))
+        }
+    } else {
+        java.srcDir(rootProject.file('src/clientqa/' + (tour?'tour':'simple') + '/java'))
+    }
+
+    resources.srcDirs = []
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    if (selected != 'none' && (online || v == '1.21.1')) {
+        if (!old) runtimeClasspath += configurations.compatTestMods.filter { file ->
+            viewer(file.name.tokenize('-').first())
+        }
+        def mezz = providers.gradleProperty('chera.mezz')
+        if (!old && mezz.isPresent()) runtimeClasspath += files(rootProject.file(mezz.get()))
+    }
+    if (v == '1.21.1' && providers.gradleProperty('chera.client.eco').isPresent())
+        runtimeClasspath += files(rootProject.file(providers.gradleProperty('chera.client.eco').get()))
+    if (tour || online || providers.gradleProperty('chera.wiki').isPresent()) {
+        def target = old ? 'forge' : 'neoforge'
+        def libs = old ? 'devlibs' : 'libs'
+        def jar = rootProject.file(providers.gradleProperty('chera.wiki').getOrElse(
+            "../WikiEra/src/${target}/${v}/build/${libs}/wikiera-${target}-${v}-4.1.0.jar".toString()))
+        if (!jar.isFile()) throw new GradleException("Supply -Pchera.wiki with the matching Wikiera development jar: $jar")
+        compileClasspath += files(jar)
+        runtimeClasspath += files(jar)
+    }
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
+def fixture = layout.buildDirectory.dir('generated/clientProbe')
+def generateFixture = tasks.register('generateClientProbe',Exec) {
+    inputs.file(rootProject.file('tools/native_fixture.py'))
+    outputs.dir(fixture)
+    commandLine providers.gradleProperty('chera.python').getOrElse('python3'),
+        rootProject.file('tools/native_fixture.py'), v, fixture.get().asFile
+}
+tasks.named('processCheraClientProbeResources') {
+    dependsOn generateFixture
+    from(fixture) { exclude 'data/**' }
+}
+def api = old ? project.legacyForge : project.neoForge
+def mod = api.mods.create('chera_qa') { sourceSet probe }
+def work = layout.buildDirectory.dir("client-tests/${UUID.randomUUID()}")
+api.runs.create('cheraClient') {
+    client()
+    sourceSet = probe
+    loadedMods.set([api.mods.getByName('chera'),mod])
+    gameDirectory.set(work)
+    programArguments.addAll '--username', 'ChemTester', '--width', '1120', '--height', '700'
+    systemProperty 'chera.test.client', 'true'
+    if (online) {
+        systemProperty 'chera.live.dir', liveDir
+        systemProperty 'chera.live.port', port
+        systemProperty 'chera.live.viewer', selected
+        systemProperty 'chera.live.version', v
+        systemProperty 'chera.live.rejoin', providers.gradleProperty('chera.rejoin').isPresent().toString()
+
+    }
+}
+tasks.named('runCheraClient',JavaExec) {
+    timeout.set(Duration.ofMinutes(online ? 5 : 3))
+    doFirst {
+        def dir = work.get().asFile
+        dir.mkdirs()
+        if (v == '1.20.1') {
+            // Avoid the Forge early-window renderer racing its module loader on macOS.
+            new File(dir, 'config').mkdirs()
+            new File(dir, 'config/fml.toml').setText('earlyWindowControl=false\n', 'UTF-8')
+        }
+        def language = providers.gradleProperty('chera.client.language').getOrElse('zh_cn')
+        new File(dir, 'options.txt').setText('lang:' + language + '\nrenderDistance:4\nsimulationDistance:5\nguiScale:3\ntutorialStep:none\nshowAutosaveIndicator:false\nsoundCategory_master:0.0\nonboardAccessibility:false\n', 'UTF-8')
+        if (tour) new File(dir, 'options.txt').append('pauseOnLostFocus:false\nmaxFps:60\nenableVsync:false\n', 'UTF-8')
+        if(online){
+            if (!new File(liveDir).isAbsolute() || !(port ==~ /[0-9]{1,5}/) || !(selected in ['jei','emi','none','both'])) throw new GradleException('Invalid Chemiera loopback test configuration')
+            new File(dir, 'options.txt').append('skipMultiplayerWarning:true\npauseOnLostFocus:false\nmaxFps:60\nenableVsync:false\n', 'UTF-8')
+        }
+        logger.lifecycle("Chemiera client profile: $dir")
+    }
+    doLast {
+        def log = work.get().file('logs/latest.log').asFile
+        if (online && (!log.isFile() || !log.getText('UTF-8').contains("CHERA-LIVE PASS client"))) throw new GradleException("Online checks incomplete: $log")
+        if (tour && !log.getText('UTF-8').contains("CHERA-TOUR PASS")) throw new GradleException("Tour incomplete: $log")
+        if (!log.isFile() || !log.getText('UTF-8').contains("CHERA-QA PASS client")) {
+            throw new GradleException("Client did not finish loading: $log")
+        }
+    }
+}

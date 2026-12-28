@@ -1,0 +1,17 @@
+id	kind	zh	en
+sulfuric_acid	fluid	硫酸	Sulfuric Acid
+hydrochloric_acid	fluid	盐酸	Hydrochloric Acid
+sulfur_dioxide	fluid	二氧化硫	Sulfur Dioxide
+sulfur_trioxide	fluid	三氧化硫	Sulfur Trioxide
+ethanol	fluid	乙醇	Ethanol
+hydrolysate	fluid	水解糖液	Hydrolysate
+sodium_silicate_solution	fluid	硅酸钠溶液	Sodium Silicate Solution
+gypsum_dust	item	石膏粉	Gypsum Dust
+sodium_sulfate_dust	item	硫酸钠粉	Sodium Sulfate Dust
+precipitated_silica	item	白炭黑	Precipitated Silica
+reinforced_rubber	item	强化橡胶	Reinforced Rubber
+kelp_extract	item	海带浸出物	Kelp Extract
+boiler_descaler	item	锅炉除垢剂	Boiler Descaler
+lead_acid_battery	item	铅酸电池	Lead-Acid Battery
+lithium_iron_phosphate_battery	item	磷酸铁锂电池	Lithium Iron Phosphate Battery
+ternary_lithium_battery	item	三元锂电池	NMC Battery

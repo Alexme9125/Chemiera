@@ -1,0 +1,12 @@
+{
+  "machine": "fieldwork:assay_station",
+  "group": "mineral",
+  "items_in": [{"id":"minecraft:sand","amount":2},{"id":"minecraft:dirt","amount":1}],
+  "fluids_in": [{"id":"minecraft:water","amount":1000}],
+  "items_out": [{"id":"minecraft:clay_ball","amount":1},{"id":"minecraft:gravel","amount":1}],
+  "fluids_out": [{"id":"minecraft:water","amount":750}],
+  "catalyst": "minecraft:flint",
+  "ticks": 80,
+  "fe_per_tick": 16,
+  "note": "把燧石放在独立催化槽中作研磨介质。每批回收 750 mB 水，燧石可继续使用。"
+}

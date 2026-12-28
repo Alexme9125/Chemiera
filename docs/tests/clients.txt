@@ -1,0 +1,27 @@
+neoforge/26.2
+[21:59:15] [Render thread/WARN] [ne.ne.ne.cl.lo.ClientModLoader/LOADING]: Mod mhera uses the deprecated `logoFile` property; change to `bannerFile` and/or (for square icons) `iconFile`
+[21:59:17] [Render thread/INFO] [chera_qa/]: Loading notice button Proceed to main menu
+[21:59:18] [Render thread/INFO] [chera_qa/]: CHERA-QA PASS client 269 items, 第一批肥料 (TitleScreen)
+
+neoforge/26.1.2
+[21:59:32] [Render thread/INFO] [chera_qa/]: CHERA-QA PASS client 269 items, 第一批肥料 (TitleScreen)
+
+forge/1.20.1
+[21:59:55] [Render thread/INFO] [chera_qa/]: CHERA-QA PASS client 269 items, 第一批肥料 (TitleScreen)
+
+forge/1.19.2
+[22:00:19] [Render thread/INFO] [chera_qa/]: CHERA-QA PASS client 269 items, 第一批肥料 (TitleScreen)
+
+neoforge/1.21.1
+[22:04:34] [Render thread/INFO] [co.wi.mc.WikiClientRuntime/]: Loaded Wikiera repository for language 'zh_cn': 3 books
+[22:04:37] [Render thread/INFO] [chera_qa/]: CHERA-QA PASS client 269 items, 第一批肥料 (TitleScreen)
+[22:04:48] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 237.8 milliseconds
+[22:04:49] [Thread-12/INFO] [EMI/]: [EMI] Reloaded plugin from chera in 21ms
+[22:04:53] [IO-Worker-3/INFO] [ChemieraTour/]: CHERA-TOUR 已将截图保存为handbook.png
+[22:04:56] [IO-Worker-1/INFO] [ChemieraTour/]: CHERA-TOUR 已将截图保存为reaction.png
+[22:04:57] [IO-Worker-3/INFO] [ChemieraTour/]: CHERA-TOUR 已将截图保存为theory.png
+[22:04:58] [IO-Worker-5/INFO] [ChemieraTour/]: CHERA-TOUR 已将截图保存为routes.png
+[22:04:59] [IO-Worker-1/INFO] [ChemieraTour/]: CHERA-TOUR 已将截图保存为synthesis.png
+[22:05:01] [IO-Worker-3/INFO] [ChemieraTour/]: CHERA-TOUR 已将截图保存为recipes.png
+[22:05:03] [IO-Worker-3/INFO] [ChemieraTour/]: CHERA-TOUR 已将截图保存为fleet.png
+[22:05:04] [Render thread/INFO] [ChemieraTour/]: CHERA-TOUR PASS

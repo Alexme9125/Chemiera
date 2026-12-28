@@ -1,0 +1,8 @@
+{
+  "life": 2,
+  "wear": 1,
+  "extra_wear": 1,
+  "minimum_efficiency": 60,
+  "spent": "chera:iron_oxide",
+  "regeneration": "fieldwork:restore_iron"
+}

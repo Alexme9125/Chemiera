@@ -1,0 +1,325 @@
+id	kind	zh	en
+pyrolyzer	machine	热解炉	Pyrolysis Furnace
+molten_electrolyzer	machine	熔融电解池	Molten Salt Electrolyzer
+dissolver	machine	搅拌溶解仓	Agitated Dissolver
+slow_mill	machine	慢速研磨机	Low-Speed Mill
+crystallizer	machine	蒸发结晶炉	Evaporative Crystallizer
+vacuum_still	machine	减压蒸馏器	Vacuum Still
+freezer	machine	冷藏冷冻机	Refrigeration Unit
+polymer_press	machine	高分子材料塑形机	Polymer Molding Press
+catalytic_pool	machine	催化反应池	Catalytic Reaction Pool
+filter	machine	过滤机	Filter
+drilling_rig	machine	石油钻井架	Oil Drilling Rig
+pumpjack	machine	抽油机	Pumpjack
+distillation_tower	machine	原油初馏塔	Crude Distillation Tower
+casing	block	工业耐压外壳	Pressure Casing
+tower_segment	block	精馏塔节	Distillation Column Section
+condenser	block	冷凝器	Condenser
+reaction_chamber	block	并联反应室	Parallel Reaction Chamber
+electrode_block	block	电极组	Electrode Bank
+asphalt	block	沥青路面	Asphalt Pavement
+tunnel_segment	block	盾构管片	Tunnel Lining Segment
+bauxite	ore	铝土矿	Bauxite
+mirabilite	ore	芒硝	Mirabilite
+apatite_ore	ore	磷灰石矿石	Apatite Ore
+cinnabar	ore	朱砂	Cinnabar
+limestone	ore	石灰石	Limestone
+perovskite	ore	钙钛矿	Perovskite
+titanomagnetite	ore	钒钛磁铁矿	Vanadiferous Titanomagnetite
+pyrolusite	ore	软锰矿	Pyrolusite
+realgar	ore	雄黄	Realgar
+argentite	ore	辉银矿	Argentite
+rare_earth_ore	ore	稀土矿	Rare Earth Ore
+tunnel_borer	vehicle	盾构机	Tunnel Boring Machine
+bulldozer	vehicle	推土机	Bulldozer
+excavator	vehicle	挖掘机	Excavator
+road_roller	vehicle	压路机	Road Roller
+prospector	tool	石油勘探仪	Oil Prospector
+pipette	tool	定量移液器	Metering Pipette
+assembler	tool	多方块装配器	Multiblock Assembler
+engineering_helmet	armor	智能工程头盔	Smart Engineering Helmet
+engineering_chestplate	armor	复合材料动力胸甲	Powered Composite Chestplate
+engineering_leggings	armor	动力外骨骼护腿	Powered Exoskeleton Leggings
+engineering_boots	armor	磁力工程靴	Magnetic Work Boots
+quantum_engineering_helmet	armor	量子工程头盔	Quantum Engineering Helmet
+quantum_engineering_chestplate	armor	量子工程胸甲	Quantum Engineering Chestplate
+quantum_engineering_leggings	armor	量子工程护腿	Quantum Engineering Leggings
+quantum_engineering_boots	armor	量子工程靴	Quantum Engineering Boots
+iron_catalyst	catalyst	铁基催化剂	Iron Catalyst
+copper_catalyst	catalyst	铜基催化剂	Copper Catalyst
+acid_catalyst	catalyst	固体酸催化剂	Solid Acid Catalyst
+oxide_catalyst	catalyst	复合氧化物催化剂	Mixed Oxide Catalyst
+advanced_zeolite_catalyst	catalyst	分子筛催化剂	Zeolite Catalyst
+advanced_metal_catalyst	catalyst	负载型金属催化剂	Supported Metal Catalyst
+advanced_polymer_catalyst	catalyst	聚合催化剂	Polymerization Catalyst
+plant_ash	item	草木灰	Plant Ash
+gallium_ingot	item	镓锭	Gallium Ingot
+drive_conversion_kit	item	纯电动力改装套件	Electric Drive Conversion Kit
+asphalt_mix	item	沥青混合料	Asphalt Mix
+drilling_mud	item	加重钻井泥浆	Weighted Drilling Mud
+gas_injector	item	注气筒	Gas Injection Cartridge
+displacement_agent	item	化学驱油剂	Oil Displacement Agent
+filter_mesh	item	复合滤网	Woven Filter Mesh
+carbon_electrode	item	炭电极	Carbon Electrode
+activated_carbon	item	活性炭	Activated Carbon
+refractory_brick	item	耐火砖	Refractory Brick
+steel_mold	item	钢制模具	Steel Mold
+aluminium_ingot	item	铝锭	Aluminium Ingot
+manganese_steel	item	锰钢锭	Manganese Steel Ingot
+titanium_ingot	item	钛锭	Titanium Ingot
+magnet	item	稀土永磁体	Rare Earth Magnet
+sensor	item	镓基传感器	Gallium Sensor
+seal	item	弹性密封件	Elastomer Seal
+insulator	item	绝缘件	Electrical Insulator
+visor	item	透明面罩	Clear Visor
+composite_plate	item	纤维增强复合板	Fiber-Reinforced Panel
+hydraulic_cylinder	item	液压缸	Hydraulic Cylinder
+chassis	item	履带底盘	Crawler Chassis
+diesel_engine	item	柴油发动机	Diesel Engine
+drive_battery	item	动力电池组	Traction Battery
+compound_fertilizer	item	复合肥	Compound Fertilizer
+crude_oil	fluid	原油	Crude Oil
+diesel	fluid	柴油	Diesel
+synthetic_diesel	fluid	合成柴油	Synthetic Diesel
+biodiesel	fluid	生物柴油	Biodiesel
+premium_fuel	fluid	高性能燃油	Premium Fuel
+nitrogen	fluid	氮气	Nitrogen
+ammonia	fluid	氨气	Ammonia
+aqueous_ammonia	fluid	氨水	Aqueous Ammonia
+nitric_acid	fluid	硝酸	Nitric Acid
+potassium_hydroxide	fluid	氢氧化钾溶液	Potassium Hydroxide Solution
+calcium_hydroxide	fluid	石灰乳	Milk of Lime
+barium_hydroxide	fluid	氢氧化钡溶液	Barium Hydroxide Solution
+carbon_dioxide	fluid	二氧化碳	Carbon Dioxide
+liquid_air	fluid	液态空气	Liquid Air
+lubricant	fluid	润滑油	Lubricating Oil
+coal_tar	fluid	煤焦油	Coal Tar
+heavy_oil	fluid	重油	Heavy Oil
+vegetable_oil	fluid	植物油	Vegetable Oil
+char_dust	item	炭粉	Charcoal Powder
+char_residue	item	浸取炭渣	Leached Char
+potash	item	碳酸钾	Potassium Carbonate
+quicklime	item	生石灰	Quicklime
+chalk	item	沉淀碳酸钙	Precipitated Calcium Carbonate
+potassium_sulfate	item	硫酸钾	Potassium Sulfate
+potassium_chloride	item	氯化钾	Potassium Chloride
+soda_ash	item	纯碱	Soda Ash
+baking_soda	item	碳酸氢钠	Sodium Bicarbonate
+calcium_chloride	item	氯化钙	Calcium Chloride
+calcium_sulfite	item	亚硫酸钙	Calcium Sulfite
+apatite_powder	item	磷灰石粉	Apatite Powder
+fluorspar	item	萤石精矿	Fluorspar Concentrate
+phosphate_rock	item	磷精矿	Phosphate Concentrate
+superphosphate	item	过磷酸钙	Superphosphate
+barite	item	重晶石精矿	Barite Concentrate
+barite_powder	item	重晶石粉	Barite Powder
+barium_carbonate	item	碳酸钡	Barium Carbonate
+barium_oxide	item	氧化钡	Barium Oxide
+barium_sulfate	item	沉淀硫酸钡	Precipitated Barium Sulfate
+ammonium_sulfate	item	硫酸铵	Ammonium Sulfate
+ammonium_phosphate	item	磷酸氢二铵	Diammonium Phosphate
+ammonium_bicarbonate	item	碳酸氢铵	Ammonium Bicarbonate
+urea	item	尿素	Urea
+calcium_nitrate	item	硝酸钙	Calcium Nitrate
+nitrogen_fertilizer	item	氮肥	Nitrogen Fertilizer
+phosphate_fertilizer	item	磷肥	Phosphate Fertilizer
+potash_fertilizer	item	钾肥	Potash Fertilizer
+silica_gel	item	硅胶干燥剂	Silica Gel
+aluminium_hydroxide	item	氢氧化铝	Aluminium Hydroxide
+alumina	item	氧化铝	Alumina
+red_mud	item	赤泥	Red Mud
+alumina_charge	item	铝电解炉料	Alumina Charge
+aluminium_plate	item	铝板	Aluminium Plate
+aluminium_chloride	item	氯化铝	Aluminium Chloride
+alum	item	明矾	Potassium Alum
+iron_oxide	item	氧化铁	Iron(III) Oxide
+wood_vinegar	fluid	木醋液	Wood Vinegar
+ash_slurry	fluid	草木灰浸出浆	Ash Suspension
+potash_liquor	fluid	碳酸钾浸出液	Potash Liquor
+potassium_brine	fluid	氯化钾溶液	Potassium Chloride Solution
+soda_solution	fluid	碳酸钠溶液	Sodium Carbonate Solution
+calcium_brine	fluid	氯化钙溶液	Calcium Chloride Solution
+phosphate_slurry	fluid	磷矿浆	Phosphate Slurry
+phosphoric_acid	fluid	磷酸	Phosphoric Acid
+gypsum_slurry	fluid	石膏悬浊液	Gypsum Suspension
+nitric_oxide	fluid	一氧化氮	Nitric Oxide
+nitrogen_dioxide	fluid	二氧化氮	Nitrogen Dioxide
+aluminate_slurry	fluid	铝土矿碱浸浆	Bauxite Leach Slurry
+sodium_aluminate	fluid	铝酸钠溶液	Sodium Aluminate Solution
+molten_flux	fluid	熔盐介质	Molten Flux
+alum_liquor	fluid	硫酸铝溶液	Aluminium Sulfate Solution
+carbon_monoxide	fluid	一氧化碳	Carbon Monoxide
+acetic_acid	fluid	乙酸	Acetic Acid
+fine_copper_ore	item	细磨铜矿	Finely Ground Copper Ore
+copper_tailings	item	含铜尾矿	Copper Tailings
+copper_leachate	fluid	铜矿浸出液	Copper Leachate
+copper_mother_liquor	fluid	铜矿母液	Copper Mother Liquor
+fine_iron_ore	item	细磨铁矿	Finely Ground Iron Ore
+iron_tailings	item	含铁尾矿	Iron Tailings
+iron_leachate	fluid	铁矿浸出液	Iron Leachate
+iron_mother_liquor	fluid	铁矿母液	Iron Mother Liquor
+fine_gold_ore	item	细磨金矿	Finely Ground Gold Ore
+gold_tailings	item	含金尾矿	Gold Tailings
+gold_leachate	fluid	金矿浆	Gold Slurry
+gold_mother_liquor	fluid	金矿洗选余液	Gold Washings
+fine_tin_ore	item	细磨锡矿	Finely Ground Tin Ore
+tin_tailings	item	含锡尾矿	Tin Tailings
+tin_leachate	fluid	锡矿浸出液	Tin Leachate
+tin_mother_liquor	fluid	锡矿母液	Tin Mother Liquor
+fine_lead_ore	item	细磨铅矿	Finely Ground Lead Ore
+lead_tailings	item	含铅尾矿	Lead Tailings
+lead_leachate	fluid	铅矿浸出液	Lead Leachate
+lead_mother_liquor	fluid	铅矿母液	Lead Mother Liquor
+gold_grains	item	金粒	Gold Grains
+iron_hydroxide	item	氢氧化铁	Iron(III) Hydroxide
+tin_oxide	item	二氧化锡	Tin Dioxide
+lead_carbonate	item	碳酸铅	Lead Carbonate
+spent_tailings	item	贫化尾渣	Depleted Gangue
+pyrolusite_powder	item	二氧化锰精粉	Manganese Dioxide Concentrate
+manganese_oxide	item	氧化亚锰	Manganese(II) Oxide
+manganese_ingot	item	锰锭	Manganese Ingot
+titanium_dioxide	item	二氧化钛	Titanium Dioxide
+vanadium_oxide	item	五氧化二钒	Vanadium Pentoxide
+vanadium_steel	item	钒钢锭	Vanadium Steel Ingot
+rare_earth_concentrate	item	稀土精矿	Rare Earth Concentrate
+rare_earth_oxide	item	混合稀土氧化物	Mixed Rare Earth Oxides
+rare_earth_alloy	item	稀土合金	Rare Earth Alloy
+silver_concentrate	item	银精矿	Silver Concentrate
+conductive_paste	item	导电银浆	Conductive Silver Paste
+optical_crystal	item	密封光学晶体	Sealed Optical Crystal
+detector	item	密封探测元件	Sealed Detector
+rare_earth_solution	fluid	稀土盐溶液	Rare Earth Chloride Solution
+rare_earth_slurry	fluid	稀土矿浆	Rare Earth Slurry
+silver_slurry	fluid	辉银矿浆	Argentite Slurry
+calcium_granules	item	金属钙颗粒	Calcium Granules
+manganese_cell	item	锰碱电芯	Alkaline Manganese Cell
+carbon_support	item	载体炭块	Carbon Support
+pitch	item	沥青结合料	Paving Binder
+soap	item	脂肪酸钠皂	Sodium Soap
+press_cake	item	油粕	Press Cake
+starch	item	淀粉	Starch
+glucose	item	葡萄糖	Glucose
+cellulose	item	纤维素	Cellulose
+synthetic_wax	item	合成蜡	Synthetic Wax
+solid_lubricant	item	固体润滑块	Solid Lubricant
+sulfur_cake	item	脱硫滤饼	Sulfur Filter Cake
+polyethylene	item	聚乙烯树脂	Polyethylene
+polypropylene	item	聚丙烯树脂	Polypropylene
+polyester	item	聚酯树脂	Polyester Resin
+rubber_compound	item	混炼橡胶	Rubber Compound
+acrylic	item	透明丙烯酸树脂	Acrylic Resin
+phenolic	item	酚醛树脂	Phenolic Resin
+urea_resin	item	脲醛树脂	Urea Resin
+elastomer	item	合成弹性体	Synthetic Elastomer
+acetate_film	item	醋酸纤维薄膜	Cellulose Acetate Film
+woven_fiber	item	高强纤维带	Reinforcement Tape
+bearing	item	自润滑轴承	Self-Lubricating Bearing
+lining	item	防腐内衬	Corrosion-Resistant Lining
+syngas	fluid	合成气	Synthesis Gas
+methanol	fluid	甲醇	Methanol
+formaldehyde	fluid	甲醛溶液	Formaldehyde Solution
+methane	fluid	甲烷	Methane
+ethylene	fluid	乙烯	Ethylene
+propylene	fluid	丙烯	Propylene
+ethane	fluid	乙烷	Ethane
+propane	fluid	丙烷	Propane
+acetaldehyde	fluid	乙醛	Acetaldehyde
+ethanoate	fluid	乙酸乙酯	Ethyl Acetate
+phenol	fluid	苯酚	Phenol
+benzene	fluid	苯	Benzene
+ethylbenzene	fluid	乙苯	Ethylbenzene
+styrene	fluid	苯乙烯	Styrene
+butadiene	fluid	丁二烯	Butadiene
+acetone	fluid	丙酮	Acetone
+isopropanol	fluid	异丙醇	Isopropanol
+glycerol	fluid	甘油	Glycerol
+fatty_acid	fluid	脂肪酸	Fatty Acids
+glycerol_solution	fluid	粗甘油	Crude Glycerol
+sugar_solution	fluid	糖液	Sugar Solution
+ester_oil	fluid	合成酯油	Synthetic Ester Oil
+coal_light_oil	fluid	轻焦油	Coal Light Oil
+tar_oil	fluid	重焦油	Heavy Tar Oil
+tar_pitch	fluid	煤沥青	Coal Tar Pitch
+naphtha	fluid	石脑油	Naphtha
+diesel_cut	fluid	柴油馏分	Gas Oil Fraction
+vacuum_gas_oil	fluid	减压瓦斯油	Vacuum Gas Oil
+lube_cut	fluid	润滑油馏分	Lubricant Distillate
+residue	fluid	渣油	Vacuum Residue
+refinery_gas	fluid	炼厂气	Refinery Gas
+mixed_olefins	fluid	混合烯烃	Mixed Olefins
+cracked_naphtha	fluid	裂解轻油	Cracked Naphtha
+isobutene	fluid	异丁烯	Isobutene
+fuel_additive	fluid	燃油添加剂	Fuel Additive
+acrylate	fluid	甲基丙烯酸甲酯	Methyl Methacrylate
+ethylene_glycol	fluid	乙二醇	Ethylene Glycol
+acrylic_acid	fluid	甲基丙烯酸	Methacrylic Acid
+polystyrene	item	聚苯乙烯	Polystyrene
+terephthalic_acid	item	对苯二甲酸	Terephthalic Acid
+polybutadiene	item	顺丁橡胶	Polybutadiene Rubber
+resin_prepreg	item	树脂预浸料	Resin Prepreg
+resin_fabric	item	脲醛树脂层材	Urea Resin Layup
+phenolic_sheet	item	酚醛层材	Phenolic Layup
+para_xylene	fluid	对二甲苯	p-Xylene
+ethyl_chloride	fluid	氯乙烷	Chloroethane
+industrial_solvent	fluid	工业溶剂	Industrial Solvent
+sulfur_suspension	fluid	回收硫悬浊液	Recovered Sulfur Suspension
+titanium_slurry	fluid	含钛细粒浆	Titanium Fines Slurry
+spodumene	ore	锂辉石矿	Spodumene Ore
+sphalerite	ore	闪锌矿	Sphalerite Ore
+nickel_copper_sulfide	ore	镍铜硫化矿	Nickel-Copper Sulfide Ore
+carbon_iron_charge	item	含碳铁料	Carbon-Bearing Iron Charge
+carbon_dust_charge	item	含碳铁粉炉料	Carbon-Bearing Iron Powder Charge
+carbon_crushed_charge	item	含碳碎铁矿炉料	Carbon-Bearing Crushed Iron Ore Charge
+reduced_iron	item	还原铁	Reduced Iron
+clean_steel_plate	item	洁净钢板	Pickled Steel Plate
+vulcanized_blank	item	硫化胶坯	Vulcanized Rubber Blank
+spinning_pitch	item	可纺沥青	Spinnable Pitch
+pitch_fiber	item	沥青原丝	Pitch Precursor Fiber
+copper_clad_board	item	覆铜基板	Copper-Clad Board
+etched_board	item	蚀刻板	Etched Circuit Board
+washed_fiber	item	洗净纸纤维	Washed Paper Fiber
+wood_residue	item	木质残渣	Wood Pulp Residue
+lead_positive_mix	item	铅正极预制料	Positive Lead Plate Precursor
+dry_battery_pack	item	未注液电池组	Dry Battery Assembly
+battery_separator	item	电池隔板	Battery Separator
+dry_manganese_pack	item	未注液锰碱电芯组	Dry Alkaline Cell Assembly
+lfp_precursor	item	磷酸铁锂前驱体	Lithium Iron Phosphate Precursor
+lfp_cathode	item	磷酸铁锂正极	Lithium Iron Phosphate Cathode
+nmc_precursor	item	三元混合前驱体	Nickel Manganese Cobalt Precursor
+nmc_cathode	item	镍锰钴正极	Nickel Manganese Cobalt Cathode
+lithium_cell_kit	item	锂电芯辅料包	Lithium Cell Assembly Kit
+spodumene_concentrate	item	锂辉石精矿	Spodumene Concentrate
+activated_spodumene	item	活化锂辉石	Activated Spodumene
+aluminosilicate_slag	item	铝硅渣	Aluminosilicate Residue
+lithium_carbonate	item	碳酸锂	Lithium Carbonate
+hydrated_lithium_chloride	item	水合氯化锂	Hydrated Lithium Chloride
+dry_lithium_charge	item	无水锂盐炉料	Anhydrous Lithium Salt Charge
+sphalerite_concentrate	item	闪锌精矿	Sphalerite Concentrate
+zinc_calcine	item	含锌焙砂	Zinc Calcine
+hydrated_zinc_salt	item	水合锌盐	Hydrated Zinc Salt
+dry_zinc_charge	item	无水锌盐炉料	Anhydrous Zinc Salt Charge
+zinc_ingot	item	锌锭	Zinc Ingot
+nickel_copper_concentrate	item	镍铜精矿	Nickel-Copper Concentrate
+nickel_copper_calcine	item	镍铜焙砂	Nickel-Copper Calcine
+pgm_filter_cake	item	含铂族滤饼	Platinum Group Filter Cake
+nickel_ingot	item	镍锭	Nickel Ingot
+cobalt_precipitate	item	含钴沉淀	Cobalt Precipitate
+cobalt_oxide	item	钴氧化物原料	Cobalt Oxide Feed
+pgm_residue	item	铂族残渣	Platinum Group Residue
+iridium_charge	item	含铱炉料	Iridium-Bearing Charge
+vanadium_catalyst	catalyst	钒系催化剂	Vanadium Catalyst
+saline_wastewater	fluid	含盐废水	Saline Wastewater
+sodium_sulfate_liquor	fluid	硫酸钠母液	Sodium Sulfate Mother Liquor
+ferric_etchant	fluid	三氯化铁蚀刻液	Ferric Chloride Etchant
+spent_etchant	fluid	废蚀刻液	Spent Etchant
+ferrous_liquor	fluid	含亚铁离子废液	Ferrous Waste Liquor
+paper_pulp	fluid	纸浆	Paper Pulp
+lithium_leachate	fluid	含锂浸出液	Lithium Leachate
+purified_lithium_liquor	fluid	净锂液	Purified Lithium Liquor
+lithium_chloride_solution	fluid	氯化锂溶液	Lithium Chloride Solution
+zinc_leachate	fluid	含锌浸出液	Zinc Leachate
+purified_zinc_liquor	fluid	净锌液	Purified Zinc Liquor
+nickel_copper_leachate	fluid	镍铜钴浸出液	Nickel-Copper-Cobalt Leachate
+nickel_cobalt_liquor	fluid	镍钴液	Nickel-Cobalt Liquor
+nickel_rich_liquor	fluid	镍富液	Nickel-Rich Liquor
+cobalt_mother_liquor	fluid	含钴母液	Cobalt Mother Liquor

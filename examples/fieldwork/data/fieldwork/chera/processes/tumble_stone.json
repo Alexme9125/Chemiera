@@ -1,0 +1,28 @@
+{
+  "machine": "catalytic_pool",
+  "group": "mineral",
+  "items_in": [
+    {
+      "tag": "fieldwork:stone_items",
+      "amount": 1
+    }
+  ],
+  "fluids_in": [
+    {
+      "tag": "fieldwork:wash_water",
+      "amount": 100
+    }
+  ],
+  "items_out": [
+    {
+      "id": "minecraft:gravel",
+      "amount": 1
+    }
+  ],
+  "catalyst": "minecraft:iron_nugget",
+  "ticks": 40,
+  "fe_per_tick": 16,
+  "heat": 1,
+  "pressure": 1,
+  "note": "演示铁粒作研磨介质的磨损。按推荐档处理两批后，取出氧化铁送往热解炉。"
+}

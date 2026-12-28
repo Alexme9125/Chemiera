@@ -1,0 +1,5 @@
+{
+  "info.chera.legacy_converted": "已将旧库存等量转为 %s × %s",
+  "info.chera.legacy_help": "潜行并对空右击，等量换成机电纪元的对应物料",
+  "info.chera.legacy_balance": "保留件数、流体量、充电量和容器标记"
+}

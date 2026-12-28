@@ -1,0 +1,98 @@
+pyrolyzer|热解植物、煤炭和有机原料，也可煅烧矿物或还原金属氧化物。|Heats plants, coal and organic feedstocks. It also calcines minerals and reduces metal oxides.
+slow_mill|将粗金属或粉碎矿石磨细，供后续浸取和分离。|Grinds raw metals and crushed ores for leaching and separation.
+dissolver|将固体原料与液体混合，用于浸取、溶解和沉淀。|Mixes solids with liquids for leaching, dissolution and precipitation.
+filter|从悬浊液中分离固体和滤液，两种产物分别收集。|Separates suspended solids from liquids and collects both products.
+crystallizer|蒸发溶液中的水分，收集晶体与冷凝水。|Evaporates solutions and recovers crystals and condensate.
+freezer|将空气液化，也可冷却铝酸钠溶液，析出氢氧化铝。|Liquefies air and cools sodium aluminate solution to precipitate aluminium hydroxide.
+molten_electrolyzer|用熔盐电解炉料，制取铝、锰、锂和锌等金属。|Electrolyzes charges in molten flux to recover aluminium, manganese, lithium and zinc.
+vacuum_still|按沸点分离液态空气、焦油或石油馏分，最多同时收集三种流体。|Separates liquid air, tar and petroleum fractions into up to three fluid streams.
+catalytic_pool|用于合成氨、矿液还原和有机合成，可调节温度和压力。|A temperature- and pressure-controlled reactor for ammonia synthesis, metal recovery and organic reactions.
+polymer_press|将树脂、弹性体和层材加工成内衬、密封件或复合板。|Shapes resins, elastomers and laminates into liners, seals and panels.
+drilling_rig|在探明的油田内钻井，完井后由抽油机接替。|Drills a well in a surveyed field for a pumpjack to use.
+pumpjack|从已完工的油井抽取原油，停产后也可用于驱油。|Extracts crude oil from a completed bore and accepts recovery treatments when the field runs dry.
+distillation_tower|将原油分馏成石脑油、柴油馏分和重油。|Separates crude oil into naphtha, gas oil and heavy oil.
+prospector|定位附近的油田，查看剩余储量、采速和可用的驱油措施。|Locates oil fields and reports reserves, flow limits and unused recovery methods.
+pipette|在储罐间定量移液，单次可选 25、50、100、250、500 或 1,000 mB。|Transfers 25, 50, 100, 250, 500 or 1,000 mB at a time.
+assembler|按控制器的结构要求放置部件，或检查尚未装好的位置。|Places parts around a controller and identifies missing components.
+bauxite|冶炼铝的主要矿石，过滤碱浸浆时还可回收镓。|The main ore of aluminium. Filtering the leach slurry can also yield gallium.
+mirabilite|含结晶水的硫酸钠矿物，产于河床和内陆湖底。|A hydrated sodium sulfate mineral found in riverbeds and inland lakes.
+apatite_ore|磷肥和磷酸的原料，洗选时可回收配制熔盐用的萤石精矿。|Supplies phosphate for fertilizer and acid, with fluorspar for molten flux as a byproduct.
+cinnabar|封装后可制成传感器使用的探测元件。|Supplies sealed detectors for sensors.
+limestone|制取生石灰和二氧化碳的原料。|A source of quicklime and carbon dioxide.
+perovskite|含钛和钙的矿石，可用于制取二氧化钛和氯化钙溶液。|Yields titanium dioxide and calcium chloride solution.
+titanomagnetite|稀有的含钒铁矿，可同时回收铁、钛和钒。|A rare iron ore that also yields titanium and vanadium.
+pyrolusite|二氧化锰精粉的来源，供锰碱电芯和锰钢生产使用。|Provides manganese dioxide concentrate for alkaline cells and manganese steel.
+realgar|封装成光学晶体后用于制作传感器。|Supplies sealed optical crystals for sensors.
+argentite|冶炼银的原矿，洗选时能分出重晶石精矿。|A silver ore that also yields barite concentrate during washing.
+rare_earth_ore|加工后可制取永磁体所需的稀土合金。|A source of the rare earth alloy used in permanent magnets.
+spodumene|提取碳酸锂的原料，可继续加工成正极材料或锂粉。|Supplies lithium carbonate for cathode production or refining into lithium dust.
+sphalerite|制锌的主要矿石，焙烧时还可回收二氧化硫。|The primary zinc ore. Roasting also releases sulfur dioxide.
+nickel_copper_sulfide|除镍和铜以外，还能从母液中回收钴，从滤饼中回收铱。|Yields nickel and copper, with cobalt in the mother liquor and iridium in the filter cake.
+ammonia|由氮气和氢气在催化反应池中合成，用于制取氮肥和硝酸。|Made from nitrogen and hydrogen in a catalytic pool for nitrogen fertilizers and nitric acid.
+plant_ash|热解小麦、甘蔗等植物所得的含钾原料。|A potassium-bearing residue from the pyrolysis of wheat, sugar cane and other plants.
+iron_catalyst|合成氨和合成柴油用的可重复使用的催化剂。|A reusable catalyst for ammonia and synthetic diesel.
+engineering_helmet|显示机器状态，辅助探矿和行车。|Monitors machines, scans for ores and warns drivers about fluids.
+engineering_chestplate|支持空中悬停和主手工具充电。|Provides hovering and recharges tools held in the main hand.
+engineering_leggings|消耗电量辅助疾跑。|Uses stored power to assist sprinting.
+engineering_boots|在金属表面附近制动，减轻跌落伤害。|Brakes falls near metal surfaces and reduces fall damage.
+drive_conversion_kit|将工程机械的燃油动力改为电力驱动。|Converts a fuel-powered construction vehicle to electric drive.
+excavator|在指定位置挖取土石，可切换至卸料模式。|Digs at a selected point and switches to unloading mode.
+bulldozer|按铲刃高度削平凸起，或用货仓内的土石填平低地。|Cuts high ground to blade height and fills depressions with stored material.
+tunnel_borer|沿车身朝向开挖隧道，可在掘进时铺设管片。|Bores tunnels along its heading and can install lining segments as it advances.
+road_roller|铺设沥青路面，也可直接碾压土路。|Paves asphalt or compacts a dirt road.
+potash|从草木灰浸出液中结晶得到，用于配制钾肥或与石灰乳反应制取氢氧化钾。|Crystallizes from ash liquor. Use it for potash fertilizer or react it with milk of lime to make potassium hydroxide.
+compound_fertilizer|混合氮肥、磷肥和钾肥制成，也可在催化反应池中造粒。每份可换成 4 份机电纪元肥料。|Blend nitrogen, phosphate and potash fertilizers, or granulate them in a catalytic pool. Each unit converts to four Machinera fertilizer.
+liquid_air|压缩空气冷凝后的产物，经减压蒸馏可分离出氮气和氧气。|Condensed air separates into nitrogen and oxygen in a vacuum still.
+nitrogen|从液态空气中分离，用于合成氨或充装注气筒。|Separated from liquid air for ammonia synthesis or filling gas cartridges.
+nitric_acid|将氨气氧化后吸收二氧化氮制得，可用于浸出铅矿和制取硝酸钙。|Obtained by oxidizing ammonia and absorbing nitrogen dioxide. Used in lead leaching and calcium nitrate production.
+calcium_hydroxide|生石灰加水制得的悬浊液，可吸收二氧化硫或与碳酸钾反应制碱。|A suspension made by adding water to quicklime. It removes sulfur dioxide and reacts with potash to yield potassium hydroxide.
+potassium_hydroxide|将碳酸钾与石灰乳混合，分离沉淀后得到。可用于锰碱电芯注液和乙醇法制生物柴油。|Mix potash with milk of lime and remove the precipitate. The solution fills alkaline cells and catalyzes ethanol-based biodiesel production.
+barite|洗选辉银矿或过滤稀土矿浆时回收的重矿物，可配制钻井泥浆，也可磨粉制取钡盐。|Recovered from argentite washing or rare earth filtration. It adds weight to drilling mud and can be ground for barium salts.
+barium_hydroxide|氧化钡与水反应制得。用它除去硫酸根，可回收沉淀硫酸钡。|Made from barium oxide and water. It removes sulfate ions as a barium sulfate precipitate.
+fine_copper_ore|研磨粗铜或普通粉碎铜矿石所得，送入搅拌溶解仓用硫酸浸出。|Mill raw copper or ordinary crushed copper ore, then leach the fine ore with sulfuric acid in a dissolver.
+copper_leachate|细磨铜矿经硫酸浸出后得到的含铜溶液，通入氢气还原，保留母液继续回收。|A copper-bearing solution from acid leaching. Reduce it with hydrogen and retain the mother liquor.
+copper_mother_liquor|首批铜还原后留下的溶液，配合铁基催化剂和氢气可再回收铜与硫酸。|Liquid left after the first copper reduction. Hydrogen and an iron catalyst recover more copper and sulfuric acid.
+copper_tailings|浸出时分离的固体。装入负载型金属催化剂并通入氢气，可回收最后一份铜。|Solids from the leaching stage. Hydrogen and a supported metal catalyst recover the remaining copper.
+spent_tailings|金属回收后的尾渣，可在沥青混合料和盾构管片配方中代替部分砂石。|Gangue remaining after metal recovery replaces some aggregate in asphalt mix and tunnel lining segments.
+fluorspar|洗选磷灰石矿粉时分离的精矿，与矿物盐水一起送入热解炉制成熔盐。|Recovered by washing ground apatite. Heat with brine in a pyrolysis furnace to prepare molten flux.
+molten_flux|用于熔融电解。电解结束后可将剩余熔盐送回入口，按需补充损耗。|A medium for molten salt electrolysis. Recycle the returned flux and replenish losses between batches.
+alumina|煅烧氢氧化铝得到的氧化物，与炭粉合成铝电解炉料。|Produced by calcining aluminium hydroxide. Combine it with charcoal powder for an alumina charge.
+alumina_charge|氧化铝与炭粉的混合炉料，加入熔盐后可在熔融电解池中制铝。|A blend of alumina and charcoal powder for aluminium electrolysis in molten flux.
+aluminium_ingot|电解铝电解炉料所得，可在机电纪元压缩机中压成铝板。|Produced by molten salt electrolysis. A Machinera compressor presses the ingot into a plate.
+coal_tar|煤炭干馏的液态产物，蒸馏后可分离轻焦油、重焦油和煤沥青。|A liquid product of coal pyrolysis. Distillation separates it into light oil, heavy tar oil and pitch.
+syngas|含一氧化碳和氢气的混合气，用于制取甲醇和合成柴油。|A mixture of carbon monoxide and hydrogen for methanol and synthetic diesel production.
+synthetic_diesel|合成气补氢后经催化制得，可供工程机械和机电纪元半流质发电机使用。|Produced from synthesis gas and extra hydrogen. Fuels construction vehicles and Machinera semifluid generators.
+vegetable_oil|南瓜种子、向日葵和油浆果均可制油，副产油粕可用来制肥。|Extracted from pumpkin seeds, sunflowers or oil berries. The leftover press cake can be used for fertilizer.
+biodiesel|植物油与甲醇或乙醇反应制得的燃料，同时得到粗甘油。|Made by reacting vegetable oil with methanol or ethanol. Collect crude glycerol as a byproduct.
+tar_pitch|煤焦油蒸馏后留下的重馏分，可制成沥青结合料或可纺沥青。|A heavy product of coal tar distillation used for paving binder or spinnable pitch.
+pitch|煤沥青或渣油与沙子制成的铺路材料，配合沙砾或贫化尾渣使用。|A paving material made from sand and coal tar pitch or refinery residue. Mix it with gravel or gangue.
+asphalt_mix|压路机铺设沥青路面所用的材料，作业前放入车载货仓。|The road roller consumes asphalt mix from its hold while paving.
+ethylene|可从混合烯烃中分离，也可由乙醇脱水制得。聚合后制成聚乙烯树脂。|Separated from mixed olefins or made by dehydrating ethanol. Polymerizes into polyethylene.
+polyethylene|乙烯聚合所得的树脂，在高分子材料塑形机中可压制成防腐内衬。|A polymer of ethylene that can be pressed into corrosion-resistant liners.
+lining|由聚乙烯树脂制成，用于制作定量移液器等接触流体的部件。|Made from polyethylene and used in fluid-handling equipment such as the metering pipette.
+elastomer|混炼橡胶交联后得到的材料，可压制成弹性密封件。|Crosslinked rubber compound that can be molded into seals.
+seal|液压缸和自润滑轴承的密封部件，可用强化橡胶或合成弹性体压制。|A seal for hydraulic cylinders and bearings. Mold it from reinforced rubber or synthetic elastomer.
+polyester|对苯二甲酸与乙二醇缩聚所得的树脂，纺丝后制成高强纤维带。|A resin made by condensing terephthalic acid with ethylene glycol. Spin it into reinforcement tape.
+woven_fiber|由聚酯树脂纺成，可与树脂配合制成层材。|Spun from polyester resin and combined with resin to form laminates.
+composite_plate|由酚醛层材或树脂预浸料压制而成，用于工程装备和机械部件。|Pressed from phenolic layup or resin prepreg for engineering armor and machinery.
+diesel|柴油馏分加氢精制或减压瓦斯油加氢裂化所得，可直接作燃料或继续调和。|Produced by hydrotreating gas oil or hydrocracking vacuum gas oil. Use it directly as fuel or blend it further.
+lubricant|可由润滑油馏分加氢精制，也可从合成酯油中精制。与脂肪酸钠皂混合可制固体润滑块。|Refined from petroleum distillate or synthetic ester oil. Blend it with sodium soap to make solid lubricant.
+tunnel_segment|盾构机铺设隧道衬砌所用的构件，在车载货仓内备料。|Stock these segments in a tunnel boring machine to install a lining as it advances.
+carbon_iron_charge|铁锭或还原铁与炭粉混合制成的高炉炉料，可通入空气或氧气炼钢。|Combine an iron ingot or reduced iron with charcoal powder, then smelt with air or oxygen to make steel.
+reduced_iron|高炉用氢气还原铁矿所得，继续炼钢前先与炭粉混合。|Iron recovered in a blast furnace using hydrogen. Mix it with charcoal powder before making steel.
+clean_steel_plate|钢板经盐酸酸洗后制得，可用于制作工业耐压外壳。|Steel plate pickled in hydrochloric acid for pressure casings.
+spinning_pitch|由煤焦油或煤沥青热解制得，可在金属成型机中挤压成原丝。|Produced by heating coal tar or pitch. Extrude it into precursor fiber in the metal former.
+pitch_fiber|可纺沥青挤压成的原丝，送回热解炉炭化后得到碳纤维。|Extruded spinnable pitch that carbonizes into carbon fiber in a pyrolysis furnace.
+zinc_ingot|从闪锌矿提取，制作未注液锰碱电芯组时用作电极材料。|Recovered from sphalerite and used as an electrode material in dry alkaline cell assemblies.
+manganese_cell|将氢氧化钾溶液注入未注液锰碱电芯组制得，可用于一次性电池或石油勘探仪。|Fill a dry alkaline assembly with potassium hydroxide solution. The cells are used in disposable batteries and oil prospectors.
+lithium_carbonate|含锂溶液中加入纯碱沉淀所得，可用于正极前驱体和锂电芯辅料。|Precipitated with soda ash from purified lithium liquor. Used for cathode precursors and cell kits.
+lfp_cathode|将磷酸铁锂前驱体烧结制成，配合锂电芯辅料包组装电池。|Made by sintering a lithium iron phosphate precursor. Combine with a lithium cell kit for battery assembly.
+lithium_cell_kit|由碳酸锂、电池隔板和工业溶剂制成，供磷酸铁锂电池和三元锂电池装配使用。|Made from lithium carbonate, separators and industrial solvent for lithium iron phosphate or nickel manganese cobalt batteries.
+drive_battery|由两块磷酸铁锂电池等部件组装，可用于制造纯电动力改装套件。|Assembled from two lithium iron phosphate batteries and other components for electric drive kits.
+nickel_ingot|从镍铜矿中分离出镍富液，再通氢还原。镍锭可用于制备三元混合前驱体。|Hydrogen reduces nickel-rich liquor from nickel-copper ore. The ingots supply nickel for cathode precursors.
+cobalt_mother_liquor|镍钴分离时得到的含钴溶液，加氢氧化钠溶液可沉钴。|A cobalt-bearing stream left after nickel separation. Add sodium hydroxide solution to precipitate cobalt.
+cobalt_precipitate|含钴母液处理后的沉淀，集中焙烧可制备钴氧化物原料。|A precipitate from cobalt mother liquor. Collect it for calcination into cobalt oxide feed.
+cobalt_oxide|焙烧含钴沉淀所得，与镍、锰和锂盐一起用于制备三元混合前驱体。|Made by calcining cobalt precipitate. Combine it with nickel, manganese and lithium salts for a cathode precursor.
+pgm_filter_cake|浸出镍铜焙砂时分离的滤饼，洗选后可回收铂族残渣。|Separated while leaching roasted nickel-copper concentrate. Wash it to recover platinum group residue.
+pgm_residue|铂族滤饼洗选后留下的固体，积存后用工业溶剂富集铱。|Recovered by washing platinum group filter cake. Accumulate the residue for iridium concentration with industrial solvent.
+iridium_charge|从铂族残渣中富集的炉料，加入熔盐后电解可得铱碎片。|A concentrated charge made from platinum group residue. Electrolyze it with molten flux to obtain iridium shards.

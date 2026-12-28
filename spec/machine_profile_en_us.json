@@ -1,0 +1,10 @@
+{
+  "gui.chera.profile_changed": "Machine set to %s (%s)",
+  "gui.chera.profile_busy": "Finish the batch and empty all slots and tanks before switching machines.",
+  "gui.chera.profile_help": "%s · Right-click the empty machine with an advanced circuit to switch.",
+  "gui.chera.profile_removed": "Profile removed",
+  "gui.chera.profile_conflict": "Layout changed",
+  "gui.chera.profile_cancel": "Restore the original profile or pause and cancel the batch.",
+  "gui.chera.profile_reclaim": "Remove contents and upgrades or restore the original profile.",
+  "gui.chera.profile_empty": "No recipes available for this machine."
+}

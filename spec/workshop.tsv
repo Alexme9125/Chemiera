@@ -1,0 +1,5 @@
+machine	input	count	output	amount
+compressor	mhera:iron_dust	2	chera:iron_catalyst	1
+compressor	chera:char_dust	3	chera:carbon_electrode	1
+compressor	chera:aluminium_ingot	1	chera:aluminium_plate	1
+macerator	chera:barite	1	chera:barite_powder	1

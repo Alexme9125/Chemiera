@@ -1,0 +1,2882 @@
+[
+  {
+    "version": "26.1.2",
+    "viewer": "emi",
+    "steps": [
+      {
+        "step": 0,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 1,
+        "action": "remove",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 2,
+        "action": "open",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "open",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 3,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "efac3cef870cad6cf2fe36a68ae8ab96d074f33e3508a5e0c3da40ad586fa7aa"
+      },
+      {
+        "step": 4,
+        "action": "install",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 5,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "2a637332e5aa2d0cbd76ce844cb94bd41352a447aa3f8a31670c4053e29141da"
+      },
+      {
+        "step": 6,
+        "action": "reload",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 7,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "310fcdd0feebc2aaa7f13792f851d5d2c2d5b20057ec1c7f8f10e233a25c3bbb"
+      },
+      {
+        "step": 8,
+        "action": "remove",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 9,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "cd210fc320e0e23a321c9c46e11d934991e8c4db8df2feea795953058bf6562d"
+      },
+      {
+        "step": 10,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 11,
+        "action": "guide",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "guide",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 12,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "0e1f011738143cb7f1e1b5d30456951676046e2cb8e68001c07a4f1b1d6acc76"
+      },
+      {
+        "step": 13,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 14,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "20f38491419a05f84acea0345e2069687c873b4af0cf6667b1e3a1a87a9742c9"
+      },
+      {
+        "step": 15,
+        "action": "reload",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 16,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "28caaed7d655f1ee4f8209daa3c3cd363374df9f5583b03cb1151370834b450c"
+      },
+      {
+        "step": 17,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 18,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "d5686542a3300d47da21f80c597171ae6458ae5bc3081afd54c8127e3d9344be"
+      },
+      {
+        "step": 19,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 20,
+        "action": "assay",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "7ad04babcd2ad2f5652948488858ad2f2a8df99dc5b60c7ff055a4cc8efd0f0b"
+      },
+      {
+        "step": 21,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 22,
+        "action": "removed",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "3d419eb304d904f86ec317ad4aefd1b8faa721959548ecbaa21726c9fe4944f1"
+      },
+      {
+        "step": 23,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 24,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 25,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "94f185060b3c125cddebdb650081b8acb7fd09c21bb32ec10817a30336754f9f"
+      },
+      {
+        "step": 26,
+        "action": "install",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 27,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "7d9b773389fc71f14ed88eb8f1390a11c99827644a4472812b048b185a9b877a"
+      },
+      {
+        "step": 28,
+        "action": "reload",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 29,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "aa0cbf0eb73f493bafc7f0b19d9ae4eb1d5b513b4793cea667e11cfc141d21e3"
+      },
+      {
+        "step": 30,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 31,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "56018f59c810b8d82ea12b21465dde59a6a394d3c9a1b33fff3a9cdc6f3d7b0e"
+      },
+      {
+        "step": 32,
+        "action": "override",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "override",
+          "false",
+          "none",
+          271,
+          47,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 33,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "590be4354d82748e08c1a154d25615fe517eb14326f36bde240af619f32f1ad9"
+      },
+      {
+        "step": 34,
+        "action": "withdraw",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "withdraw",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 35,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "1f321d3e9c56c94e3fd4dccf3c21495e368fb2c1cc518fca343779fcf477b94f"
+      },
+      {
+        "step": 36,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 37,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 38,
+        "action": "open_assay",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 39,
+        "action": "view_assay",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "d9ab7eca77de58ad516fd1d2de13acb9db587da87f4f58daaa7259199afc8185"
+      },
+      {
+        "step": 40,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 41,
+        "action": "no_assay",
+        "screen": "InventoryScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "8d14bb720d798fa8c7c8b8b7e2d3de4531b29db39b0871edad1fa4e2080c4975"
+      },
+      {
+        "step": 42,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 43,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 44,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 45,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 46,
+        "action": "reconnect",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 47,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 48,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 49,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "5256103980b28b33c548ebde7702fa4eaab68fd89a0859d20ca983d07576575f"
+      },
+      {
+        "step": 50,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 51,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 52,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      }
+    ],
+    "connection": "c3el22vr6w8",
+    "images": {
+      "3": "26.1.2/emi/03-mill-off.png",
+      "5": "26.1.2/emi/05-mill-on.png",
+      "7": "26.1.2/emi/07-mill-on.png",
+      "9": "26.1.2/emi/09-mill-off.png",
+      "12": "26.1.2/emi/12-book-off.png",
+      "14": "26.1.2/emi/14-book-on.png",
+      "16": "26.1.2/emi/16-book-on.png",
+      "18": "26.1.2/emi/18-book-off.png",
+      "20": "26.1.2/emi/20-assay-on.png",
+      "22": "26.1.2/emi/22-removed-off.png",
+      "25": "26.1.2/emi/25-visible-off.png",
+      "27": "26.1.2/emi/27-visible-on.png",
+      "29": "26.1.2/emi/29-visible-on.png",
+      "31": "26.1.2/emi/31-visible-off.png",
+      "33": "26.1.2/emi/33-visible-off.png",
+      "35": "26.1.2/emi/35-visible-off.png",
+      "39": "26.1.2/emi/39-view_assay-on.png",
+      "41": "26.1.2/emi/41-no_assay-off.png",
+      "49": "26.1.2/emi/49-visible-on.png"
+    },
+    "disconnect_warnings": [
+      "EMI grindstone recipe during disconnect"
+    ],
+    "server_sha256": "e53188bc244f2f00a8b106ce37743a58620e06417d28854fd21243746fcda076",
+    "client_sha256": "c82bd1cbd1818aa74f83d3d7c50d08d0dae82946dc594d1a9e59c899f02eee41",
+    "combined_jei_runtime": []
+  },
+  {
+    "version": "26.1.2",
+    "viewer": "both",
+    "steps": [
+      {
+        "step": 0,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 1,
+        "action": "remove",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 2,
+        "action": "open",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "open",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 3,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "02700ebfc8d870474afbb1246cfda11bb03316f23d89ed6c589262eacf891101"
+      },
+      {
+        "step": 4,
+        "action": "install",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 5,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "cc3da9334a1200f0a1156c7ae25722b7a999cc3f08c363357fc75cd82edfb02c"
+      },
+      {
+        "step": 6,
+        "action": "reload",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 7,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "829de1d5a20ed4536118052ed932edeae046a16af9b41d5f5f294c00063cb20f"
+      },
+      {
+        "step": 8,
+        "action": "remove",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 9,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "f6ed3c5318ee7a337ab1427c45edc0d5185eec7d22a1b388d896b14360d1d1b2"
+      },
+      {
+        "step": 10,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 11,
+        "action": "guide",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "guide",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 12,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "3d423bad30ca4fd982c3f09c2d2750c095c8ac7b9805ed8caa4baa6d86838991"
+      },
+      {
+        "step": 13,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 14,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "5ed1fadb89f33888515f5359d7049329a05e4cc00165a819054a4cc691ca9539"
+      },
+      {
+        "step": 15,
+        "action": "reload",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 16,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "cbdd56f47a09d3781adc7ec7393ab0bfc2e89a45b58d8ebd1c4d67eff6c25198"
+      },
+      {
+        "step": 17,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 18,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "0769dccbcda91ede510eff41ae44763d4f58f29a420fd85021163bad33b73734"
+      },
+      {
+        "step": 19,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 20,
+        "action": "assay",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "66372e3232310c711804221ab83af96b26827217f6e4858d71c18383dc961d9a"
+      },
+      {
+        "step": 21,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 22,
+        "action": "removed",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "01a6ce72847c2b488ff031401f2183c50ef6e0a3d016e705db1d635f0cc50abe"
+      },
+      {
+        "step": 23,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 24,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 25,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "6cf4015558deaeaf79944c997eb05c3002e003cad0d1b1810022e7ebcc651e59"
+      },
+      {
+        "step": 26,
+        "action": "install",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 27,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "19849d80e3b00f474058a1000718e6f0f6f449954b6ad437b78a3b9b597d77db"
+      },
+      {
+        "step": 28,
+        "action": "reload",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 29,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "8d0e375aa00656c4d76a18348f1823a74629acb93e7b947513ad44cffdf22e44"
+      },
+      {
+        "step": 30,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 31,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "8f8146fc157fa58ff4f48662b97c52fa9f0b5c873eb5ecccd98a3633886aaae3"
+      },
+      {
+        "step": 32,
+        "action": "override",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "override",
+          "false",
+          "none",
+          271,
+          47,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 33,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "fdab87419099e1246ebfe553f764060f1c0034f71c972bc8f621a640b9a8a695"
+      },
+      {
+        "step": 34,
+        "action": "withdraw",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "withdraw",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 35,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "ed33c766042219309766d88e987caa1e004c94b355b835062193091b3a900b9c"
+      },
+      {
+        "step": 36,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 37,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 38,
+        "action": "open_assay",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 39,
+        "action": "view_assay",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "0b4403b994433c93b8c0f6ecec7097cefcff77326704c1efb4e52d9c67731d66"
+      },
+      {
+        "step": 40,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 41,
+        "action": "no_assay",
+        "screen": "InventoryScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "055ba08596fa5d8fbaddc672f98504a5c4f9dc8577fa100b0875d29131ace1f0"
+      },
+      {
+        "step": 42,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 43,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 44,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 45,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 46,
+        "action": "reconnect",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 47,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 48,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 49,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "f654a329ce4eaf657d50e34aa1cfebb052728e1c8dc78c1517ea0d5ea2a8216b"
+      },
+      {
+        "step": 50,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 51,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 52,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      }
+    ],
+    "connection": "c3eln3v1gli",
+    "images": {
+      "3": "26.1.2/both/03-mill-off.png",
+      "5": "26.1.2/both/05-mill-on.png",
+      "7": "26.1.2/both/07-mill-on.png",
+      "9": "26.1.2/both/09-mill-off.png",
+      "12": "26.1.2/both/12-book-off.png",
+      "14": "26.1.2/both/14-book-on.png",
+      "16": "26.1.2/both/16-book-on.png",
+      "18": "26.1.2/both/18-book-off.png",
+      "20": "26.1.2/both/20-assay-on.png",
+      "22": "26.1.2/both/22-removed-off.png",
+      "25": "26.1.2/both/25-visible-off.png",
+      "27": "26.1.2/both/27-visible-on.png",
+      "29": "26.1.2/both/29-visible-on.png",
+      "31": "26.1.2/both/31-visible-off.png",
+      "33": "26.1.2/both/33-visible-off.png",
+      "35": "26.1.2/both/35-visible-off.png",
+      "39": "26.1.2/both/39-view_assay-on.png",
+      "41": "26.1.2/both/41-no_assay-off.png",
+      "49": "26.1.2/both/49-visible-on.png"
+    },
+    "disconnect_warnings": [
+      "EMI JEI bridge during disconnect"
+    ],
+    "server_sha256": "e53188bc244f2f00a8b106ce37743a58620e06417d28854fd21243746fcda076",
+    "client_sha256": "02456c9e29a2f56d0c9edb31520e8c28c4c3da71d5064e4b37888a59b377f390",
+    "combined_jei_runtime": [
+      "false"
+    ]
+  },
+  {
+    "version": "26.2",
+    "viewer": "emi",
+    "steps": [
+      {
+        "step": 0,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 1,
+        "action": "remove",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 2,
+        "action": "open",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "open",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 3,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "b7d90d72e21769f1ba0ea20cc42e264e81c0c8562bb8fa231c0b0e3434229956"
+      },
+      {
+        "step": 4,
+        "action": "install",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 5,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "cbf60f9b4ac4a3933dae04d360d37ce6da424e87db7d9f62ae54d2acb2928abb"
+      },
+      {
+        "step": 6,
+        "action": "reload",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 7,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "952eaf3a5383f422e7617099fedd6c1d12ab136fc7251e75fbdf902521949a12"
+      },
+      {
+        "step": 8,
+        "action": "remove",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 9,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "b35755f66a13fcd243cc916c68888f9ed5c7861a73fcf2e23d00eb2a649d8736"
+      },
+      {
+        "step": 10,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 11,
+        "action": "guide",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "guide",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 12,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "0e5374ab7361c7589a0fd2ef26799e8fa466462e9d22c1637fd14ae79c351118"
+      },
+      {
+        "step": 13,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 14,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "6e92c6c0c39aff74c307c49e150d536e7b1ff6495dfbdda228f5158b8bf955f9"
+      },
+      {
+        "step": 15,
+        "action": "reload",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 16,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "a9d15566f3639bf00bfd0144342dc7e0005d1be6a4fee049047dd625fac7d189"
+      },
+      {
+        "step": 17,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 18,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "85f3596d956d4c3b0616bc46d1a666c9346f7e3b314ea88a42be2a11d8f7edea"
+      },
+      {
+        "step": 19,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 20,
+        "action": "assay",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "2b4decc5816f4787eb5ff924e2eaca0acc70fc5a1c089b6f728d42ebbc868a7b"
+      },
+      {
+        "step": 21,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 22,
+        "action": "removed",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "d750853825e9687a4cbcaccf4f494b465a11f16dcccb677d7de255cccf13dc91"
+      },
+      {
+        "step": 23,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 24,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 25,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "60d54ae23d7e570902f8951cabe9f0a9cd011ba2e73ce97313ad30e113a551a1"
+      },
+      {
+        "step": 26,
+        "action": "install",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 27,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "9bbf88e6fa77e03f5acfc25494437083e3819622a60db9fc6a869b5e971918b2"
+      },
+      {
+        "step": 28,
+        "action": "reload",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 29,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "52ef7370a78ccbf31cfe37e6960dce4c1f03ee8511682409a002ac4fbb39dcd1"
+      },
+      {
+        "step": 30,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 31,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "f6403eec790c9071310d216b69c29868f45bdcef14718f80e72030f08fbefa20"
+      },
+      {
+        "step": 32,
+        "action": "override",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "override",
+          "false",
+          "none",
+          271,
+          47,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 33,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "821e7a503a9df313ca3abb5c12fce156b64185e38effdfcf9104b2f0deba5bb8"
+      },
+      {
+        "step": 34,
+        "action": "withdraw",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "withdraw",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 35,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "712e00803ec9fd335952a965d363e5e0282d3687f19b5926f12886ebb09dff51"
+      },
+      {
+        "step": 36,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 37,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 38,
+        "action": "open_assay",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 39,
+        "action": "view_assay",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "9defc08223ca0ba880294f17199831552d3f302c78b6da63f55a59455e276c09"
+      },
+      {
+        "step": 40,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 41,
+        "action": "no_assay",
+        "screen": "InventoryScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "0fdb94d4ed4435e53c09c6502ebec08b39bd5b8aa52ebeacd91c5d27e970ce97"
+      },
+      {
+        "step": 42,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 43,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 44,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 45,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 46,
+        "action": "reconnect",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 47,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 48,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 49,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "7a24e9116a12d256ee1d22c8413de7bed2a8f055fd4fa3acba529a5fec88388f"
+      },
+      {
+        "step": 50,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 51,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 52,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      }
+    ],
+    "connection": "c3el5o8aevx",
+    "images": {
+      "3": "26.2/emi/03-mill-off.png",
+      "5": "26.2/emi/05-mill-on.png",
+      "7": "26.2/emi/07-mill-on.png",
+      "9": "26.2/emi/09-mill-off.png",
+      "12": "26.2/emi/12-book-off.png",
+      "14": "26.2/emi/14-book-on.png",
+      "16": "26.2/emi/16-book-on.png",
+      "18": "26.2/emi/18-book-off.png",
+      "20": "26.2/emi/20-assay-on.png",
+      "22": "26.2/emi/22-removed-off.png",
+      "25": "26.2/emi/25-visible-off.png",
+      "27": "26.2/emi/27-visible-on.png",
+      "29": "26.2/emi/29-visible-on.png",
+      "31": "26.2/emi/31-visible-off.png",
+      "33": "26.2/emi/33-visible-off.png",
+      "35": "26.2/emi/35-visible-off.png",
+      "39": "26.2/emi/39-view_assay-on.png",
+      "41": "26.2/emi/41-no_assay-off.png",
+      "49": "26.2/emi/49-visible-on.png"
+    },
+    "disconnect_warnings": [
+      "EMI anvil recipe during disconnect"
+    ],
+    "server_sha256": "42cdde33156462210059c4874a3e5dee0ccaaf0562f163bc9ca64fd8f77729ef",
+    "client_sha256": "ab52d52fd2e3995cc1208789df91949190bb6cee7e0b9b5ce8550353c5fdb719",
+    "combined_jei_runtime": []
+  },
+  {
+    "version": "26.2",
+    "viewer": "both",
+    "steps": [
+      {
+        "step": 0,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 1,
+        "action": "remove",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 2,
+        "action": "open",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "open",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 3,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "6a9a4d6b6d5d584779dc752c4964f869e2cdaec753b89a956982f54b6e425b86"
+      },
+      {
+        "step": 4,
+        "action": "install",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 5,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "7bf8cbd2dfaa557faaa1d1948c9cd2acc18c4f8d1e6466ee094306cf20a82a52"
+      },
+      {
+        "step": 6,
+        "action": "reload",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "mill",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 7,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "306f0e86910b9a358379eda346078b02f1bc4e81cfdf5c13b8428a886386a081"
+      },
+      {
+        "step": 8,
+        "action": "remove",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "mill",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 9,
+        "action": "mill",
+        "screen": "ProcessScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "c12600f07ef979f9eb0fd93efba0e545b897dc2844dab454d641ed2f661c80ed"
+      },
+      {
+        "step": 10,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 11,
+        "action": "guide",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "guide",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 12,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "f92f9201b99e223e60ba353547a0cb365abef5146854a9cade5150369970a332"
+      },
+      {
+        "step": 13,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 14,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "61658062a60ab93dc3169075739d7c761d502b829f8e22e21f3fa9a930e3e03f"
+      },
+      {
+        "step": 15,
+        "action": "reload",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 16,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "811b141a63604fe043dd99b9f671b2120c24149a2d236f08907cb6cfd004739f"
+      },
+      {
+        "step": 17,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 18,
+        "action": "book",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "72bb76281ce9fa5be3ba40e363df687666623a0f59788fa7e13daa1374929fda"
+      },
+      {
+        "step": 19,
+        "action": "install",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "guide",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 20,
+        "action": "assay",
+        "screen": "GuideScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "0877754458a9a6760f877eb9abb3b27d301d4bf3f89c979c1822a3be4306f644"
+      },
+      {
+        "step": 21,
+        "action": "remove",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "guide",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 22,
+        "action": "removed",
+        "screen": "GuideScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "8aaa08b90975e8cee6e6ef2dfa9541b61e79133f5df5f8ebad28a3029557bbdd"
+      },
+      {
+        "step": 23,
+        "action": "close",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "close",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 24,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 25,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "6418a1acad3f1e3768e21d4e2e83fd7ae0be3cdff2e696b4e50e22953dc98d0d"
+      },
+      {
+        "step": 26,
+        "action": "install",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 27,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "db41e89329eea286ad0f99ddf9069d04bff9d77db438d5ad395a46e77954351e"
+      },
+      {
+        "step": 28,
+        "action": "reload",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "reload",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 29,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "5079a0881851f51b832e2916b407c4e9ff6c0fe4ef3a47f7425a445612b17934"
+      },
+      {
+        "step": 30,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 31,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "5150096dd4b34c833afb4552e7c19b331518ee5600b9983aba6621e460ea57f2"
+      },
+      {
+        "step": 32,
+        "action": "override",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "override",
+          "false",
+          "none",
+          271,
+          47,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 33,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 47,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "de0f25be171b7e8982e3832b71af4758800173dbaee5c7b5b08f3890ce83ff44"
+      },
+      {
+        "step": 34,
+        "action": "withdraw",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "withdraw",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 35,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "1e4679fb5ba096e5d2d85f2e0d64ff426b4bbbad03923d78c5192a972308a920"
+      },
+      {
+        "step": 36,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 37,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 38,
+        "action": "open_assay",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 39,
+        "action": "view_assay",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "53c5fb2f9f1f7fb331b12d0e428e0e1ef6e9022a80834851d9139de7807964f0"
+      },
+      {
+        "step": 40,
+        "action": "remove",
+        "screen": "RecipeScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "server": [
+          "remove",
+          "false",
+          "none",
+          271,
+          80,
+          "false",
+          0
+        ]
+      },
+      {
+        "step": 41,
+        "action": "no_assay",
+        "screen": "InventoryScreen",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false,
+        "sha256": "c73ced1ab8ac28a71f323ce75fdc3ce73fa11f249afcdb45be883d3d066b97fb"
+      },
+      {
+        "step": 42,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 80,
+        "rows": 271,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 43,
+        "action": "install",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "server": [
+          "install",
+          "true",
+          "none",
+          276,
+          60,
+          "true",
+          2
+        ]
+      },
+      {
+        "step": 44,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 45,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 46,
+        "action": "reconnect",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      },
+      {
+        "step": 47,
+        "action": "login",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 48,
+        "action": "viewer",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 49,
+        "action": "visible",
+        "screen": "RecipeScreen",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true,
+        "sha256": "a3cc837d1cb21f034ff85ca36aaa418bfe145cac7c010c21c4e9134313f82811"
+      },
+      {
+        "step": 50,
+        "action": "dismiss",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 51,
+        "action": "disconnect",
+        "screen": "world",
+        "ticks": 60,
+        "rows": 276,
+        "stoneworks": true,
+        "fieldwork": true
+      },
+      {
+        "step": 52,
+        "action": "local",
+        "screen": "DisconnectedScreen",
+        "ticks": 80,
+        "rows": 283,
+        "stoneworks": false,
+        "fieldwork": false
+      }
+    ],
+    "connection": "c3elqr3uh7a",
+    "images": {
+      "3": "26.2/both/03-mill-off.png",
+      "5": "26.2/both/05-mill-on.png",
+      "7": "26.2/both/07-mill-on.png",
+      "9": "26.2/both/09-mill-off.png",
+      "12": "26.2/both/12-book-off.png",
+      "14": "26.2/both/14-book-on.png",
+      "16": "26.2/both/16-book-on.png",
+      "18": "26.2/both/18-book-off.png",
+      "20": "26.2/both/20-assay-on.png",
+      "22": "26.2/both/22-removed-off.png",
+      "25": "26.2/both/25-visible-off.png",
+      "27": "26.2/both/27-visible-on.png",
+      "29": "26.2/both/29-visible-on.png",
+      "31": "26.2/both/31-visible-off.png",
+      "33": "26.2/both/33-visible-off.png",
+      "35": "26.2/both/35-visible-off.png",
+      "39": "26.2/both/39-view_assay-on.png",
+      "41": "26.2/both/41-no_assay-off.png",
+      "49": "26.2/both/49-visible-on.png"
+    },
+    "disconnect_warnings": [
+      "EMI JEI bridge during disconnect"
+    ],
+    "server_sha256": "42cdde33156462210059c4874a3e5dee0ccaaf0562f163bc9ca64fd8f77729ef",
+    "client_sha256": "c27ffd0d0a2497821e7faefdc8fa746e3901249a634a489b281233a472c024d2",
+    "combined_jei_runtime": [
+      "false"
+    ]
+  }
+]

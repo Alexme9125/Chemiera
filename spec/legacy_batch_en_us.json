@@ -1,0 +1,5 @@
+{
+  "gui.chera.legacy_held": "Previous batch on hold. Feed and tank contents preserved. Recipe %s",
+  "gui.chera.legacy_release": "Recover unused feed, then sneak and use with an empty hand to discard progress. Spent energy and gas are not refunded.",
+  "gui.chera.legacy_released": "Previous batch released. The machine can now match its feed again."
+}

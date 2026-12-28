@@ -1,0 +1,10 @@
+{
+  "item": "minecraft:clay_ball",
+  "count": 2,
+  "fluid": "minecraft:water",
+  "amount": 500,
+  "ticks": 20,
+  "fe_per_tick": 32,
+  "percent": 25,
+  "priority": 5
+}

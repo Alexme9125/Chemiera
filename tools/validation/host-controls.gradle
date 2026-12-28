@@ -1,0 +1,83 @@
+// Loaded only in the isolated no-Chemiera GameTest project.
+import java.time.Duration
+
+def forge = project.ext.platform == 'forge'
+def eco = providers.gradleProperty('eco').get().toBoolean()
+def target = project.name
+def jars = rootProject.file('hosts')
+def v = project.ext.hostVersion
+base.archivesName = "control-${target}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(project.ext.javaLevel)
+
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom(localRuntime)
+}
+if (forge) {
+    repositories {
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    name = 'ControlHosts'
+                    url = jars.toURI()
+                    patternLayout { artifact '[artifact]-[revision](.[ext])' }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeGroup('com.machinera.mhera'); includeGroup('com.ecolera.ecera') }
+        }
+    }
+    legacyForge {
+        enable {
+            forgeVersion = "${target}-${project.ext.loaderVersion}"
+            disableRecompilation = false
+        }
+    }
+    obfuscation.createRemappingConfiguration(configurations.localRuntime)
+    dependencies {
+        modCompileOnly "com.machinera.mhera:mhera-forge-${target}:${v}"
+        modLocalRuntime "com.machinera.mhera:mhera-forge-${target}:${v}"
+        if (eco) modLocalRuntime "com.ecolera.ecera:ecera-forge-${target}:${v}"
+    }
+} else {
+    neoForge {
+        enable {
+            version = project.ext.loaderVersion
+            disableRecompilation = true
+        }
+    }
+    dependencies {
+        def core = new File(jars, "mhera-neoforge-${target}-${v}.jar")
+        compileOnly files(core)
+        localRuntime files(core)
+        if (eco) localRuntime files(new File(jars,"ecera-neoforge-${target}-${v}.jar"))
+    }
+}
+
+def loader = forge ? legacyForge : neoForge
+def fixture = loader.mods.create('host_control') { sourceSet sourceSets.main }
+def world = layout.buildDirectory.dir("control/${eco ? 'eco' : 'solo'}/${UUID.randomUUID()}")
+loader.runs.create('control') {
+    type = 'gameTestServer'
+    sourceSet = sourceSets.main
+    loadedMods.set([fixture])
+    gameDirectory.set(world)
+    systemProperty forge ? 'forge.enabledGameTestNamespaces' : 'neoforge.enabledGameTestNamespaces','host_control'
+    systemProperty 'host.control.eco', eco.toString()
+}
+tasks.named('runControl',JavaExec) {
+    timeout.set(Duration.ofMinutes(5))
+    jvmArgs '-XX:ActiveProcessorCount=4'
+    doFirst {
+        def dir = world.get().asFile
+        dir.mkdirs()
+        new File(dir, 'server.properties').setText('level-seed=78092191\nspawn-protection=0\n', 'UTF-8')
+        logger.lifecycle("HOST-CONTROL directory ${target} ${dir}")
+    }
+    doLast {
+        def evidence = world.get().file('logs/latest.log').asFile.getText('UTF-8')
+        if (!evidence.contains("HOST-CONTROL PASS ")) {
+            throw new GradleException("No host control marker: ${target}")
+        }
+    }
+}

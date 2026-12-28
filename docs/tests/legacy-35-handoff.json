@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "profiles": [
+    {
+      "target": "forge/1.19.2",
+      "size": 1064,
+      "nbt_sha256": "7e07b04cb667f2637b3bc2a09e089718811871cddb56a866cddf07a251eb8653",
+      "donor_world": "44813b0c-5a1f-4baa-b84f-aef16c193d82",
+      "donor": "host=35 handoff=write acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+      "receiver_world": "a0fc2ca1-1cd2-4b57-817c-847726be54d8",
+      "receiver": "host=75 handoff=read acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2"
+    },
+    {
+      "target": "forge/1.20.1",
+      "size": 1064,
+      "nbt_sha256": "7e07b04cb667f2637b3bc2a09e089718811871cddb56a866cddf07a251eb8653",
+      "donor_world": "ce62489c-eeac-4a6d-b987-6dd5c36b2323",
+      "donor": "host=35 handoff=write acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+      "receiver_world": "9c75625c-18dd-4250-94bc-1c2953cd2da7",
+      "receiver": "host=75 handoff=read acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2"
+    },
+    {
+      "target": "neoforge/1.21.1",
+      "size": 1246,
+      "nbt_sha256": "b1b64631906af18660d5b0438409a29c3beba73dea12bcc84c49ecd656c13b5c",
+      "donor_world": "c8263606-4b7c-4aa9-8f1c-b5430212c229",
+      "donor": "host=35 handoff=write acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+      "receiver_world": "32555926-6d7b-4618-b927-1fe5d61b22e6",
+      "receiver": "host=75 handoff=read acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2"
+    },
+    {
+      "target": "neoforge/26.1.2",
+      "size": 1235,
+      "nbt_sha256": "1051eb6d77e8492a46d638eff121f5dfc323f5506894476a53172fe8e2190d83",
+      "donor_world": "4c3b8533-479a-4ff0-9a49-90f17d3235aa",
+      "donor": "host=35 handoff=write acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+      "receiver_world": "4c686249-86b9-4d15-a83f-5b5a1fc0d69d",
+      "receiver": "host=75 handoff=read acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2"
+    },
+    {
+      "target": "neoforge/26.2",
+      "size": 1235,
+      "nbt_sha256": "558f12c90bb580a422853ddfc6d4c8abe1d946c794111c027ba06976abc5e88d",
+      "donor_world": "a6220710-40fe-4a3a-a194-85ba9127f767",
+      "donor": "host=35 handoff=write acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2",
+      "receiver_world": "cbdf7b65-9f44-4115-bfad-c2dd9c179b87",
+      "receiver": "host=75 handoff=read acid=733 cell=381 gypsum=7 LFP=8192 FE reloads=2"
+    }
+  ]
+}

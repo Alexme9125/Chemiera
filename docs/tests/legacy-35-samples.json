@@ -1,0 +1,62 @@
+[
+  {
+    "file": "mhera-forge-1.19.2-4.0.0.jar",
+    "sha256": "ff98834885e068972b50c010f21a4170dad190bf2862f32f74e1eb6f2a3eaaf7",
+    "metadata": "a3facbd1759e7f8266e8c4bcc94b0797ad6fbf778eb528f410ee0429e6f65c18",
+    "table": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016",
+    "rows": 35
+  },
+  {
+    "file": "ecera-forge-1.19.2-4.0.0.jar",
+    "sha256": "16162c2acee7490f4c5050679849031bb6361b3fc559d5c6b9d34506e1225170",
+    "metadata": "05843df4360f0638a58fba4db8c47651ea4da67c9b87b5db6827ebd3e4c5fb44"
+  },
+  {
+    "file": "mhera-forge-1.20.1-4.0.0.jar",
+    "sha256": "4968939b9b423fea0af18f1e3e852a2b57d56ad7f8a7678b8da0fd13fc3c7e2d",
+    "metadata": "1c49f60b6370388839fd933a7f9d4cc2328c1eea8db8f531aa0561833249566d",
+    "table": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016",
+    "rows": 35
+  },
+  {
+    "file": "ecera-forge-1.20.1-4.0.0.jar",
+    "sha256": "8ac3a380cf3f32d0d051ae33d267ed5735f1e198ba7381f4f381089bf2a08fcb",
+    "metadata": "59d5aaaed4f1b6c1347bc0edb7a18b3195b58d68f61bc842cb0327a8fe93b74b"
+  },
+  {
+    "file": "mhera-neoforge-1.21.1-4.0.0.jar",
+    "sha256": "bd9cd6193aa3995b1594a747dc7b371b20fa0793c1780c3f37ca21a3fa2dd6ba",
+    "metadata": "afa951181ae65ad9338bfa2e63baf9c69ec8cc8f5beb934e7f428ee0318692fe",
+    "table": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016",
+    "rows": 35
+  },
+  {
+    "file": "ecera-neoforge-1.21.1-4.0.0.jar",
+    "sha256": "628557699803067c9eb0e33acd53d2f8dae4b54ef42de95dbf785adddea34fb7",
+    "metadata": "a1703375a96a60ea1d970357917fa7d8185e7cf2c5443dde1442fa826ee81fea"
+  },
+  {
+    "file": "mhera-neoforge-26.1.2-4.0.0.jar",
+    "sha256": "70b4d090069d666c08c210991cd1166a6298eda4b94625584bc86f00ccf84fac",
+    "metadata": "5cdc88eb5b7ef4d4b5c9443d0f8ec722b4690ae9c6c69936a039574e726d39a1",
+    "table": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016",
+    "rows": 35
+  },
+  {
+    "file": "ecera-neoforge-26.1.2-4.0.0.jar",
+    "sha256": "f0bb3ecb386a578ddca8cf2f53b8e2a1994b2be636cf32937e2c83d7fd2f3dd7",
+    "metadata": "1ebf5aef4f405b88c2c314d22701a0c63db2bebbabee57459390be60db9c3395"
+  },
+  {
+    "file": "mhera-neoforge-26.2-4.0.0.jar",
+    "sha256": "625664be08ffa3f8035edb3830228fd0c0e1d35c75040e1f59eb6739612b0513",
+    "metadata": "27a6a57ce211475448bf9eb5c373e441bd15456b3e406e414503878a0ca06fe6",
+    "table": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016",
+    "rows": 35
+  },
+  {
+    "file": "ecera-neoforge-26.2-4.0.0.jar",
+    "sha256": "0dddb89e05abb5caab0debf4146c77bab6c1fe480e8985bb4fb4a3ada339cb33",
+    "metadata": "1be43caeb657e52d72a9f7db406a9f8798ada6c02e58933a353b26a8df1e7485"
+  }
+]

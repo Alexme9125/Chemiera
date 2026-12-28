@@ -1,0 +1,32 @@
+{
+  "machine": "pyrolyzer",
+  "group": "mineral",
+  "items_in": [
+    {
+      "id": "chera:iron_oxide",
+      "amount": 1
+    }
+  ],
+  "fluids_in": [
+    {
+      "id": "mhera:hydrogen",
+      "amount": 150
+    }
+  ],
+  "items_out": [
+    {
+      "id": "minecraft:iron_nugget",
+      "amount": 1
+    }
+  ],
+  "fluids_out": [
+    {
+      "id": "minecraft:water",
+      "amount": 150
+    }
+  ],
+  "ticks": 60,
+  "fe_per_tick": 32,
+  "equation": "Fe₂O₃ + 3H₂ → 2Fe + 3H₂O",
+  "note": "氢气还原氧化铁。示例按一颗铁粒的循环量折算，水可回用于湿磨。"
+}

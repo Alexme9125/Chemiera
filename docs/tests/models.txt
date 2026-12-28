@@ -1,0 +1,5 @@
+forge/1.19.2 tunnel_borer  solids=192  poses=480   bulldozer  solids=153  poses=480   excavator  solids=151  poses=480   road_roller  solids=86  poses=480
+forge/1.20.1 tunnel_borer  solids=192  poses=480   bulldozer  solids=153  poses=480   excavator  solids=151  poses=480   road_roller  solids=86  poses=480
+neoforge/1.21.1 tunnel_borer  solids=192  poses=480   bulldozer  solids=153  poses=480   excavator  solids=151  poses=480   road_roller  solids=86  poses=480
+neoforge/26.1.2 tunnel_borer  solids=192  poses=480   bulldozer  solids=153  poses=480   excavator  solids=151  poses=480   road_roller  solids=86  poses=480
+neoforge/26.2 tunnel_borer  solids=192  poses=480   bulldozer  solids=153  poses=480   excavator  solids=151  poses=480   road_roller  solids=86  poses=480

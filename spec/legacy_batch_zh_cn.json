@@ -1,0 +1,5 @@
+{
+  "gui.chera.legacy_held": "旧批次已暂停，原料与储罐内容保留。原配方 %s",
+  "gui.chera.legacy_release": "确认处理完余料后，空手潜行右击以放弃本批进度。已用能源与气体不返还。",
+  "gui.chera.legacy_released": "已解除旧批次锁定，机器将按现有原料重新匹配。"
+}

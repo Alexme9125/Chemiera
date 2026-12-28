@@ -1,0 +1,652 @@
+{
+  "forge/1.19.2": {
+    "full_chunks": 566,
+    "ignored_partial_chunks": 1584,
+    "totals": {
+      "spodumene": 10769,
+      "sphalerite": 15118,
+      "nickel_copper_sulfide": 8298,
+      "bauxite": 14930,
+      "apatite_ore": 16378,
+      "cinnabar": 4719,
+      "limestone": 308090,
+      "perovskite": 9939,
+      "titanomagnetite": 712,
+      "pyrolusite": 18456,
+      "realgar": 5886,
+      "argentite": 9849,
+      "rare_earth_ore": 8075,
+      "mirabilite": 2036
+    },
+    "per_chunk": {
+      "spodumene": 19.0265,
+      "sphalerite": 26.7102,
+      "nickel_copper_sulfide": 14.6608,
+      "bauxite": 26.3781,
+      "apatite_ore": 28.9364,
+      "cinnabar": 8.3375,
+      "limestone": 544.3286,
+      "perovskite": 17.5601,
+      "titanomagnetite": 1.258,
+      "pyrolusite": 32.6078,
+      "realgar": 10.3993,
+      "argentite": 17.4011,
+      "rare_earth_ore": 14.2668,
+      "mirabilite": 3.5972
+    },
+    "mirabilite_biomes": {
+      "inland": 894,
+      "river": 1142
+    },
+    "cover": {
+      "minecraft:water": 1894,
+      "minecraft:seagrass": 86,
+      "minecraft:tall_seagrass": 56
+    },
+    "first_coordinates": {
+      "nickel_copper_sulfide": [
+        -166,
+        -49,
+        -166
+      ],
+      "titanomagnetite": [
+        -176,
+        -41,
+        -176
+      ],
+      "perovskite": [
+        -167,
+        -41,
+        -175
+      ],
+      "argentite": [
+        -161,
+        -23,
+        -162
+      ],
+      "rare_earth_ore": [
+        -161,
+        -19,
+        -174
+      ],
+      "realgar": [
+        -162,
+        -18,
+        -169
+      ],
+      "pyrolusite": [
+        -167,
+        -13,
+        -166
+      ],
+      "sphalerite": [
+        -162,
+        -13,
+        -165
+      ],
+      "apatite_ore": [
+        -173,
+        -12,
+        -163
+      ],
+      "cinnabar": [
+        -165,
+        -11,
+        -168
+      ],
+      "spodumene": [
+        -163,
+        11,
+        -164
+      ],
+      "limestone": [
+        -172,
+        18,
+        -173
+      ],
+      "bauxite": [
+        -172,
+        44,
+        -173
+      ],
+      "mirabilite": [
+        -176,
+        61,
+        -163
+      ],
+      "mirabilite_inland": [
+        -176,
+        61,
+        -163
+      ],
+      "mirabilite_river": [
+        -65,
+        52,
+        -167
+      ]
+    },
+    "anomalies": 0,
+    "examples": [],
+    "issues": []
+  },
+  "forge/1.20.1": {
+    "full_chunks": 566,
+    "ignored_partial_chunks": 1584,
+    "totals": {
+      "spodumene": 10808,
+      "sphalerite": 15310,
+      "nickel_copper_sulfide": 8187,
+      "bauxite": 14803,
+      "apatite_ore": 17086,
+      "cinnabar": 4706,
+      "limestone": 306324,
+      "perovskite": 9784,
+      "titanomagnetite": 718,
+      "pyrolusite": 18709,
+      "realgar": 6009,
+      "argentite": 9907,
+      "rare_earth_ore": 8051,
+      "mirabilite": 2028
+    },
+    "per_chunk": {
+      "spodumene": 19.0954,
+      "sphalerite": 27.0495,
+      "nickel_copper_sulfide": 14.4647,
+      "bauxite": 26.1537,
+      "apatite_ore": 30.1873,
+      "cinnabar": 8.3145,
+      "limestone": 541.2085,
+      "perovskite": 17.2862,
+      "titanomagnetite": 1.2686,
+      "pyrolusite": 33.0548,
+      "realgar": 10.6166,
+      "argentite": 17.5035,
+      "rare_earth_ore": 14.2244,
+      "mirabilite": 3.583
+    },
+    "mirabilite_biomes": {
+      "inland": 890,
+      "river": 1138
+    },
+    "cover": {
+      "minecraft:water": 1869,
+      "minecraft:tall_seagrass": 63,
+      "minecraft:seagrass": 96
+    },
+    "first_coordinates": {
+      "rare_earth_ore": [
+        -175,
+        -37,
+        -173
+      ],
+      "perovskite": [
+        -175,
+        -34,
+        -173
+      ],
+      "nickel_copper_sulfide": [
+        -174,
+        -33,
+        -176
+      ],
+      "argentite": [
+        -167,
+        -21,
+        -162
+      ],
+      "apatite_ore": [
+        -165,
+        -15,
+        -174
+      ],
+      "realgar": [
+        -163,
+        -13,
+        -165
+      ],
+      "spodumene": [
+        -175,
+        -6,
+        -172
+      ],
+      "sphalerite": [
+        -166,
+        -3,
+        -176
+      ],
+      "pyrolusite": [
+        -171,
+        2,
+        -172
+      ],
+      "cinnabar": [
+        -170,
+        4,
+        -161
+      ],
+      "limestone": [
+        -167,
+        20,
+        -176
+      ],
+      "bauxite": [
+        -161,
+        34,
+        -169
+      ],
+      "mirabilite": [
+        -172,
+        61,
+        -162
+      ],
+      "titanomagnetite": [
+        -155,
+        -47,
+        -175
+      ],
+      "mirabilite_inland": [
+        -172,
+        61,
+        -162
+      ],
+      "mirabilite_river": [
+        -65,
+        52,
+        -166
+      ]
+    },
+    "anomalies": 0,
+    "examples": [],
+    "issues": []
+  },
+  "neoforge/1.21.1": {
+    "full_chunks": 64,
+    "ignored_partial_chunks": 836,
+    "totals": {
+      "spodumene": 1154,
+      "sphalerite": 1670,
+      "nickel_copper_sulfide": 958,
+      "bauxite": 1374,
+      "apatite_ore": 1913,
+      "cinnabar": 495,
+      "limestone": 31004,
+      "perovskite": 1156,
+      "titanomagnetite": 93,
+      "pyrolusite": 2035,
+      "realgar": 646,
+      "argentite": 1076,
+      "rare_earth_ore": 893,
+      "mirabilite": 461
+    },
+    "per_chunk": {
+      "spodumene": 18.0312,
+      "sphalerite": 26.0938,
+      "nickel_copper_sulfide": 14.9688,
+      "bauxite": 21.4688,
+      "apatite_ore": 29.8906,
+      "cinnabar": 7.7344,
+      "limestone": 484.4375,
+      "perovskite": 18.0625,
+      "titanomagnetite": 1.4531,
+      "pyrolusite": 31.7969,
+      "realgar": 10.0938,
+      "argentite": 16.8125,
+      "rare_earth_ore": 13.9531,
+      "mirabilite": 7.2031
+    },
+    "mirabilite_biomes": {
+      "river": 292,
+      "inland": 169
+    },
+    "cover": {
+      "minecraft:water": 414,
+      "minecraft:seagrass": 30,
+      "minecraft:tall_seagrass": 17
+    },
+    "first_coordinates": {
+      "rare_earth_ore": [
+        109,
+        -30,
+        105
+      ],
+      "nickel_copper_sulfide": [
+        96,
+        -25,
+        101
+      ],
+      "spodumene": [
+        98,
+        -21,
+        102
+      ],
+      "argentite": [
+        109,
+        -18,
+        102
+      ],
+      "realgar": [
+        97,
+        -1,
+        96
+      ],
+      "perovskite": [
+        99,
+        -1,
+        108
+      ],
+      "pyrolusite": [
+        96,
+        3,
+        99
+      ],
+      "sphalerite": [
+        110,
+        6,
+        96
+      ],
+      "apatite_ore": [
+        101,
+        9,
+        107
+      ],
+      "limestone": [
+        101,
+        26,
+        97
+      ],
+      "bauxite": [
+        103,
+        44,
+        99
+      ],
+      "cinnabar": [
+        125,
+        -20,
+        103
+      ],
+      "titanomagnetite": [
+        132,
+        -45,
+        97
+      ],
+      "mirabilite": [
+        159,
+        47,
+        102
+      ],
+      "mirabilite_river": [
+        159,
+        47,
+        102
+      ],
+      "mirabilite_inland": [
+        194,
+        60,
+        109
+      ]
+    },
+    "anomalies": 0,
+    "examples": [],
+    "issues": []
+  },
+  "neoforge/26.1.2": {
+    "full_chunks": 64,
+    "ignored_partial_chunks": 836,
+    "totals": {
+      "spodumene": 1154,
+      "sphalerite": 1669,
+      "nickel_copper_sulfide": 958,
+      "bauxite": 1374,
+      "apatite_ore": 1910,
+      "cinnabar": 495,
+      "limestone": 30983,
+      "perovskite": 1156,
+      "titanomagnetite": 93,
+      "pyrolusite": 2034,
+      "realgar": 646,
+      "argentite": 1076,
+      "rare_earth_ore": 893,
+      "mirabilite": 456
+    },
+    "per_chunk": {
+      "spodumene": 18.0312,
+      "sphalerite": 26.0781,
+      "nickel_copper_sulfide": 14.9688,
+      "bauxite": 21.4688,
+      "apatite_ore": 29.8438,
+      "cinnabar": 7.7344,
+      "limestone": 484.1094,
+      "perovskite": 18.0625,
+      "titanomagnetite": 1.4531,
+      "pyrolusite": 31.7812,
+      "realgar": 10.0938,
+      "argentite": 16.8125,
+      "rare_earth_ore": 13.9531,
+      "mirabilite": 7.125
+    },
+    "mirabilite_biomes": {
+      "river": 285,
+      "inland": 171
+    },
+    "cover": {
+      "minecraft:water": 407,
+      "minecraft:seagrass": 33,
+      "minecraft:tall_seagrass": 16
+    },
+    "first_coordinates": {
+      "rare_earth_ore": [
+        109,
+        -30,
+        105
+      ],
+      "nickel_copper_sulfide": [
+        96,
+        -25,
+        101
+      ],
+      "spodumene": [
+        98,
+        -21,
+        102
+      ],
+      "argentite": [
+        109,
+        -18,
+        102
+      ],
+      "realgar": [
+        97,
+        -1,
+        96
+      ],
+      "perovskite": [
+        99,
+        -1,
+        108
+      ],
+      "pyrolusite": [
+        96,
+        3,
+        99
+      ],
+      "sphalerite": [
+        110,
+        6,
+        96
+      ],
+      "apatite_ore": [
+        101,
+        9,
+        107
+      ],
+      "limestone": [
+        101,
+        26,
+        97
+      ],
+      "bauxite": [
+        103,
+        44,
+        99
+      ],
+      "cinnabar": [
+        125,
+        -20,
+        103
+      ],
+      "titanomagnetite": [
+        132,
+        -45,
+        97
+      ],
+      "mirabilite": [
+        159,
+        47,
+        102
+      ],
+      "mirabilite_river": [
+        159,
+        47,
+        102
+      ],
+      "mirabilite_inland": [
+        194,
+        60,
+        109
+      ]
+    },
+    "anomalies": 0,
+    "examples": [],
+    "issues": []
+  },
+  "neoforge/26.2": {
+    "full_chunks": 64,
+    "ignored_partial_chunks": 836,
+    "totals": {
+      "spodumene": 1154,
+      "sphalerite": 1669,
+      "nickel_copper_sulfide": 958,
+      "bauxite": 1374,
+      "apatite_ore": 1913,
+      "cinnabar": 495,
+      "limestone": 30980,
+      "perovskite": 1156,
+      "titanomagnetite": 93,
+      "pyrolusite": 2034,
+      "realgar": 646,
+      "argentite": 1076,
+      "rare_earth_ore": 893,
+      "mirabilite": 455
+    },
+    "per_chunk": {
+      "spodumene": 18.0312,
+      "sphalerite": 26.0781,
+      "nickel_copper_sulfide": 14.9688,
+      "bauxite": 21.4688,
+      "apatite_ore": 29.8906,
+      "cinnabar": 7.7344,
+      "limestone": 484.0625,
+      "perovskite": 18.0625,
+      "titanomagnetite": 1.4531,
+      "pyrolusite": 31.7812,
+      "realgar": 10.0938,
+      "argentite": 16.8125,
+      "rare_earth_ore": 13.9531,
+      "mirabilite": 7.1094
+    },
+    "mirabilite_biomes": {
+      "river": 285,
+      "inland": 170
+    },
+    "cover": {
+      "minecraft:water": 407,
+      "minecraft:seagrass": 33,
+      "minecraft:tall_seagrass": 15
+    },
+    "first_coordinates": {
+      "rare_earth_ore": [
+        109,
+        -30,
+        105
+      ],
+      "nickel_copper_sulfide": [
+        96,
+        -25,
+        101
+      ],
+      "spodumene": [
+        98,
+        -21,
+        102
+      ],
+      "argentite": [
+        109,
+        -18,
+        102
+      ],
+      "realgar": [
+        97,
+        -1,
+        96
+      ],
+      "perovskite": [
+        99,
+        -1,
+        108
+      ],
+      "pyrolusite": [
+        96,
+        3,
+        99
+      ],
+      "sphalerite": [
+        110,
+        6,
+        96
+      ],
+      "apatite_ore": [
+        101,
+        9,
+        107
+      ],
+      "limestone": [
+        101,
+        26,
+        97
+      ],
+      "bauxite": [
+        103,
+        44,
+        99
+      ],
+      "cinnabar": [
+        125,
+        -20,
+        103
+      ],
+      "titanomagnetite": [
+        132,
+        -45,
+        97
+      ],
+      "mirabilite": [
+        159,
+        47,
+        102
+      ],
+      "mirabilite_river": [
+        159,
+        47,
+        102
+      ],
+      "mirabilite_inland": [
+        155,
+        60,
+        118
+      ]
+    },
+    "anomalies": 0,
+    "examples": [],
+    "issues": []
+  }
+}

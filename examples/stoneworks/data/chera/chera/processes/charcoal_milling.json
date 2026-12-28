@@ -1,0 +1,9 @@
+{
+  "machine": "slow_mill",
+  "group": "biomass",
+  "items_in": [{"id": "minecraft:charcoal", "amount": 1}],
+  "items_out": [{"id": "chera:char_dust", "amount": 1}],
+  "ticks": 60,
+  "fe_per_tick": 16,
+  "note": "示例数据包把每批木炭研磨时间从 80 刻改为 60 刻。"
+}

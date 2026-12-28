@@ -1,0 +1,124 @@
+java.toolchain.languageVersion = JavaLanguageVersion.of(platformJava)
+base.archivesName = "chera-neoforge-$minecraftVersion"
+
+sourceSets.main.java.srcDir('../shared/src/main/java')
+if (minecraftVersion != '26.2') sourceSets.main.java.srcDir('../../minecraft/before-26.2/src/main/java')
+sourceSets.main.java.srcDir('../../minecraft/modern/src/main/java')
+if (file('../../minecraft/shared/src/main/java').isDirectory()) {
+    sourceSets.main.java.srcDir('../../minecraft/shared/src/main/java')
+}
+
+def mheraVersion = providers.gradleProperty('mhera_version').getOrElse('4.0.0')
+def mheraJarName = "mhera-neoforge-${minecraftVersion}-${mheraVersion}.jar"
+def mheraCandidateDirs = []
+def explicitMheraDir = providers.gradleProperty('mhera_libs_dir').orNull
+if (explicitMheraDir != null && !explicitMheraDir.trim().isEmpty()) {
+    mheraCandidateDirs << rootProject.file(explicitMheraDir.trim())
+}
+def envMheraDir = providers.environmentVariable('CHERA_MHERA_LIBS_DIR').orNull
+if (envMheraDir != null && !envMheraDir.trim().isEmpty()) {
+    mheraCandidateDirs << rootProject.file(envMheraDir.trim())
+}
+mheraCandidateDirs.addAll([
+        rootProject.file('.mhera-libs'),
+        rootProject.file('../.mhera-libs'),
+        rootProject.file('../Ecolera/.mhera-libs'),
+])
+def mheraLibsDir = mheraCandidateDirs.find { new File(it, mheraJarName).isFile() } ?: mheraCandidateDirs.first()
+def mheraJar = new File(mheraLibsDir, mheraJarName)
+def mheraSearchedPaths = mheraCandidateDirs.collect { new File(it, mheraJarName).absolutePath }.unique().join(', ')
+
+def verifyMheraJar = tasks.register('verifyMheraJar') {
+    doLast {
+        if (!mheraJar.isFile()) {
+            throw new GradleException("Required Machinera (mhera) ${mheraVersion} JAR (${mheraJarName}) not found. Searched: ${mheraSearchedPaths}")
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn verifyMheraJar
+}
+
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom(localRuntime)
+}
+
+dependencies {
+    implementation project(':common')
+    // Compile against Machinera (mhera) ${mheraVersion} and load it in dev runs, but NEVER bundle it inside Chemiera's JAR.
+    compileOnly files(mheraJar)
+    localRuntime files(mheraJar)
+}
+
+apply from: rootProject.file('gradle/optional-mods.gradle')
+dependencies { compileOnly files(new File(mheraLibsDir, 'wikiera-common-4.1.0.jar')) }
+
+
+neoForge {
+    enable {
+        version = neoForgeVersion
+        disableRecompilation = true
+    }
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        data {
+            if (platformJava == 21) {
+                data()
+            } else {
+                clientData()
+            }
+            programArguments.addAll '--mod', 'chera', '--all', '--output', file('src/generated/resources').absolutePath
+        }
+    }
+    mods {
+        chera {
+            sourceSet sourceSets.main
+            sourceSet project(':common').sourceSets.main
+        }
+    }
+}
+
+
+def generatedDir = layout.buildDirectory.dir('generated/chera')
+def target = project.ext.minecraftVersion
+def makeResources = tasks.register('generateChemieraResources', Exec) {
+    inputs.files(rootProject.fileTree('spec'), rootProject.fileTree('tools') { include '**/*.py', '**/*.txt' })
+    inputs.property('target',target)
+    // Wiki entries share their versioned section IDs and bindings with this exact dependency.
+    inputs.file(mheraJar)
+    environment 'CHERA_WIKI_HOST', mheraJar.absolutePath
+    outputs.dir(generatedDir)
+    commandLine providers.gradleProperty('chera.python').getOrElse('python3'),
+        rootProject.file('tools/resources.py'),target,generatedDir.get().asFile
+}
+tasks.named('processResources') {
+    dependsOn makeResources
+    from(rootProject.file('assets/brand/logo.png'))
+    filteringCharset = 'UTF-8'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(generatedDir) { exclude '.chemiera-output' }
+    inputs.property('modVersion',project.version)
+
+    from('../metadata') {
+        expand version:project.version, neoForgeVersion:neoForgeVersion, minecraftVersion:minecraftVersion, loaderMetadata:loaderMetadata,
+                iconKey: minecraftVersion == '26.2' ? 'iconFile' : 'logoFile'
+    }
+
+}
+tasks.named('jar') {
+    from project(':common').sourceSets.main.output
+    from(rootProject.files('LICENSE','COPYING','NOTICE.md','LICENSE-ASSETS'))
+}
+
+if (providers.gradleProperty('chera.qa').isPresent()) apply from: rootProject.file('tools/native.gradle')
+if (providers.gradleProperty('chera.client').isPresent()) apply from: rootProject.file('tools/client.gradle')
+
+if (providers.gradleProperty('chera.live').isPresent()) apply from: rootProject.file('tools/live_server.gradle')

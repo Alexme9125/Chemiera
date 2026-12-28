@@ -1,0 +1,9 @@
+plugins {
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+ext.minecraftVersion = '1.20.1'
+ext.forgeVer = providers.gradleProperty('forge_1201').get()
+
+apply from: '../platform.gradle'
+sourceSets.main.java.srcDir('../../minecraft/modern/src/main/java')

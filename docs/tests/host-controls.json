@@ -1,0 +1,1158 @@
+{
+  "method": "GameTest control fixture. Chemiera is absent from every mod set.",
+  "profile_keys": {
+    "old35": "4.0.0 archive",
+    "old75": "4.1.0 archive",
+    "paired": "Machinera built with the integration changes"
+  },
+  "summary": {
+    "controls": 30,
+    "chemical_recipes_compared": 3275,
+    "craft_grids_executed": 150,
+    "furnace_recipes_counted": 330,
+    "centrifuge_id_checks": 60,
+    "extractor_lookups": 30
+  },
+  "native_cases": [
+    {
+      "profile": "old35",
+      "minecraft": "1.19.2",
+      "loader": "forge",
+      "ecolera": false,
+      "chemical_pool": 35,
+      "core_pool": 35,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.0.0",
+      "log_sha256": "6d8ad653f3a6553f6a88d3d298017844403657997eec771e11bf23654b86c91d",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=35 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old35",
+      "minecraft": "1.19.2",
+      "loader": "forge",
+      "ecolera": true,
+      "chemical_pool": 50,
+      "core_pool": 35,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.0.0",
+      "log_sha256": "f88d65f5e16c43933a8800fb4a50e668700e401d7ae0c7b3b5a3b03f82cd155f",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=50 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old75",
+      "minecraft": "1.19.2",
+      "loader": "forge",
+      "ecolera": false,
+      "chemical_pool": 113,
+      "core_pool": 113,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "0ed2cf8eae8ec2b86439d0804ea5786c588953b3069332731a3abdbfd583778c",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=113 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old75",
+      "minecraft": "1.19.2",
+      "loader": "forge",
+      "ecolera": true,
+      "chemical_pool": 130,
+      "core_pool": 115,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "7a11f873cc24e8a066cf9e0e38ca4814dd29e36338dd4ec1ae0a23fb9096d860",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=130 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "paired",
+      "minecraft": "1.19.2",
+      "loader": "forge",
+      "ecolera": false,
+      "chemical_pool": 113,
+      "core_pool": 113,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "34be1d00c2a05d5ae4259acac58e0e8005170c3fb12a80eba63aeafa188604f2",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=113 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "paired",
+      "minecraft": "1.19.2",
+      "loader": "forge",
+      "ecolera": true,
+      "chemical_pool": 130,
+      "core_pool": 115,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "30577b443e336443f8201615676c34c37cd00372318f68ead3d2be4fc7089cae",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=130 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old35",
+      "minecraft": "1.20.1",
+      "loader": "forge",
+      "ecolera": false,
+      "chemical_pool": 35,
+      "core_pool": 35,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.0.0",
+      "log_sha256": "fcd818f7a1bf48c5c594d540e6c222a08f331655c34bfe11bef9ac76b807cdd3",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=35 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old35",
+      "minecraft": "1.20.1",
+      "loader": "forge",
+      "ecolera": true,
+      "chemical_pool": 50,
+      "core_pool": 35,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.0.0",
+      "log_sha256": "e1ef37920d57677a8c987580263c4210133208ba114bd2c3782848cdfc11e5ca",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=50 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old75",
+      "minecraft": "1.20.1",
+      "loader": "forge",
+      "ecolera": false,
+      "chemical_pool": 117,
+      "core_pool": 117,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "00f4fb8819fe19368e8d707742b4bcc248cb3faa9756b1af44f3d426b37f9cd9",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=117 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old75",
+      "minecraft": "1.20.1",
+      "loader": "forge",
+      "ecolera": true,
+      "chemical_pool": 134,
+      "core_pool": 119,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "80d469ba00026675d89066bcf9b6396936714d123857f27e1d053f2f38537994",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=134 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "paired",
+      "minecraft": "1.20.1",
+      "loader": "forge",
+      "ecolera": false,
+      "chemical_pool": 117,
+      "core_pool": 117,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "e109c54c7123b0e21a2776c7aae317787b74e1d5310eb9bad8cc6c18680120f8",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=117 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "paired",
+      "minecraft": "1.20.1",
+      "loader": "forge",
+      "ecolera": true,
+      "chemical_pool": 134,
+      "core_pool": 119,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "7b5ab6498acac88e91f15a831cd2060aeb98cefae8ec4fbe0c13c3233a582276",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=134 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old35",
+      "minecraft": "1.21.1",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 35,
+      "core_pool": 35,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.0.0",
+      "log_sha256": "0077b9139a309a171a7f5026817d8d153484569a6897494c2c67729fb2769fff",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=35 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old35",
+      "minecraft": "1.21.1",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 50,
+      "core_pool": 35,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.0.0",
+      "log_sha256": "961c569fd4fb5b694fbaee635635dea93a3e0c7a00fccdd3c9e5040a8db1c5db",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=50 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old75",
+      "minecraft": "1.21.1",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 132,
+      "core_pool": 132,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "4ab01654e4b291785a2fc50b4b06b5e6bf75a67b4bbef59fa291a32c7e2a21e9",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=132 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old75",
+      "minecraft": "1.21.1",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 149,
+      "core_pool": 134,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "a8737ef51b57dca5eda58084a548a41b2b96695249abdce6319e70a6316ccadc",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=149 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "paired",
+      "minecraft": "1.21.1",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 132,
+      "core_pool": 132,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "06940352db098368d61b9301dd70591e3d21e940acf2779638d61d4419a48226",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=132 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "paired",
+      "minecraft": "1.21.1",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 149,
+      "core_pool": 134,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "8d948128b8fc8ab3dc19b0189c9ee37155ff9694eed2c8306bfc069189927a86",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=149 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 1
+    },
+    {
+      "profile": "old35",
+      "minecraft": "26.1.2",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 35,
+      "core_pool": 35,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.0.0",
+      "log_sha256": "471acc6411ebc26e3d7b7608928b2acc19a86d83988fe38e32fca977870cc249",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=35 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "old35",
+      "minecraft": "26.1.2",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 50,
+      "core_pool": 35,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.0.0",
+      "log_sha256": "cbffdfbcef5124e4a558a5d7fadcf3c32cb43c783c7aaa0edf3eed7550325789",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=50 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "old75",
+      "minecraft": "26.1.2",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 154,
+      "core_pool": 154,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "c33b4dd2c88f3435c90a4b8f90aa74a051e4dc81de030196f2e89f4b79e74eb6",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=154 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "old75",
+      "minecraft": "26.1.2",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 171,
+      "core_pool": 156,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "bf28fe65f54b7c163d5a3760d420ae7d3e54c4cb57dac857ab0ca105d135021e",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=171 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "paired",
+      "minecraft": "26.1.2",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 154,
+      "core_pool": 154,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "1d6723fe98828a05ee6063ae400927bf56ef66ed2041e723a1604107c85e4a04",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=154 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "paired",
+      "minecraft": "26.1.2",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 171,
+      "core_pool": 156,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "c444e21944e8e0e107f463b69d82dadc382f783f01bee51973f5e71b1fe63e40",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=171 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "old35",
+      "minecraft": "26.2",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 35,
+      "core_pool": 35,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.0.0",
+      "log_sha256": "d1d9bf6a6a88597f281aadd3b2d38bb78d24bd7fec2efd11163ff7623381d2d6",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=35 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "old35",
+      "minecraft": "26.2",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 50,
+      "core_pool": 35,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.0.0",
+      "log_sha256": "999ebe528d649ae38dd035fb173cbc826fd2db9082ca2ede309a71592ac71e5e",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=50 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "old75",
+      "minecraft": "26.2",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 154,
+      "core_pool": 154,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "495060a3469d20eb54f4dddf2819aa7e6c4fe1b38af10f127c6f8d73b9378367",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=154 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "old75",
+      "minecraft": "26.2",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 171,
+      "core_pool": 156,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "db947f10992a838df01e346d81c80f208fa9b50e4bc04c2f1ff79561aa6c6242",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=171 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "paired",
+      "minecraft": "26.2",
+      "loader": "neoforge",
+      "ecolera": false,
+      "chemical_pool": 154,
+      "core_pool": 154,
+      "ecolera_pool": 0,
+      "status": "passed",
+      "steel": 8,
+      "host_version": "4.1.0",
+      "log_sha256": "1e0bffd14a70662d03f8b5303361935679901cb7546c7c4e4634deea365dfbc5",
+      "marker": "HOST-CONTROL PASS chera=false eco=false pool=154 steel=8 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    },
+    {
+      "profile": "paired",
+      "minecraft": "26.2",
+      "loader": "neoforge",
+      "ecolera": true,
+      "chemical_pool": 171,
+      "core_pool": 156,
+      "ecolera_pool": 15,
+      "status": "passed",
+      "steel": 14,
+      "host_version": "4.1.0",
+      "log_sha256": "b6d075f211b2d668712a17a0f98e54a3e6a20af9ff03e20ad3ce00d2a19a23a7",
+      "marker": "HOST-CONTROL PASS chera=false eco=true pool=171 steel=14 centrifuge=2 extractor=1 crafts=5",
+      "gametests_passed": 2
+    }
+  ],
+  "archives_and_expected_recipe_manifests": {
+    "old35": {
+      "1.19.2": {
+        "host": {
+          "filename": "mhera-forge-1.19.2-4.0.0.jar",
+          "sha256": "ff98834885e068972b50c010f21a4170dad190bf2862f32f74e1eb6f2a3eaaf7",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 35,
+              "sha256": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 268,
+              "sha256": "32a86e8c4e5ace357b618b1f4ec1b5e2b4a9f8b98e5e2b31fcb32e8ab25765ce"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 375,
+              "sha256": "5c73085b270010dc89ff682266a1d62ea2fab293130575656b207d1435496fb9"
+            }
+          },
+          "resource_count": 649,
+          "resource_sha256": "9c3f555ffc7125a89eaabab9821092741ac5b5ed57d52ee49aeb06550481bc3e"
+        },
+        "addon": {
+          "filename": "ecera-forge-1.19.2-4.0.0.jar",
+          "sha256": "16162c2acee7490f4c5050679849031bb6361b3fc559d5c6b9d34506e1225170",
+          "tables": {},
+          "resource_count": 89,
+          "resource_sha256": "635c74a99fc91a510369207fe986122a25bba9c75356dbd9672bac3474e3c93a"
+        },
+        "solo": {
+          "count": 35,
+          "sha256": "48681da21574dba380da76031fa09ade1d803110e9cd1521abfceee3943ebadc"
+        },
+        "eco": {
+          "count": 50,
+          "sha256": "10060f4dc03b67579a66a6477b15f1db973d07596030759c1475f634dc7c955b"
+        }
+      },
+      "1.20.1": {
+        "host": {
+          "filename": "mhera-forge-1.20.1-4.0.0.jar",
+          "sha256": "4968939b9b423fea0af18f1e3e852a2b57d56ad7f8a7678b8da0fd13fc3c7e2d",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 35,
+              "sha256": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 268,
+              "sha256": "32a86e8c4e5ace357b618b1f4ec1b5e2b4a9f8b98e5e2b31fcb32e8ab25765ce"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 375,
+              "sha256": "5c73085b270010dc89ff682266a1d62ea2fab293130575656b207d1435496fb9"
+            }
+          },
+          "resource_count": 649,
+          "resource_sha256": "9c3f555ffc7125a89eaabab9821092741ac5b5ed57d52ee49aeb06550481bc3e"
+        },
+        "addon": {
+          "filename": "ecera-forge-1.20.1-4.0.0.jar",
+          "sha256": "8ac3a380cf3f32d0d051ae33d267ed5735f1e198ba7381f4f381089bf2a08fcb",
+          "tables": {},
+          "resource_count": 89,
+          "resource_sha256": "635c74a99fc91a510369207fe986122a25bba9c75356dbd9672bac3474e3c93a"
+        },
+        "solo": {
+          "count": 35,
+          "sha256": "48681da21574dba380da76031fa09ade1d803110e9cd1521abfceee3943ebadc"
+        },
+        "eco": {
+          "count": 50,
+          "sha256": "10060f4dc03b67579a66a6477b15f1db973d07596030759c1475f634dc7c955b"
+        }
+      },
+      "1.21.1": {
+        "host": {
+          "filename": "mhera-neoforge-1.21.1-4.0.0.jar",
+          "sha256": "bd9cd6193aa3995b1594a747dc7b371b20fa0793c1780c3f37ca21a3fa2dd6ba",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 35,
+              "sha256": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 268,
+              "sha256": "32a86e8c4e5ace357b618b1f4ec1b5e2b4a9f8b98e5e2b31fcb32e8ab25765ce"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 375,
+              "sha256": "5c73085b270010dc89ff682266a1d62ea2fab293130575656b207d1435496fb9"
+            }
+          },
+          "resource_count": 649,
+          "resource_sha256": "1da3ba372878b1fe27db808243d89b928cfa206b040cb25f18d2b92898b55272"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-1.21.1-4.0.0.jar",
+          "sha256": "628557699803067c9eb0e33acd53d2f8dae4b54ef42de95dbf785adddea34fb7",
+          "tables": {},
+          "resource_count": 89,
+          "resource_sha256": "26eb5943a5f124fc5c2b395b25a24b74939af4afc54a5e119c57ac687c66cc16"
+        },
+        "solo": {
+          "count": 35,
+          "sha256": "397bb0b84af8bada0621efc1bf4d176487c43e168ae0cb3126ca6346bab244c9"
+        },
+        "eco": {
+          "count": 50,
+          "sha256": "2bec50e2180f657e4c38c4fa0127eefb43f42971f7b1b0c7541e09f949add135"
+        }
+      },
+      "26.1.2": {
+        "host": {
+          "filename": "mhera-neoforge-26.1.2-4.0.0.jar",
+          "sha256": "70b4d090069d666c08c210991cd1166a6298eda4b94625584bc86f00ccf84fac",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 35,
+              "sha256": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 268,
+              "sha256": "32a86e8c4e5ace357b618b1f4ec1b5e2b4a9f8b98e5e2b31fcb32e8ab25765ce"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 375,
+              "sha256": "5c73085b270010dc89ff682266a1d62ea2fab293130575656b207d1435496fb9"
+            }
+          },
+          "resource_count": 649,
+          "resource_sha256": "5546d9d91fd0cb4aa8c71121bfc96aa1899b9682e408255baacacf23507ab4ed"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-26.1.2-4.0.0.jar",
+          "sha256": "f0bb3ecb386a578ddca8cf2f53b8e2a1994b2be636cf32937e2c83d7fd2f3dd7",
+          "tables": {},
+          "resource_count": 89,
+          "resource_sha256": "b272ad7324541dd9a145f769d70809785ffa333c728c34308425d15d1e0b568a"
+        },
+        "solo": {
+          "count": 35,
+          "sha256": "397bb0b84af8bada0621efc1bf4d176487c43e168ae0cb3126ca6346bab244c9"
+        },
+        "eco": {
+          "count": 50,
+          "sha256": "2bec50e2180f657e4c38c4fa0127eefb43f42971f7b1b0c7541e09f949add135"
+        }
+      },
+      "26.2": {
+        "host": {
+          "filename": "mhera-neoforge-26.2-4.0.0.jar",
+          "sha256": "625664be08ffa3f8035edb3830228fd0c0e1d35c75040e1f59eb6739612b0513",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 35,
+              "sha256": "72d4a8379f64f0c6e8b48d1ab01e6190ba3bb7b0bfd7264983a8cfeaa49b4016"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 268,
+              "sha256": "32a86e8c4e5ace357b618b1f4ec1b5e2b4a9f8b98e5e2b31fcb32e8ab25765ce"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 375,
+              "sha256": "5c73085b270010dc89ff682266a1d62ea2fab293130575656b207d1435496fb9"
+            }
+          },
+          "resource_count": 649,
+          "resource_sha256": "5546d9d91fd0cb4aa8c71121bfc96aa1899b9682e408255baacacf23507ab4ed"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-26.2-4.0.0.jar",
+          "sha256": "0dddb89e05abb5caab0debf4146c77bab6c1fe480e8985bb4fb4a3ada339cb33",
+          "tables": {},
+          "resource_count": 89,
+          "resource_sha256": "b272ad7324541dd9a145f769d70809785ffa333c728c34308425d15d1e0b568a"
+        },
+        "solo": {
+          "count": 35,
+          "sha256": "397bb0b84af8bada0621efc1bf4d176487c43e168ae0cb3126ca6346bab244c9"
+        },
+        "eco": {
+          "count": 50,
+          "sha256": "2bec50e2180f657e4c38c4fa0127eefb43f42971f7b1b0c7541e09f949add135"
+        }
+      }
+    },
+    "old75": {
+      "1.19.2": {
+        "host": {
+          "filename": "mhera-forge-1.19.2-4.1.0.jar",
+          "sha256": "8e2427fbf62d67c553c52e09437a13645e0717d1269a7731adc10e73abfece65",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 783,
+          "resource_sha256": "d46d55189b76555605030b8a882ebf7bbbcde614c44e6c46692b2ab7c49f3c4b"
+        },
+        "addon": {
+          "filename": "ecera-forge-1.19.2-4.1.0.jar",
+          "sha256": "9ed696e17e5433fbb675a07405517a6e81fe4589379d3d42205e01d4b194bece",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "cf825112709b2b13c32c7b0e38cac94f9fe86e0b9da26520caa872736dfd4fb8"
+        },
+        "solo": {
+          "count": 113,
+          "sha256": "b4ededce64ccc4659c82949be545f67988b81387bb438e9c363ec33135ec1fad"
+        },
+        "eco": {
+          "count": 130,
+          "sha256": "232521044ff20d560d54754b90775637e39e4d7460c30ac28b1e5fa86a3f7f66"
+        }
+      },
+      "1.20.1": {
+        "host": {
+          "filename": "mhera-forge-1.20.1-4.1.0.jar",
+          "sha256": "e9b98c0e16cd75b99b4fc1802c9a1c32be5ba3e5590165aeac7c7c48d1d43b19",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 787,
+          "resource_sha256": "69fa6dc9f5ac0bd7f1ba2f1677c599f1fee72c15f2f6a09d2c8e50039ed02f81"
+        },
+        "addon": {
+          "filename": "ecera-forge-1.20.1-4.1.0.jar",
+          "sha256": "9c70f4ffc9c3a7955e8a4798c21b0d92dc5ce62b5d641743bc6b5dbe2927b982",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "cf825112709b2b13c32c7b0e38cac94f9fe86e0b9da26520caa872736dfd4fb8"
+        },
+        "solo": {
+          "count": 117,
+          "sha256": "1dd8098f12ceb73fe829b3477b6ba58bf584913bf83e7c805d74c4756b9c6f84"
+        },
+        "eco": {
+          "count": 134,
+          "sha256": "2271b98451ab3df4e5b927011aca8ce5782528e5627443492ef7eba3806417a5"
+        }
+      },
+      "1.21.1": {
+        "host": {
+          "filename": "mhera-neoforge-1.21.1-4.1.0.jar",
+          "sha256": "aa29afdd51c0db084f01da982beb1b28feb2379c153955132c641ea9d7573611",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 802,
+          "resource_sha256": "aeac596c51416efba70011711fb1120bdad5118e68848e3bd11cc0f9d2f0e7f5"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-1.21.1-4.1.0.jar",
+          "sha256": "bbc342ae9037b6f7a510f0f8a12575e298a72ac73165da084e3b2adbc23660aa",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "c4d93703b19ae3a96fba722b064eb6153afa1c04f97555f1815c3941cb3db971"
+        },
+        "solo": {
+          "count": 132,
+          "sha256": "ed818c8c429721be8f9e013fce282697bc6852ccac4b4defc13507e225ad7fcf"
+        },
+        "eco": {
+          "count": 149,
+          "sha256": "9b9793cd93b61979d5a99e1323b14bb0692318abe0d2c7ec2ba50b882c1a0481"
+        }
+      },
+      "26.1.2": {
+        "host": {
+          "filename": "mhera-neoforge-26.1.2-4.1.0.jar",
+          "sha256": "74d0fbb1e3ff473db65e74cd7f0475379a3137f5e00fda54312ec95cba843b50",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 824,
+          "resource_sha256": "125fa520d8b2dfd82285d6e48267fac85af194705acd7862ec11658485c75080"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-26.1.2-4.1.0.jar",
+          "sha256": "f06a3652cf608eb8c622636c38810b98fd96e2f1421c12a9da3371feb5be9594",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "4db3ca9e4c7c7962d4d568f3ca4d717ccbc2588c2811486fd7c1e8d76f567c80"
+        },
+        "solo": {
+          "count": 154,
+          "sha256": "a99e8924a24ea199eec3ce0fd5bdb8f912eff421d2b8b8e99542d5719ffcaefa"
+        },
+        "eco": {
+          "count": 171,
+          "sha256": "3a06fa5e6cc88888ce5301b6c078a970bb556b25c13a6795dc55fabb719e1253"
+        }
+      },
+      "26.2": {
+        "host": {
+          "filename": "mhera-neoforge-26.2-4.1.0.jar",
+          "sha256": "f02ae93b6688b5029489ffc647c94bee82c9b32cd03f9c615ca8c0b8efdcdcdd",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 826,
+          "resource_sha256": "6323e8c54797c0c87565a3be94be0b9beb6d03804dac286f72306a7c0d7034cc"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-26.2-4.1.0.jar",
+          "sha256": "8d8e0a50b3892971ee2a158c1c2be75fc906981a11cecb169d9e0ba82cc120a4",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "4db3ca9e4c7c7962d4d568f3ca4d717ccbc2588c2811486fd7c1e8d76f567c80"
+        },
+        "solo": {
+          "count": 154,
+          "sha256": "a99e8924a24ea199eec3ce0fd5bdb8f912eff421d2b8b8e99542d5719ffcaefa"
+        },
+        "eco": {
+          "count": 171,
+          "sha256": "3a06fa5e6cc88888ce5301b6c078a970bb556b25c13a6795dc55fabb719e1253"
+        }
+      }
+    },
+    "paired": {
+      "1.19.2": {
+        "host": {
+          "filename": "mhera-forge-1.19.2-4.1.0.jar",
+          "sha256": "b1d81e391096280d3208530689dbf2e1db180d0c2c1a029882a9080872dc5865",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 786,
+          "resource_sha256": "20b6d29f2ef1a2c70fccfc12d4a5bc5a90ac99d3e69e70735107ce901f826dee"
+        },
+        "addon": {
+          "filename": "ecera-forge-1.19.2-4.1.0.jar",
+          "sha256": "9ed696e17e5433fbb675a07405517a6e81fe4589379d3d42205e01d4b194bece",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "cf825112709b2b13c32c7b0e38cac94f9fe86e0b9da26520caa872736dfd4fb8"
+        },
+        "solo": {
+          "count": 113,
+          "sha256": "b4ededce64ccc4659c82949be545f67988b81387bb438e9c363ec33135ec1fad"
+        },
+        "eco": {
+          "count": 130,
+          "sha256": "232521044ff20d560d54754b90775637e39e4d7460c30ac28b1e5fa86a3f7f66"
+        }
+      },
+      "1.20.1": {
+        "host": {
+          "filename": "mhera-forge-1.20.1-4.1.0.jar",
+          "sha256": "2816d52affd0f4a313d562f78324fd9a53c4b2c5073ca3a3742a20abc217ca07",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 790,
+          "resource_sha256": "aa2a7e5262ff4e8f539ac406882d7efc72b437b76860fa9299206c793154cdd2"
+        },
+        "addon": {
+          "filename": "ecera-forge-1.20.1-4.1.0.jar",
+          "sha256": "9c70f4ffc9c3a7955e8a4798c21b0d92dc5ce62b5d641743bc6b5dbe2927b982",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "cf825112709b2b13c32c7b0e38cac94f9fe86e0b9da26520caa872736dfd4fb8"
+        },
+        "solo": {
+          "count": 117,
+          "sha256": "1dd8098f12ceb73fe829b3477b6ba58bf584913bf83e7c805d74c4756b9c6f84"
+        },
+        "eco": {
+          "count": 134,
+          "sha256": "2271b98451ab3df4e5b927011aca8ce5782528e5627443492ef7eba3806417a5"
+        }
+      },
+      "1.21.1": {
+        "host": {
+          "filename": "mhera-neoforge-1.21.1-4.1.0.jar",
+          "sha256": "4f8c212b6c6e63429862bef0cdce77e736c85fd733cd91a42a825ea58e82fa33",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 805,
+          "resource_sha256": "b7d9929a321255f34e86d8afef1b260738e50a230042df335dbe6633a124b0af"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-1.21.1-4.1.0.jar",
+          "sha256": "bbc342ae9037b6f7a510f0f8a12575e298a72ac73165da084e3b2adbc23660aa",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "c4d93703b19ae3a96fba722b064eb6153afa1c04f97555f1815c3941cb3db971"
+        },
+        "solo": {
+          "count": 132,
+          "sha256": "ed818c8c429721be8f9e013fce282697bc6852ccac4b4defc13507e225ad7fcf"
+        },
+        "eco": {
+          "count": 149,
+          "sha256": "9b9793cd93b61979d5a99e1323b14bb0692318abe0d2c7ec2ba50b882c1a0481"
+        }
+      },
+      "26.1.2": {
+        "host": {
+          "filename": "mhera-neoforge-26.1.2-4.1.0.jar",
+          "sha256": "ed8ed1bc5bf4c867a039a572f5c0b04951c2d71d17bf4ab15fc4eb37b7419752",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 827,
+          "resource_sha256": "dc27023a9eacdfc60261fe83eddc6e0e896c8d36e9a1542ad21752fe9c9a7378"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-26.1.2-4.1.0.jar",
+          "sha256": "f06a3652cf608eb8c622636c38810b98fd96e2f1421c12a9da3371feb5be9594",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "4db3ca9e4c7c7962d4d568f3ca4d717ccbc2588c2811486fd7c1e8d76f567c80"
+        },
+        "solo": {
+          "count": 154,
+          "sha256": "a99e8924a24ea199eec3ce0fd5bdb8f912eff421d2b8b8e99542d5719ffcaefa"
+        },
+        "eco": {
+          "count": 171,
+          "sha256": "3a06fa5e6cc88888ce5301b6c078a970bb556b25c13a6795dc55fabb719e1253"
+        }
+      },
+      "26.2": {
+        "host": {
+          "filename": "mhera-neoforge-26.2-4.1.0.jar",
+          "sha256": "1a7438ff04a5be7ed327212aaa394acf9c0eeda5f6ecd274e2ddfdf895e0f5cf",
+          "tables": {
+            "chemical-reaction-recipes.tsv": {
+              "rows": 75,
+              "sha256": "31088f762d6eba80dc4f0faa826080f8b991a3189982b8f35df24108b00f41c3"
+            },
+            "classic-processing.tsv": {
+              "rows": 4,
+              "sha256": "0ee0bc538fb07c644d781486458c3b37c2207ec1ce294f30f6770e53ca1d681d"
+            },
+            "processing-recipes.tsv": {
+              "rows": 270,
+              "sha256": "fbe5b7ce43659dffadc1a64cb848e7648f02d711297f20f83e4cb126071788b8"
+            },
+            "workshop-recipes.tsv": {
+              "rows": 391,
+              "sha256": "d0b634b1c17f7092c78f1078efdaf36a16a684de3d549b939c328885c0b60eda"
+            }
+          },
+          "resource_count": 829,
+          "resource_sha256": "5ddf81b3c56eb78a319e0fd7f1aa521bd614c8ca97932db94509667f5998a018"
+        },
+        "addon": {
+          "filename": "ecera-neoforge-26.2-4.1.0.jar",
+          "sha256": "8d8e0a50b3892971ee2a158c1c2be75fc906981a11cecb169d9e0ba82cc120a4",
+          "tables": {},
+          "resource_count": 114,
+          "resource_sha256": "4db3ca9e4c7c7962d4d568f3ca4d717ccbc2588c2811486fd7c1e8d76f567c80"
+        },
+        "solo": {
+          "count": 154,
+          "sha256": "a99e8924a24ea199eec3ce0fd5bdb8f912eff421d2b8b8e99542d5719ffcaefa"
+        },
+        "eco": {
+          "count": 171,
+          "sha256": "3a06fa5e6cc88888ce5301b6c078a970bb556b25c13a6795dc55fabb719e1253"
+        }
+      }
+    }
+  },
+  "paired_minus_archived_75": {
+    "1.19.2": {
+      "removed": [],
+      "added": [
+        "data/mhera/recipes/compressed_gas_jetpack.json",
+        "data/mhera/recipes/high_voltage_electric_jetpack.json",
+        "data/mhera/recipes/quantum_saber.json"
+      ],
+      "changed": [
+        "data/mhera/recipes/industry/shaped/jetpack.json",
+        "data/mhera/recipes/industry/shaped/quantum_chestplate.json"
+      ],
+      "unchanged": 781
+    },
+    "1.20.1": {
+      "removed": [],
+      "added": [
+        "data/mhera/recipes/compressed_gas_jetpack.json",
+        "data/mhera/recipes/high_voltage_electric_jetpack.json",
+        "data/mhera/recipes/quantum_saber.json"
+      ],
+      "changed": [
+        "data/mhera/recipes/industry/shaped/jetpack.json",
+        "data/mhera/recipes/industry/shaped/quantum_chestplate.json"
+      ],
+      "unchanged": 785
+    },
+    "1.21.1": {
+      "removed": [],
+      "added": [
+        "data/mhera/recipe/compressed_gas_jetpack.json",
+        "data/mhera/recipe/high_voltage_electric_jetpack.json",
+        "data/mhera/recipe/quantum_saber.json"
+      ],
+      "changed": [
+        "data/mhera/recipe/industry/shaped/jetpack.json",
+        "data/mhera/recipe/industry/shaped/quantum_chestplate.json"
+      ],
+      "unchanged": 800
+    },
+    "26.1.2": {
+      "removed": [],
+      "added": [
+        "data/mhera/recipe/compressed_gas_jetpack.json",
+        "data/mhera/recipe/high_voltage_electric_jetpack.json",
+        "data/mhera/recipe/quantum_saber.json"
+      ],
+      "changed": [
+        "data/mhera/recipe/industry/shaped/jetpack.json",
+        "data/mhera/recipe/industry/shaped/quantum_chestplate.json"
+      ],
+      "unchanged": 822
+    },
+    "26.2": {
+      "removed": [],
+      "added": [
+        "data/mhera/recipe/compressed_gas_jetpack.json",
+        "data/mhera/recipe/high_voltage_electric_jetpack.json",
+        "data/mhera/recipe/quantum_saber.json"
+      ],
+      "changed": [
+        "data/mhera/recipe/industry/shaped/jetpack.json",
+        "data/mhera/recipe/industry/shaped/quantum_chestplate.json"
+      ],
+      "unchanged": 824
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "chera": {
+    "com.chemiera.chera.data.CatalogTest": [
+      "everyProcessFitsAndAllContentResolves()",
+      "regeneratedCatalystsAlwaysHaveSpentForms()"
+    ],
+    "com.chemiera.chera.data.LegacyMaterialsTest": [
+      "legacyStockIsRetainedAndOnlyProductsChangeWithTheHost()"
+    ],
+    "com.chemiera.chera.data.ReservoirTest": [
+      "signedRegionsShareOneSeededReserve()",
+      "rejectCorruptSaveData()",
+      "everyRecoveryOrderIsFiniteAcrossRestarts()",
+      "staggeredPumpsCannotMultiplyFlowOrBypassCommit()"
+    ],
+    "com.chemiera.chera.machine.ProcessMathTest": [
+      "ammoniaKeepsNitrogenAndHydrogenBalancedAtEveryOperatingPoint()",
+      "automaticSettingsMatchTheCatalogEvenWithOptionalIntegration()",
+      "tankAndTrayUpgradesWorkIndependently()",
+      "recoverySettingsNeverScaleTheGuaranteedAmountOrExchangeRate()",
+      "fixedAndAdditionalOutputsShareOneReservation()",
+      "catalystLossChangesKineticsButCannotMultiplyMetalRecovery()",
+      "aBadProbabilityCannotCreateAnUnreservedStack()"
+    ],
+    "com.chemiera.chera.vehicle.DriveTest": [
+      "tankCannotBlendOrMintFuel()",
+      "residualEnergySurvivesRefuelingSavingAndConversion()",
+      "controlExpiresOnDriverChangeSilenceOrRelease()"
+    ]
+  },
+  "mhera": {
+    "com.machinera.mhera.BuildContractTest": [
+      "packagedCropContractsAndDataAreComplete()",
+      "retiredAdapterRecipesAndPortsAreAbsentButMigrationArticlesRemain()",
+      "productionJarsExcludeFixturesAndOldResources()",
+      "packagedMachinesAnimateOnlyTheirWorkingSurfaces()",
+      "sideAccessGearHasATransparentOutlineAndCenter()",
+      "softLinkApiMethodsExistInAllFourTargetJars()",
+      "sideAccessControlsArePackagedForEveryLoader()",
+      "jarsContainEntrypointMetadataAndCorrectBytecode()",
+      "everyPlatformShipsTheWearableLayerAndItsGeometry()"
+    ],
+    "com.machinera.mhera.config.ActiveConfigContractTest": [
+      "validatesExactTypesNumericEndpointsAndRecipeInputLists()",
+      "allDeclaredPathsAndTypedDefaultsMatchTheApprovedTable()",
+      "pumpThresholdAllowsDisablingAndBoundsTheSourceSearch()"
+    ],
+    "com.machinera.mhera.content.AuditRegressionTest": [
+      "steamBoilerAndTurbineLoopCannotGenerateNetFreeEnergy()",
+      "reactorHeatExchangerConvergesCleanlyWithoutOscillationOrPrematureMeltdown()",
+      "longGoldRouteIsLosslessAtEveryPower()",
+      "processingUpgradesStayBoundedUnderExtremeOverclockerCounts()",
+      "thirtyTwoBitMenuEnergySplitRoundTripsHighCapacityMachines()"
+    ],
+    "com.machinera.mhera.content.BatchMigrationTest": [
+      "renameKeepsPartialWorkButChangesToPowerOrProductsStartANewBatch()",
+      "reservationsProtectBothOutputsAndInputsWithoutWritingTheLiveInventory()",
+      "legacyProgressCanOnlyContinueWhenItsMeaningIsKnown()"
+    ],
+    "com.machinera.mhera.content.ChemicalReactionPoolTest": [
+      "steelRecyclingRetainsSteelAndCannotSubstituteForIronDust()",
+      "datapackJsonParsingOverridesAndRestoresCatalog()",
+      "overlappingTagsDoNotConsumeAnExactIngredientsOnlySlot()",
+      "standardPoolMakesOneBucketOfPahoehoeLavaFromBasalt()",
+      "packagedJarsIncludeChemicalPoolAssetsRecipesWikiAndClasses()",
+      "creativeCategoryAndUpgradeClassificationIncludePoolAndAllFourUpgrades()",
+      "kelpToIodineUsesOneBrineBatchAndFitsUnexpandedPools()",
+      "recipeMatcherSupportsSameInputsAndEnforcesSlotExpansionLimits()",
+      "outputPlanHonorsNewStackLimitsAndRejectsIncompatibleStacks()",
+      "sugarFermentationIsStandaloneAndAccountsForHeating()",
+      "outputRoutingFiltersPerFaceAndRoundTripsSerialization()",
+      "builtinCatalogHasExpectedRatiosAndHeatTiers()",
+      "acidCirculationConsumesTheEntireSeedAndNeedsRoomForTheGrossOutput()"
+    ],
+    "com.machinera.mhera.content.CropMatronAndHeatPoolTest": [
+      "cropMatronFixesBothWeedLogicHazards()",
+      "cropMatronDualHerbicideConsumptionAndDualFertilizerLogic()",
+      "datapackHeatedRecipesParseAllThreeHeatTiersAndSeparateFromAmbient()",
+      "heatTiersHaveMonotonicHeatingEnergyAndParseCleanly()",
+      "obsoleteGrinPowderWeedExAndClassicCropmatronAreRemoved()"
+    ],
+    "com.machinera.mhera.content.EcosystemAuditRegressionTest": [
+      "processingRecipesResolveExternalItemsThroughDynamicCommonTagsAndFallback()",
+      "packagedJarsReflectCopperRemovalBiogasCellCutoutPipesCommonTagsAndCompatPlugins()",
+      "ironChainMacerationUsesOnlyTheTargetVersionsIronChain()",
+      "uuValuesResolveExactAndCommonTagEquivalentsForScannerAndAssemblyBench()",
+      "uuPricesRespectSamplesStackLimitsAndExactViewerRatios()",
+      "copperIngotRemovedAndBiogasCellRegisteredInMaterialsAndCreativeCatalog()",
+      "tagPriorityPreventsBroadStoneAndCobblestoneTagsFromShadowingSpecificOres()",
+      "expandedTagRecipesCoverCommonMaterialsOresCropsAndStorageBlocks()",
+      "multiCandidateTagAliasesCoverWrenchesShearsVanillaOresAndNeoForgeRenames()",
+      "alloyFurnaceShipsWithDistinctTinInputsAndMachineOnlyNetherite()",
+      "rawRubberLogHasOneSmeltingRouteAndKeepsItsLogTags()",
+      "sulfurBlockRecipesUseSeparateItemTagsOnlyOn262()",
+      "uuTableAndFiveIndependentCraftingShortcutsShipOnEveryTarget()",
+      "kineticTransmitterShipsAcrossAllFiveTargets()",
+      "dynamicTagAliasesMatchForgeCommonRawAndStorageBlockVariants()",
+      "recyclerRulesApplyActiveConfigBlacklistWhitelistAndTagPrecedence()"
+    ],
+    "com.machinera.mhera.content.ElectricHeaterPhysicsTest": [
+      "batboxSteelLineConservesEnergyAndReachesWarmupWithinBudget()",
+      "prepaidHeatIsExactAcrossSplitsAndCoilChanges()",
+      "jouleHeatingTableMatchesFormulaAcrossAllCoilsAndCurrentGears()",
+      "partialDemandAndMultiPullRespectDutyCycleAndTickCap()",
+      "edgeCasesGuardZeroNegativeNanOverflowAndExactRationalAffordability()",
+      "packagedJarsShipHeatSourceLayoutsBilingualKeysAndSymmetricWiki()"
+    ],
+    "com.machinera.mhera.content.ElectricalTooltipCatalogTest": [
+      "excludesNonElectricBlocks()",
+      "coversPoweredMachinesGeneratorsAndStorage()",
+      "coversAllNewLinesAndExcludesRetiredAdapters()",
+      "coversTransformersAndCables()"
+    ],
+    "com.machinera.mhera.content.ElectrolyzerFaceRoutingTest": [
+      "packUnpackAndFromPackedRoundTripAllFacesAndSanitizeDirtyBits()",
+      "defaultSixFaceLayoutPreservesBackwardsCompatibility()",
+      "cycleRoleForwardAndBackwardManagesAutoPushTransitions()",
+      "rolePredicatesOutputSlotsCopyAndResetDefaultsBehaveCorrectly()"
+    ],
+    "com.machinera.mhera.content.ElectrolyzerRecipeTest": [
+      "crossLoaderTagAliasesMatchBrineChlorineSodiumHydroxideAndWater()",
+      "nineArgCompatibilityConstructorAndValidationWorkCleanly()",
+      "chlorAlkaliCellsAndEquipmentAreRegisteredInCommonCatalogs()",
+      "ethanolIsABuiltInFuelWithOnlyOneCanonicalIdentity()",
+      "builtinWaterAndBrineElectrolysisMaintainStrictStoichiometricRatios()"
+    ],
+    "com.machinera.mhera.content.FluidRecyclerTest": [
+      "outputBackpressureStopsWithoutWastingFluidOrPower()",
+      "packagedJarsContainFluidRecyclerAssetsRecipesTagsLayoutLangAndWiki()",
+      "partialFluidCarryOverProportionalFeAndBrownoutAreExact()",
+      "creativeCategoryTooltipAndViewerCatalystApiIncludeFluidRecycler()",
+      "baseSpecsAndCycleMatchRecyclerExpectedFeAndEmitOneScrap()",
+      "overclockersIoAndStorageUpgradesScaleAndClampSafely()"
+    ],
+    "com.machinera.mhera.content.FluidSpreaderTest": [
+      "gasAndAtomizationModesMatchPhasesAndConsumptionRates()",
+      "packagedJarsContainFluidSpreaderAssetsRecipesWikiAndBuffedUnstableMana()",
+      "redstoneGatingCloudGeometryAndStatusPriorityBehaveDeterministically()",
+      "dataRecipeParserHandlesSprayMediumAndCatalogRegistration()"
+    ],
+    "com.machinera.mhera.content.IndustrialLineTest": [
+      "laserNamesAndShotCostsFollowTheSameSavedModeThroughWraparound()",
+      "disposableBatteriesOnlyWasteEnergyInBuffersSmallerThanOneBattery()",
+      "invalidInputPartialSpacePowerLossAndRecipeChangesAreDistinguished()",
+      "sourcePaysOnlyTheAcceptedEnergy()",
+      "graphTakesResidualBranchAndNeverRelaysThroughADevice()",
+      "twoCoalFinishOnTicks300And600WithOneChargePerTick()",
+      "measuredCapacitiesAndSuccessfulOperationCostsMatchTheReference()"
+    ],
+    "com.machinera.mhera.content.IndustrialRecipeOverridesTest": [
+      "explicitlySuppliedDefaultsWinEvenWhenByteIdentical()",
+      "invalidRuleLeavesThePreviousSnapshotIntact()",
+      "remoteConnectionIsAtomicAndCanBeDiscarded()"
+    ],
+    "com.machinera.mhera.content.JetpackTest": [
+      "modesCapacitiesAndReserve()",
+      "gasHeatIsConservedThroughMixedModesAndExactEndOfTank()"
+    ],
+    "com.machinera.mhera.content.KineticTransmitterTest": [
+      "splitsEvenlyAcrossFiveFacesAndRotatesRemaindersWithoutLoss()",
+      "waterFillingRespectsReceiverUpperLimitsAndRedistributesSurplusEvenly()",
+      "rotationClearsStaleStateAndIdleDeactivatesCleanly()",
+      "chainedTreeSplitsAdvancedSteamTurbineAcrossEightQuantumDynamos()",
+      "singleOutputTransfersLosslesslyWithoutCappingSource()",
+      "consumerFillingUpMidTickConservesUnspentQuotaInCarryoverWithZeroLoss()",
+      "inputFaceAndNonPositiveRequestsNeverDrawUpstream()",
+      "handlesExtremeCapsWithoutIntegerOverflow()",
+      "asymmetricTreeNeverExceedsSmallerBranchCapAndSpillsSurplusToLargerBranch()",
+      "steamTurbineMinimumBatchFeedsTwoSmallerConsumersLosslessly()"
+    ],
+    "com.machinera.mhera.content.LithiumStorageTest": [
+      "unitAndPadUseTheCombinedCapacityOfTheirComponents()",
+      "largerCellsRetainCrystalTiersAndStackRules()",
+      "ternaryChargeAndDischargeFinishAtTheSameTickWithoutRoundingUp()",
+      "onlyTernaryCellsUseTheHigherLocalRateOnUhvUnits()"
+    ],
+    "com.machinera.mhera.content.ModeratorTest": [
+      "isotopeElectrolysisProducesOxygen()",
+      "feedControlsWearAndProductButNotPowerOrCooling()"
+    ],
+    "com.machinera.mhera.content.OreProcessingTest": [
+      "allMetalsUseRealTagsAndNeitherIngotNorCreateCrushedOreDoubles()",
+      "removedProviderHidesButDoesNotUnregisterMaterials()",
+      "invalidResultInvalidatesWholeRecipeAndOverridesAreReversible()"
+    ],
+    "com.machinera.mhera.content.PortableSprayRegistryTest": [
+      "builtinFlammableFuelsMatchExactIdsAndCrossLoaderTags()",
+      "sulfuricAcidTargetsMetalEquipmentButCannotWearGoldThroughAnAddonTag()",
+      "addonAlkaliCorrodibleArmorsSupportExactIdsTagsValidationAndClearIsolation()",
+      "alkaliCorrodibleArmorMatchesVanillaAdventureLeatherFurAndTagsWhileExcludingOthers()",
+      "builtinChemicalAgentsExposeExactCombatProfilesAndCrossLoaderTags()",
+      "addonRegistrationFollowsExactBeforeTagAndAddonBeforeBuiltinPrecedence()",
+      "recordValidationAndNormalizationGuardInvalidParameters()"
+    ],
+    "com.machinera.mhera.content.ReactorCycleTest": [
+      "reactorAndOverclockedVentsCoolUnpoweredHullAtTheirMeasuredRates()",
+      "baseCoolingHasPriorityOverExtraRecoveryInBothTanks()",
+      "heatpacksAndPreviouslyStoredHeatNeverEarnTheFissionBonus()",
+      "expiredReflectorStillHandlesTheLastHeatPulseAndSpentRodProducesItsLastPacket()",
+      "freshHeatFollowsExchangersAndHullButCannotBeRecoveredTwice()",
+      "sixQuadRodsKeepTheirCoolingRequirementsAndLastCycleYield()",
+      "uraniumOutputRisesWithoutChangingHeatAndMoxKeepsItsTemperatureCurve()",
+      "chamberWidthSelectsColumnsWithoutJoiningDifferentRows()"
+    ],
+    "com.machinera.mhera.content.SaberMeshTest": [
+      "haloHasWhiteCenterBlueFalloffAndTransparentEdgeEvenWhenViewedEndOn()",
+      "opaqueCoreMeetsTheEmitterAndEndsInARoundedTip()"
+    ],
+    "com.machinera.mhera.content.StirlingPhysicsTest": [
+      "neitherRouteCanRunItsOwnTenCoilHeater()",
+      "tenSingleHeatDrawsAndOneBatchProduceExactlySeventeenFe()",
+      "everyReachableBalanceIsConservedAndFitsTheSaveField()",
+      "aSingleBiogasChargeSurvivesBackpressureAndIsNotPurchasedTwice()"
+    ],
+    "com.machinera.mhera.crop.CropCareRecipesTest": [
+      "sharedCareSourceResolvesSolidTagAndLiquidWithoutDuplicatingContainers()",
+      "recipeSelectionIsStableAndSnapshotsAreIsolated()",
+      "invalidDosesRejectTheWholeCandidateWithTheSourceId()"
+    ],
+    "com.machinera.mhera.crop.CropContextTest": [
+      "maturePlantsOnlyReadClimateIfARuleNeedsIt()"
+    ],
+    "com.machinera.mhera.crop.CropEngineTest": [
+      "missingProviderPausesOnlyItsFrameEvenIfOtherRulesMatch()",
+      "growthHarvestInheritanceModifiersAndObserversAreSeparateAndComposable()",
+      "substrateRuleOnlyRestrictsTheFinalStepAndCanUseTags()",
+      "missingOffspringDoesNotShadowOtherRulesAndNewGenomesUseTargetTraits()",
+      "matureWeedsCannotOverwriteRemovedSpeciesOrProtectedNeighbors()",
+      "serviceLoaderRollsBackOnlyFailedCropBatchAndPreservesNextProvider(Path)",
+      "builtInProbabilityPathsPreserveRandomDrawOrderAndClamping()",
+      "frameBindingOverridesRulesUnlessExplicitlyPermittedAndOnlyOneAlgorithmRuns()",
+      "declarativeCrossUsesDistinctParentsAndOnlyChildTraits()",
+      "stableOrderAndExplicitWeightBoundariesRegardlessOfRegistrationOrder()",
+      "seedAliasTagsAndUnknownDependenciesDoNotHideExistingDefinitions()",
+      "duplicateGroupMembershipZeroWeightOverflowAndForeignStagesAreRejected()",
+      "emptyTierPoolDoesNotDrawZeroAndWeedsAreNotParents()",
+      "rejectOversizedDefaultsAndOutOfRangeTraitsBeforePublishing()",
+      "growthAndHarvestPreserveCareDecayYieldAndConditionalSeedReturn()",
+      "malformedDataRejectedAndMissingDefinitionsCanReturnWithoutLosingValues()",
+      "integerDecimalBooleanAndEnumTypesValidateAndMixOnlyDeclaredValues()"
+    ],
+    "com.machinera.mhera.crop.CropGenomeCodecTest": [
+      "unavailableTraitsAreOpaqueAndOrderedById()",
+      "invalidBagsDoNotProducePlantableSeeds()",
+      "oldScannedPotatoesRemainStackable()"
+    ],
+    "com.machinera.mhera.energy.graph.EnergyGraphContractTest": [
+      "eachOfSixAdjacentFacesRequiresBothDirectionalPorts()",
+      "endpointsCannotRelayAndRemovingConductorBreaksThenRestoresPath()",
+      "conductorCycleReroutesUntilAllPathsAreBroken()",
+      "identicalCoordinatesInDifferentWorldGraphsStayIndependent()",
+      "packetSizesAndSourceBudgetsHonorLevelAndOfferBoundaries()"
+    ],
+    "com.machinera.mhera.extensibility.DataDrivenSynergyContractTest": [
+      "everyOptionalUuRecipeRequiresItsOwnerAndTheCorrectEraAddon()",
+      "optionalUuPricesFollowRegisteredItemsAcrossReloadAndPreserveAddonOverrides()",
+      "packagedJarsShipAllCrossModDataJsonAndWikieraSpiWithoutBundlingWikieraClasses()",
+      "uuCatalogDefaultsToBaseItemsUntilTheLoaderProvidesPresence()",
+      "chemicalReactionRequiredModsAndPresencePruningDropAbsentAndPartialRecipes()",
+      "uuOverridesAndFallbackTagsCannotRestoreDisabledInputsOrOutputs()",
+      "mheraDataRecipesParsePruneAndOverlayWithoutDisturbingBuiltinsOrAddons()"
+    ],
+    "com.machinera.mhera.extensibility.MachineraExtensibilityTest": [
+      "installedModifiersCanBeSwappedAndRemovedWithoutLosingProgress()",
+      "reactorComponentSpiDrivesCustomFuelRodCoolantAndRadiation()",
+      "fluidFuelsThermalProcessesUuValuesRecyclerViewerAndRotorsSupportAddons()",
+      "runtimeAndCatalogShareFuelOverridesAndRejectUnusableBurns()",
+      "cellFamilySupportsDualAddonNamedCellsWithoutHijackingBuiltins()",
+      "processingMachineSupportsCustomTierDualAddonCoexistenceDynamicReplaceAndFilter()",
+      "processingMachineDynamicFilterToggleSwitchesImmediately()",
+      "failedProviderRestoresOverridesAndLeavesSiblingRegistrationsAlone(Path)",
+      "cellRegistrationIsIdempotentAndCannotRetargetAnExistingStack()",
+      "rotorUpdatesResolveByItemEvenIfTheClientRegisteredInReverseOrder()",
+      "upgradeIdsRegistryAndProcessingUpgradesInjectCustomModifiers()",
+      "serviceLoaderDiscoversMachineraExtensionProvider(Path)"
+    ],
+    "com.machinera.mhera.industrial.AdapterBufferTest": [
+      "blockedOutputAndFractionalLineLossNeverCreateFe()",
+      "transactionAbortRestoresEnergyAndThroughput()",
+      "fiveTiersLimitAggregateTrafficEvenAcrossModeChanges()",
+      "randomTrafficConservesEveryQuarterEu()"
+    ],
+    "com.machinera.mhera.industrial.BoxSorterTest": [
+      "mergesFragmentedStacksAndRespectsItemAndContainerMaxStackSizes()",
+      "full126SlotIridiumBoxPreservesExactTotalsAndIsIdempotent()",
+      "handlesEmptyInputAndPreservesPreexistingOverstackedSlotWithoutLoss()",
+      "sortsDeterministicallyByIdDamageDisplayNameComponentsAndCountDescending()"
+    ],
+    "com.machinera.mhera.industrial.ContainerFillingProviderTest": [
+      "collisionsAreAtomicAndOwnersCanBeRemovedIndependently()",
+      "fixedPortionsAreExactAndDoNotTakeOverOtherFluids()"
+    ],
+    "com.machinera.mhera.lifecycle.ServerLifecycleContractTest": [
+      "loaderWorldNotificationsAreIdempotentAndIgnoreInactiveOrForeignThreads()",
+      "loaderStopAfterFailedStartupDoesNotPublishOrPreventRestart()",
+      "sessionsReleaseEachWorldOnceAndRestartAtTickOne()",
+      "rejectedOperationsLeaveWorldsAndNotificationsIntact()"
+    ],
+    "com.machinera.mhera.machine.BlockEntityBaseContractTest": [
+      "unloadFailureStillReleasesOthersOnceAndAllowsReload()",
+      "componentsFollowLoadedLifetimeInOrderAndReloadWithoutCatchUp()",
+      "reentrantUnloadStopsCallbacksAndCleansUpOnceDuringLoadOrTick()",
+      "loadFailureRollsBackOnlyCompletedComponentsAndAllowsReload()"
+    ],
+    "com.machinera.mhera.machine.FuelGeneratorContractTest": [
+      "real1600TickFuelBurnsFor400TicksAndProduces16000Fe()",
+      "newFuelNeedsOneTickOfSpaceButExistingFuelBurnsEvenWhenFull()",
+      "zeroOrTooShortFuelIsNotConsumedButSevenTicksProduceOneWorkTick()",
+      "snapshotRestoresFuelAndEnergyWithoutOfflineProgressOrSharedState()",
+      "losslessExtractionRespectsOutputLimitAndLastWholeFe()",
+      "scrapAndScrapBoxBurnTimesGenerateExpectedFeWithoutRemainderLoss()"
+    ],
+    "com.machinera.mhera.migration.WorldTransactionTest": [
+      "refusedOnBackupOrStagingFailure()",
+      "expandingAChunkDoesNotOverwriteAnUnpaddedFinalRecord()",
+      "overlappingSectorsAbortBeforePublication()",
+      "verifiedBackupBeforeEditingAndLevelLast()",
+      "unusedFinalSectorIsPaddedWithoutResurrectingClearedEntries()",
+      "paddingCannotSupplyMissingHeadersPayloadOrWholeSectors()",
+      "externalChunksAndExpandedRecordsRetainSlotCoordinatesAndTimestamps()",
+      "failedPublicationRollsBackPreviouslyReplacedFiles()",
+      "suddenStopLeavesMarkerEvenWhenVersionAlreadyChanged()",
+      "anyTamperingBlocksCommit()"
+    ],
+    "com.machinera.mhera.network.CropDisplayPacketTest": [
+      "syncedDefinitionsPreserveAppearanceAndRevealThresholds()",
+      "boundedFramesRejectTruncationTrailingBytesAndInvalidResourcePaths()",
+      "rejectAppearanceCyclesBeforePublishing()"
+    ],
+    "com.machinera.mhera.network.MessageChannelContractTest": [
+      "rejectsConflictsForeignDeclarationsAndUnreadBytesBeforeDelivery()",
+      "unavailableTransportCannotAcknowledgeALocalSend()",
+      "invalidInputCannotSendAReplyOrChangeClientState()",
+      "echoesEverySequenceToItsSourceWithoutProducingAnotherRequest()"
+    ],
+    "com.machinera.mhera.network.ReactionPacketsTest": [
+      "namedSelectionIsBoundToTheContainerLaneAndSnapshot()",
+      "reassemblesLargeCatalogOnlyAfterTheLastFrame()",
+      "dropOutOfOrderTruncatedDuplicatedAndOverBudgetUpdates()"
+    ],
+    "com.machinera.mhera.platform.ConfigSnapshotContractTest": [
+      "missingValuesAndInvalidReplacementsPreserveTheLastSuccessfulPublication()",
+      "publishedValuesOutliveInputsAndLaterReplacements()",
+      "declarationsRejectMutableScalarsAndDuplicateNames()"
+    ],
+    "com.machinera.mhera.platform.EventStreamsContractTest": [
+      "callbackFailureRetainsSubscriptionsAndSessionCleanupReleasesThem()",
+      "aClosedListenerIsSkippedAndOnlyNestedDispatchSeesNewSubscriptions()"
+    ],
+    "com.machinera.mhera.platform.NetworkCapabilityContractTest": [
+      "messageTypeRejectsInvalidIds()",
+      "declaresBothDirectionsAndSixFaces()",
+      "keyChecksComponentsAndPreservesValueSemantics()",
+      "messageTypeAcceptsValidIdsAndZeroLimit()",
+      "messageTypeRejectsNullComponentsAndNegativeLimit()"
+    ],
+    "com.machinera.mhera.platform.PlatformServicesContractTest": [
+      "clientEvaluatesFactoryAndActionOnceInTheOpenWindow()",
+      "dedicatedServerLoadsWithOnlyCommonAndNeverRequestsTheAction()",
+      "platformsRetainAllSixServicesAndRejectEachMissingDependency()"
+    ],
+    "com.machinera.mhera.platform.RegistryEventContractTest": [
+      "rejectsInvalidIdsAndNull()",
+      "kindPreservesNameAndTypeInValueSemantics()",
+      "acceptsCompleteIdsAndPreservesValueSemantics()",
+      "subscriptionIsAutoCloseableWithoutCheckedExceptions()",
+      "rejectsEmptyAndNullKindComponents()"
+    ]
+  }
+}

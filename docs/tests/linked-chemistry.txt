@@ -1,0 +1,16 @@
+  oil=0 eco=0: 312/325 entries, 259 runnable processes, 87 guaranteed goals
+  oil=0 eco=1: 315/325 entries, 273 runnable processes, 87 guaranteed goals
+  oil=1 eco=0: 324/325 entries, 271 runnable processes, 87 guaranteed goals
+  oil=1 eco=1: 325/325 entries, 283 runnable processes, 87 guaranteed goals
+  5 metals × raw/crushed × base/eco: 64 raw equivalents -> 256 -> 320 -> 384 ingots
+  Mineral ledgers: 54960 FE carbonate, 156400 FE lithium, 120240 FE zinc, 156080 FE nickel/copper through byproduct separation
+  14 mixed-ore runs: 32 batches yield 128 Ni, 32 Cu, 4–8 Co and 1–2 iridium shards
+  1/2/4 LFP batteries need 2/3/5 lithium carbonate, including kits
+  Gas balance: 1250 mB biogas + 1800 mB steam -> 3020 mB H2 + 1150 mB CO2, 254400 FE
+  eco=0: 485 closed material balances with free power
+  eco=0: 484 batch and fuel rules, closed gain 0 FE
+  Host reference: free water gives +320 FE per scrap, +3040 FE per scrap box
+  eco=1: 491 closed material balances with free power
+  eco=1: 515 batch and fuel rules, closed gain 0 FE
+  Host reference: free water gives +320 FE per scrap, +3040 FE per scrap box
+283 processes (146 balanced equations, 137 operations), 12 optional. 90 crafting, 4 workshop, 325 registry rows.

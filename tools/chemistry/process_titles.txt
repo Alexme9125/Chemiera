@@ -1,0 +1,273 @@
+plant_pyrolysis|小麦热解|Wheat pyrolysis
+ammonia_synthesis|合成氨|Ammonia synthesis
+cane_pyrolysis|甘蔗热解|Sugar cane pyrolysis
+kelp_pyrolysis|干海带热解|Kelp pyrolysis
+biomass_pyrolysis|植物球热解|Plant ball pyrolysis
+wood_pyrolysis|橡木干馏|Oak distillation
+charcoal_milling|木炭研磨|Charcoal milling
+sugar_carbonization|蔗糖炭化|Sugar carbonization
+char_activation|炭渣蒸汽活化|Steam activation
+carbon_gasification|炭粉气化|Carbon gasification
+carbon_combustion|炭粉燃烧|Carbon combustion
+oxide_reduction|氧化铁还原|Iron oxide reduction
+pyroligneous_distillation|木醋液精制|Wood vinegar refining
+ash_leaching|草木灰浸取|Ash leaching
+ash_filtration|草木灰浸出浆过滤|Ash filtration
+potash_crystallization|碳酸钾结晶|Potash crystallization
+limestone_calcination|石灰石煅烧|Limestone calcination
+lime_slaking|生石灰消化|Lime slaking
+potash_causticization|碳酸钾苛化|Potash causticization
+potassium_chloride_solution|碳酸钾制氯化钾|Potassium chloride solution
+potassium_chloride_crystals|氯化钾结晶|Potassium chloride crystals
+sulfate_of_potash|硫酸钾制取|Potassium sulfate
+soda_carbonation|碱液吸收二氧化碳|Soda carbonation
+bicarbonate_precipitation|碳酸氢钠析出|Bicarbonate precipitation
+bicarbonate_decomposition|碳酸氢钠分解|Bicarbonate decomposition
+soda_recovery|纯碱回收|Soda ash recovery
+mirabilite_dehydration|芒硝脱水|Mirabilite dehydration
+chalk_dissolution|碳酸钙酸溶|Chalk dissolution
+brine_drying|氯化钙结晶|Calcium chloride crystals
+carbonate_softening|碳酸钠除钙|Calcium removal
+potash_recovery|钾碱回收碳酸钾|Potash recovery
+apatite_milling|磷灰石研磨|Apatite milling
+apatite_washing|磷灰石洗选|Apatite washing
+phosphate_filtration|磷矿浆过滤|Phosphate filtration
+single_superphosphate|过磷酸钙制取|Superphosphate
+phosphoric_acid|湿法制磷酸|Wet-process phosphoric acid
+gypsum_filtration|石膏悬浊液过滤|Gypsum filtration
+calcium_desulfurization|石灰乳脱硫|Lime scrubbing
+sulfite_oxidation|亚硫酸钙氧化|Calcium sulfite oxidation
+gypsum_exchange|复分解制石膏|Gypsum precipitation
+barite_conversion|重晶石转化|Barite conversion
+barium_calcination|碳酸钡煅烧|Barium carbonate calcination
+barium_hydration|氧化钡水合|Barium oxide hydration
+barium_sulfate_precipitation|钡碱除硫酸根|Sulfate removal
+barium_neutralization|钡碱中和|Barium neutralization
+silicate_gelation|硅酸钠制硅胶|Silica gel formation
+soda_glass|纯碱熔制玻璃|Soda glass
+air_liquefaction|空气液化|Air liquefaction
+air_separation|液态空气分馏|Air separation
+ammonia_absorption|氨气吸收|Ammonia absorption
+ammonia_oxidation|氨的催化氧化|Ammonia oxidation
+nitric_oxide_oxidation|一氧化氮氧化|Nitric oxide oxidation
+nitrogen_absorption|二氧化氮水吸收|Nitrogen dioxide absorption
+oxygen_absorption|补氧吸收制硝酸|Oxygen-assisted absorption
+ammonium_sulfate|硫酸铵制取|Ammonium sulfate
+diammonium_phosphate|磷酸氢二铵制取|Diammonium phosphate
+ammonium_bicarbonate|碳酸氢铵制取|Ammonium bicarbonate
+urea_synthesis|尿素合成|Urea synthesis
+calcium_nitrate|硝酸钙制取|Calcium nitrate
+ammonia_stripping|氨水回收氨气|Ammonia stripping
+flux_preparation|熔盐配制|Molten flux preparation
+bauxite_leaching|铝土矿碱浸|Bauxite leaching
+gallium_separation|铝土矿过滤与分镓|Gallium recovery
+aluminate_precipitation|氢氧化铝析出|Aluminium precipitation
+alumina_calcination|氢氧化铝煅烧|Alumina calcination
+aluminium_electrolysis|熔盐电解制铝|Aluminium electrolysis
+aluminium_chloride|氯化铝制取|Aluminium chloride
+aluminium_sulfate|硫酸铝溶液制取|Aluminium sulfate
+alum_crystals|明矾结晶|Alum crystallization
+aluminium_recovery|氨水沉铝|Aluminium recovery
+red_mud_washing|赤泥洗选|Red mud washing
+aluminium_redissolution|氢氧化铝碱溶|Aluminate recovery
+chloride_hydrolysis|氯化铝加碱沉淀|Chloride precipitation
+copper_leaching|铜矿酸浸|Copper leaching
+copper_refining|铜矿浸出液还原|Copper reduction
+copper_liquor_recovery|铜矿母液回收|Copper liquor recovery
+copper_tail_recovery|含铜尾矿回收|Copper tailings recovery
+iron_leaching|铁矿酸浸|Iron leaching
+iron_refining|铁矿浸出液沉铁|Iron precipitation
+iron_liquor_recovery|铁矿母液回收|Iron liquor recovery
+iron_reduction|氢氧化铁氢还原|Iron hydroxide reduction
+iron_tail_recovery|含铁尾矿回收|Iron tailings recovery
+gold_leaching|金矿水洗|Gold washing
+gold_refining|金矿浆过滤|Gold filtration
+gold_liquor_recovery|金矿洗选余液回收|Gold washings recovery
+gold_smelting|金粒熔炼|Gold smelting
+gold_tail_recovery|含金尾矿回收|Gold tailings recovery
+tin_leaching|锡矿碱浸|Tin leaching
+tin_refining|锡矿浸出液酸化|Tin precipitation
+tin_liquor_recovery|锡矿母液回收|Tin liquor recovery
+tin_reduction|二氧化锡还原|Tin oxide reduction
+tin_tail_recovery|含锡尾矿回收|Tin tailings recovery
+lead_leaching|铅矿酸浸|Lead leaching
+lead_refining|铅矿浸出液沉铅|Lead precipitation
+lead_liquor_recovery|铅矿母液回收|Lead liquor recovery
+lead_reduction|碳酸铅还原|Lead carbonate reduction
+lead_tail_recovery|含铅尾矿回收|Lead tailings recovery
+copper_culture_leaching|培养液辅助浸铜|Copper bioleaching
+iron_gas_reduction|水煤气还原铁|Water gas reduction
+manganese_grinding|软锰矿研磨|Pyrolusite milling
+manganese_roasting|锰精粉还原焙烧|Manganese roasting
+manganese_electrolysis|熔盐电解制锰|Manganese electrolysis
+manganese_steel|锰钢冶炼|Manganese steel
+perovskite_leaching|钙钛矿酸浸|Perovskite leaching
+calcium_electrolysis|熔盐电解制钙|Calcium electrolysis
+titanium_reduction|钙还原制钛|Titanium reduction
+magnetite_roasting|钒钛磁铁矿焙烧|Titanomagnetite roasting
+vanadium_alloy|钒钢冶炼|Vanadium steel
+rare_earth_crushing|稀土矿研磨|Rare earth milling
+rare_earth_leaching|稀土精矿浸出|Rare earth leaching
+rare_earth_filtration|稀土矿浆过滤|Rare earth filtration
+rare_earth_oxide|稀土沉淀与焙烧|Rare earth oxides
+rare_earth_alloy|稀土合金电解|Rare earth electrolysis
+argentite_concentration|辉银矿洗选|Argentite washing
+silver_filtration|辉银矿浆过滤|Silver filtration
+silver_roasting|银精矿焙烧|Silver roasting
+silver_paste|导电银浆配制|Conductive silver paste
+zeolite_regeneration|分子筛催化剂再生|Zeolite regeneration
+metal_regeneration|负载型金属催化剂再生|Metal catalyst regeneration
+polymer_regeneration|聚合催化剂再生|Polymer catalyst recovery
+coal_pyrolysis|煤炭干馏|Coal pyrolysis
+tar_distillation|煤焦油分馏|Coal tar distillation
+light_oil_fractionation|轻焦油分馏|Light oil fractionation
+tar_oil_fractionation|重焦油分馏|Tar oil fractionation
+creosote_refining|杂酚油精制|Creosote refining
+coal_water_gas|煤粉蒸汽气化|Steam gasification
+syngas_blending|合成气调配|Syngas blending
+shift_conversion|水煤气变换|Water-gas shift
+methanol_synthesis|甲醇合成|Methanol synthesis
+synthetic_diesel|合成气制柴油|Diesel synthesis
+wax_cracking|合成蜡加氢裂化|Wax hydrocracking
+methanation|二氧化碳甲烷化|Methanation
+methane_reforming|甲烷蒸汽重整|Methane reforming
+methane_pyrolysis|甲烷热解|Methane pyrolysis
+methanol_oxidation|甲醇氧化|Methanol oxidation
+olefin_synthesis|甲醇制烯烃|Methanol to olefins
+ecological_syngas|水煤气制柴油|Water gas to diesel
+natural_gas_feed|天然气分离|Natural gas separation
+oil_berry_press|油浆果榨油|Oil berry pressing
+seed_oil_press|南瓜种子榨油|Pumpkin seed pressing
+sunflower_oil|向日葵榨油|Sunflower pressing
+starch_milling|马铃薯制淀粉|Potato starch
+cellulose_separation|糠中分离纤维素|Cellulose separation
+starch_hydrolysis|淀粉水解|Starch hydrolysis
+cellulose_hydrolysis|纤维素水解|Cellulose hydrolysis
+glucose_crystals|葡萄糖结晶|Glucose crystallization
+ethanol_fermentation|葡萄糖发酵|Ethanol fermentation
+culture_ethanol|培养液辅助发酵|Cultured fermentation
+oil_hydrolysis|植物油水解|Oil hydrolysis
+saponification|植物油皂化|Saponification
+soap_recovery|脂肪酸制皂|Soap from fatty acids
+biodiesel_ethanol|乙醇法制生物柴油|Ethanol biodiesel
+biodiesel_methanol|甲醇法制生物柴油|Methanol biodiesel
+glycerol_distillation|甘油蒸馏|Glycerol distillation
+ester_lubricant|酯类基础油合成|Ester oil synthesis
+bio_lubricant|植物基润滑油精制|Bio-lubricant refining
+oil_cake_recovery|油粕制肥|Press cake fertilizer
+grease_block|固体润滑剂成型|Solid lubricant
+gas_cartridge|注气筒充装|Gas cartridge filling
+crude_distillation|原油常压蒸馏|Crude distillation
+vacuum_distillation|重油减压蒸馏|Vacuum distillation
+diesel_hydrotreatment|柴油馏分加氢|Diesel hydrotreating
+sulfur_recycling|硫粉回收|Sulfur recovery
+sulfur_wash|脱硫滤饼洗涤|Sulfur cake washing
+gas_oil_cracking|减压馏分加氢裂化|Gas oil hydrocracking
+refinery_gas_separation|炼厂气分离|Refinery gas separation
+naphtha_cracking|石脑油蒸汽裂解|Naphtha cracking
+lube_refining|润滑油加氢精制|Lubricant refining
+coal_pitch_processing|煤沥青制路料|Coal pitch binder
+residue_processing|渣油制路料|Residue binder
+fuel_ether|燃料添加剂合成|Fuel ether synthesis
+premium_refining|柴油调和|Diesel blending
+premium_synthetic|合成柴油调和|Synthetic diesel blending
+renewable_diesel|生物柴油加氢|Biodiesel hydrotreating
+olefin_separation|混合烯烃分离|Olefin separation
+light_oil_separation|裂解轻油分离|Cracked oil separation
+ethanol_dehydration|乙醇脱水|Ethanol dehydration
+ethene_hydration|乙烯水合|Ethylene hydration
+ethane_dehydrogenation|乙烷脱氢|Ethane dehydrogenation
+propane_dehydrogenation|丙烷脱氢|Propane dehydrogenation
+ethyl_chloride|乙醇制氯乙烷|Ethyl chloride
+alkene_elimination|氯乙烷消去反应|Ethyl chloride elimination
+ethanol_oxidation|乙醇氧化|Ethanol oxidation
+aldehyde_oxidation|乙醛氧化|Acetaldehyde oxidation
+ethyl_acetate|乙酸乙酯合成|Ethyl acetate
+ester_hydrolysis|乙酸乙酯水解|Ester hydrolysis
+propylene_hydration|丙烯水合|Propylene hydration
+isopropanol_oxidation|异丙醇氧化|Isopropanol oxidation
+solvent_blend|工业溶剂调配|Solvent blending
+benzene_alkylation|苯的烷基化|Benzene alkylation
+styrene_synthesis|乙苯脱氢|Styrene synthesis
+glycol_synthesis|乙二醇合成|Ethylene glycol
+xylene_oxidation|对二甲苯氧化|p-Xylene oxidation
+methacrylic_synthesis|甲基丙烯酸合成|Methacrylic acid
+methyl_methacrylate|甲基丙烯酸甲酯合成|Methyl methacrylate
+ethylene_polymerization|乙烯聚合|Ethylene polymerization
+propylene_polymerization|丙烯聚合|Propylene polymerization
+styrene_polymerization|苯乙烯聚合|Styrene polymerization
+acrylic_polymerization|甲基丙烯酸甲酯聚合|Acrylic polymerization
+butadiene_polymerization|丁二烯聚合|Butadiene polymerization
+pet_synthesis|聚酯树脂合成|Polyester synthesis
+phenolic_condensation|酚醛树脂缩聚|Phenolic condensation
+urea_condensation|脲醛树脂缩聚|Urea resin condensation
+acetate_esterification|纤维素酯化|Cellulose esterification
+rubber_blending|橡胶混炼|Rubber blending
+rubber_crosslinking|橡胶交联|Rubber crosslinking
+elastomer_molding|弹性体压制密封件|Elastomer seals
+rubber_seal|强化橡胶压制密封件|Reinforced rubber seals
+lining_molding|防腐内衬成型|Liner molding
+insulator_molding|聚丙烯绝缘件成型|Polypropylene insulators
+rigid_insulator|聚苯乙烯绝缘件成型|Polystyrene insulators
+visor_forming|透明面罩成型|Visor molding
+fiber_spinning|聚酯纺丝|Polyester spinning
+resin_impregnation|树脂浸渍|Resin impregnation
+lamination|预浸料层压|Prepreg lamination
+phenolic_lamination|酚醛层材压制|Phenolic lamination
+granulated_fertilizer|复合肥造粒|Fertilizer granulation
+culture_granulation|培养液辅助造粒|Cultured granulation
+alloy_sorting|混合矿石分选|Mixed ore separation
+titanium_filtration|钛矿浆过滤|Titanium filtration
+culture_rare_earth|培养液辅助浸稀土|Rare earth bioleaching
+culture_ash_wash|培养液浸取草木灰|Ash bioleaching
+oil_cake_digestion|油粕厌氧消化|Press cake digestion
+solvent_recovery|浸渍与溶剂回收|Solvent recovery
+tailings_binding|尾渣制沥青混合料|Asphalt from gangue
+waste_heat_activation|水煤气活化炭渣|Water gas activation
+spodumene_milling|锂辉石研磨|Spodumene milling
+spodumene_activation|锂辉石活化|Spodumene activation
+lithium_leaching|锂辉石酸浸|Lithium leaching
+lithium_filtration|含锂浸出液过滤|Lithium filtration
+lithium_precipitation|碳酸锂沉淀|Lithium precipitation
+aluminosilicate_milling|铝硅渣研磨|Slag milling
+lithium_chlorination|碳酸锂制氯化锂|Lithium chloride
+lithium_crystallization|水合氯化锂结晶|Lithium crystallization
+lithium_drying|水合氯化锂脱水|Lithium salt drying
+lithium_electrolysis|熔盐电解制锂|Lithium electrolysis
+sphalerite_milling|闪锌矿研磨|Sphalerite milling
+sphalerite_roasting|闪锌矿焙烧|Sphalerite roasting
+zinc_leaching|含锌焙砂浸出|Zinc leaching
+zinc_filtration|含锌浸出液过滤|Zinc filtration
+zinc_crystallization|水合锌盐结晶|Zinc crystallization
+zinc_drying|水合锌盐脱水|Zinc salt drying
+zinc_electrolysis|熔盐电解制锌|Zinc electrolysis
+manganese_cell_filling|锰碱电芯注液|Alkaline cell filling
+nickel_copper_milling|镍铜硫化矿研磨|Nickel ore milling
+nickel_copper_roasting|镍铜精矿焙烧|Nickel ore roasting
+nickel_copper_leaching|镍铜焙砂浸出|Nickel ore leaching
+mixed_copper_recovery|镍铜钴浸出液分铜|Copper separation
+nickel_cobalt_separation|镍钴分离|Nickel and cobalt
+nickel_reduction|镍富液还原|Nickel reduction
+cobalt_precipitation|含钴母液沉钴|Cobalt precipitation
+pgm_recovery|铂族滤饼洗选|Platinum group recovery
+cobalt_calcination|含钴沉淀焙烧|Cobalt calcination
+iridium_concentration|铱富集|Iridium concentration
+iridium_refining|铱精炼|Iridium refining
+lfp_precursor|磷酸铁锂前驱体制备|LFP precursor
+lfp_sintering|磷酸铁锂正极烧结|LFP cathode sintering
+nmc_precursor|三元前驱体制备|NMC precursor
+nmc_sintering|三元正极烧结|NMC cathode sintering
+lithium_cell_kit|锂电芯辅料配制|Lithium cell kits
+vanadium_oxidation|钒催化氧化二氧化硫|Sulfur dioxide oxidation
+sulfate_crystallization|硫酸钠结晶|Sodium sulfate crystals
+ferric_etchant|三氯化铁蚀刻液制备|Ferric etchant
+etchant_copper_recovery|蚀刻废液回收铜|Etchant copper recovery
+etchant_regeneration|蚀刻液再生|Etchant regeneration
+wastewater_treatment|含盐废水处理|Wastewater treatment
+pulp_washing|纸浆洗涤|Pulp washing
+pulp_char|木质残渣热解|Wood residue pyrolysis
+biogas_purification|沼气提纯|Biogas purification
+syngas_separation|合成气分离|Syngas separation
+crude_spinning_pitch|煤焦油制可纺沥青|Spinning pitch from tar
+refined_spinning_pitch|煤沥青制可纺沥青|Refining coal pitch
+pitch_carbonization|沥青原丝炭化|Pitch fiber carbonization

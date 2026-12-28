@@ -1,0 +1,89 @@
+package com.chemiera.chera.data;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.chemiera.chera.machine.MachineLayout;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+
+final class CatalogTest {
+    @Test
+    void everyProcessFitsAndAllContentResolves() {
+        var lines = new HashSet<String>();
+        for (var row : Catalog.processes()) {
+            var slots = MachineLayout.of(row.machine());
+            assertEquals("machine", Catalog.entry(row.machine()).kind(), row.id());
+            assertTrue(
+                    slots.inputItems() >= row.itemsIn().size()
+                            && slots.outputItems() >= row.itemsOut().size(),
+                    row.id());
+            assertTrue(
+                    slots.inputFluids() >= row.fluidsIn().size()
+                            && slots.outputFluids() >= row.fluidsOut().size(),
+                    row.id());
+            if (!row.catalyst().isBlank()) {
+                assertTrue(slots.pool(), row.id());
+                assertEquals("catalyst", Catalog.entry(row.catalyst().substring(6)).kind());
+            }
+            for (var lane :
+                    List.of(row.itemsIn(), row.itemsOut(), row.fluidsIn(), row.fluidsOut())) {
+                boolean fluid = lane == row.fluidsIn() || lane == row.fluidsOut();
+                for (var part : lane) {
+                    assertTrue(part.amount() <= (fluid ? MachineLayout.CAPACITY : 64), row.id());
+                    if (part.id().startsWith("chera:")) {
+                        var entry = Catalog.entry(part.id().substring(6));
+                        assertNotNull(entry, row.id() + " " + part.id());
+                        assertEquals(
+                                fluid, entry.kind().equals("fluid"), row.id() + " " + part.id());
+                    }
+                    if (!row.eco()) assertFalse(part.id().startsWith("ecera:"), row.id());
+                }
+            }
+            lines.add(row.group());
+            assertSame(row, Catalog.process(row.id()));
+        }
+        assertEquals(
+                Set.of(
+                        "biomass",
+                        "salts",
+                        "inorganic",
+                        "nitrogen",
+                        "aluminium",
+                        "mineral",
+                        "specialty",
+                        "coal",
+                        "oils",
+                        "petroleum",
+                        "organic",
+                        "polymer"),
+                lines);
+    }
+
+    @Test
+    void regeneratedCatalystsAlwaysHaveSpentForms() {
+        for (var e : Catalog.entries())
+            if (e.kind().equals("catalyst") && e.id().startsWith("advanced_")) {
+                assertNotNull(Catalog.entry("spent_" + e.id()));
+                assertTrue(
+                        Catalog.processes().stream()
+                                .filter(p -> !p.eco())
+                                .anyMatch(
+                                        p ->
+                                                p.itemsIn().stream()
+                                                                .anyMatch(
+                                                                        i ->
+                                                                                i.id().equals(
+                                                                                                "chera:spent_"
+                                                                                                        + e
+                                                                                                                .id()))
+                                                        && p.itemsOut().stream()
+                                                                .anyMatch(
+                                                                        i ->
+                                                                                i.id().equals(
+                                                                                                "chera:"
+                                                                                                        + e
+                                                                                                                .id()))),
+                        e.id());
+            }
+    }
+}

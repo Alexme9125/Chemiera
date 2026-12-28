@@ -1,0 +1,9 @@
+{
+  "machine": "slow_mill",
+  "group": "mineral",
+  "items_in": [{"id": "minecraft:cobblestone", "amount": 1}],
+  "items_out": [{"id": "minecraft:gravel", "amount": 1, "bonus": 1, "bonus_chance": 1250}],
+  "ticks": 120,
+  "fe_per_tick": 16,
+  "note": "示例工艺。慢速研磨圆石可得一份沙砾，有 12.5% 的概率额外得到一份。"
+}

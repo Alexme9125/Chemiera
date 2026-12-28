@@ -1,0 +1,102 @@
+// Explicit opt-in only. Neither the fixture nor its resources join main or any release JAR.
+def mc = project.ext.minecraftVersion.toString()
+def forge = mc in ['1.19.2', '1.20.1']
+def loader = forge ? project.legacyForge : project.neoForge
+def live = sourceSets.create('cheraLiveServer') {
+    java.srcDirs = [rootProject.file('src/liveqa/shared/java'),
+                    rootProject.file('src/liveqa/' + (forge ? 'forge' : 'neo') + '/java')]
+    resources.srcDirs = []
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    def wiki = providers.gradleProperty('chera.wiki')
+    if (wiki.isPresent()) runtimeClasspath += files(rootProject.file(wiki.get()))
+}
+def meta = layout.buildDirectory.dir('generated/liveServerMod')
+def metadata = tasks.register('generateCheraLiveMetadata', Exec) {
+    inputs.file(rootProject.file('tools/native_fixture.py'))
+    inputs.property('target', mc)
+    outputs.dir(meta)
+    commandLine providers.gradleProperty('chera.python').getOrElse('python3'),
+            rootProject.file('tools/native_fixture.py'), mc, meta.get().asFile
+}
+tasks.named('processCheraLiveServerResources') {
+    dependsOn metadata
+    from(meta) { include 'META-INF/*.toml', 'pack.mcmeta' }
+}
+def probe = loader.mods.create('chera_qa') { sourceSet live }
+def settings = providers.gradleProperty('chera.live.dir').getOrElse('')
+def packs = providers.gradleProperty('chera.live.packs').getOrElse('')
+def portText = providers.gradleProperty('chera.live.port').getOrElse('')
+def eulaSource = providers.gradleProperty('chera.live.eula').getOrElse(
+        new File(System.getProperty('user.home'),
+                "Tools/Era Ecosystem/Ecolera/build/ports-qa/${mc}/eula.txt").absolutePath)
+def runDir = layout.buildDirectory.dir("live-tests/${UUID.randomUUID()}")
+loader.runs.create('cheraLiveServer') {
+    server()
+    programArgument '--nogui'
+    sourceSet = live
+    loadedMods.set([loader.mods.getByName('chera'), probe])
+    gameDirectory.set(runDir)
+    systemProperty 'chera.live.dir', settings
+    systemProperty 'chera.live.packs', packs
+    systemProperty 'chera.live.version', mc
+    systemProperty 'chera.live.port', portText
+}
+tasks.named('runCheraLiveServer', JavaExec) {
+    doFirst {
+        // All writes other than the QA control files go to this launch's private game directory.
+        File dir = runDir.get().asFile
+        File control = new File(settings)
+        File archiveDir = new File(packs)
+        if (!control.isAbsolute() || !archiveDir.isAbsolute()) {
+            throw new GradleException('Set absolute -Pchera.live.dir and -Pchera.live.packs paths')
+        }
+        if (!(portText ==~ /[0-9]{1,5}/) || !(portText.toInteger() in 1..65535)) {
+            throw new GradleException('Set -Pchera.live.port to a free loopback TCP port')
+        }
+        ['fieldwork','stoneworks'].each {
+            File pack = new File(archiveDir, "${it}-${mc}.zip")
+            if (!pack.isFile()) throw new GradleException("Missing example pack ${pack}")
+        }
+        File original = new File(eulaSource)
+        Properties accepted = new Properties()
+        if (original.isFile()) original.withInputStream { accepted.load(it) }
+        if (!'true'.equalsIgnoreCase(accepted.getProperty('eula'))) {
+            throw new GradleException("No accepted QA eula.txt at ${original}. Supply an existing file with -Pchera.live.eula")
+        }
+        dir.mkdirs()
+        control.mkdirs()
+        ['ready','player','stopped'].each {
+            java.nio.file.Files.deleteIfExists(new File(control, "server.${it}").toPath())
+        }
+        java.nio.file.Files.copy(original.toPath(), new File(dir, 'eula.txt').toPath())
+        new File(dir, 'server.properties').setText("""server-ip=127.0.0.1
+server-port=${portText.toInteger()}
+online-mode=false
+enforce-secure-profile=false
+prevent-proxy-connections=false
+enable-rcon=false
+enable-query=false
+enable-command-block=false
+management-server-enabled=false
+max-players=1
+hide-online-players=true
+gamemode=survival
+force-gamemode=true
+difficulty=peaceful
+pvp=false
+spawn-protection=0
+spawn-monsters=false
+view-distance=4
+simulation-distance=4
+pause-when-empty-seconds=-1
+level-name=chemiera-live-world
+level-seed=78092191
+level-type=minecraft:flat
+generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains","lakes":false,"features":false,"structure_overrides":[]}
+generate-structures=false
+motd=Chemiera local QA
+""", 'UTF-8')
+        logger.lifecycle("Chemiera QA server ${mc} on 127.0.0.1:${portText} in ${dir}")
+    }
+}
