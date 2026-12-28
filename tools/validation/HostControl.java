@@ -30,6 +30,36 @@ final class HostControl {
                 "Original crafting result missing " + expected + " got " + made);
     }
 
+    private static void originalElectronics(GameTestHelper test) {
+        String red = "minecraft:redstone", glow = "minecraft:glowstone_dust";
+        String lapis = "minecraft:lapis_lazuli", basic = "mhera:circuit", advanced = "mhera:advanced_circuit";
+        String cable = "mhera:insulated_copper_cable", crystal = "mhera:lapotron_crystal";
+        String glass = "mhera:reinforced_glass", stone = "mhera:reinforced_stone", alloy = "mhera:alloy";
+        String mfe = "mhera:mfe", teleporter = "mhera:teleporter", machine = "mhera:advanced_machine";
+        String ir = "mhera:iridium", transformer = "mhera:hv_transformer";
+        craft(test, basic, 1, cable, cable, cable, red, "mhera:iron_plate", red, cable, cable, cable);
+        craft(test, advanced, 1, red, glow, red, lapis, basic, lapis, red, glow, red);
+        craft(test, advanced, 1, red, lapis, red, glow, basic, glow, red, lapis, red);
+        craft(test, advanced, 1, "mhera:uu_matter", basic, glow, glow);
+        craft(test, "mhera:mfsu", 1, crystal, advanced, crystal, crystal, mfe, crystal,
+                crystal, machine, crystal);
+        craft(test, "mhera:replicator", 1, stone, glass, stone, teleporter, teleporter,
+                teleporter, transformer, mfe, transformer);
+        craft(test, "mhera:quantum_helmet", 1, glass, "mhera:nano_helmet", glass, ir, crystal, ir,
+                advanced, "mhera:hazmat_helmet", advanced);
+        craft(test, "mhera:quantum_chestplate", 1, alloy, "mhera:nano_chestplate", alloy,
+                ir, crystal, ir, ir, "mhera:energy_pack", ir);
+        craft(test, "mhera:quantum_leggings", 1, "mhera:machine", crystal, "mhera:machine",
+                ir, "mhera:nano_leggings", ir, glow, "", glow);
+        craft(test, "mhera:quantum_boots", 1, ir, "mhera:nano_boots", ir,
+                "mhera:rubber_boots", crystal, "mhera:rubber_boots");
+        craft(test, teleporter, 1, advanced, "mhera:frequency_transmitter", advanced,
+                "mhera:glass_fibre_cable", machine, "mhera:glass_fibre_cable", advanced,
+                "minecraft:diamond", advanced);
+        craft(test, "mhera:advanced_miner", 1, alloy, "mhera:miner", alloy,
+                mfe, machine, teleporter, alloy, "mhera:miner", alloy);
+    }
+
     static void run(GameTestHelper test) {
         boolean eco = Boolean.getBoolean("host.control.eco");
         require(Registry.loaded("mhera") && !Registry.loaded("chera"), "Bad control mod set");
@@ -71,8 +101,9 @@ final class HostControl {
                 "minecraft:redstone", "", "", coal);
         craft(test, "mhera:single_use_battery", 5, "mhera:insulated_copper_cable", "", "",
                 coal, "", "", "minecraft:redstone");
+        originalElectronics(test);
         LoggerFactory.getLogger("HostControl").info(
-                "HOST-CONTROL PASS chera=false eco={} pool={} steel={} centrifuge=2 extractor=1 crafts=5",
+                "HOST-CONTROL PASS chera=false eco={} pool={} steel={} centrifuge=2 extractor=1 crafts=17 electronics=12",
                 eco, active.size(), steel);
         test.succeed();
     }

@@ -406,5 +406,12 @@ nickel_rich_liquor 镍富液 Nickel-Rich Liquor
 cobalt_mother_liquor 含钴母液 Cobalt Mother Liquor
 """)
 
+import electronics
+import mining
+import dispatch
+EXTENSIONS = [electronics, mining, dispatch]
+for extension in EXTENSIONS:
+    extension.materials(register)
+
 if __name__ == "__main__":
     export()

@@ -85,7 +85,19 @@ def audit_batches(process, workbench):
                                         "carbon_dioxide", "v.copper_ingot"))):
                 continue
             if target.startswith("chera:") or target in {"mhera:lithium_dust", "mhera:iridium_shard"}:
-                require(channels[target] == {step}, ("Repeated recovery", target, channels[target]))
+                allowed = {step}
+                if step == "zinc_leaching" and target == full("zinc_leachate"):
+                    allowed.add("recover_germanium")
+                    normal, extra = process(PROC[step]), process(PROC["recover_germanium"])
+                    require(not (normal[0] - extra[0]) and extra[1] == normal[1] + quantities("pure_germanium"), extra)
+                byproducts = {
+                    "nickel_rich_liquor": {"lean_nickel_leaching"},
+                    "cobalt_precipitate": {"lean_nickel_recovery"},
+                    "pgm_residue": {"lean_nickel_recovery"},
+                    "iridium_charge": {"pgm_first_iridium", "split_platinum_iridium", "split_palladium_iridium"},
+                }
+                allowed.update(byproducts.get(target.split(":")[1], set()))
+                require(channels[target] == allowed, ("Repeated recovery", target, channels[target]))
     # Discrete precursor and kit allocation for one, two or four finished batteries.
     for n, carbonate, kits in ((1, 2, 3), (2, 3, 2), (4, 5, 0)):
         start = (f"m.iron_dust:{n*2},lithium_carbonate:{carbonate},phosphoric_acid:{250*n},"

@@ -91,6 +91,7 @@ final class NativeChecks {
         check(t, Chemiera.eco() == Boolean.getBoolean("chera.qa.eco"), "Ecolera presence mismatch");
         var pad = t.absolutePos(new BlockPos(3, 3, 3));
         t.getLevel().setBlock(pad, Blocks.AIR.defaultBlockState(), 3);
+        FabricationChecks.start(t);
         SurvivalChecks.start(t);
         RegistryChecks.run();
         WorldChecks.run(t.getLevel());
@@ -129,6 +130,7 @@ final class NativeChecks {
     }
 
     static void catalysis(GameTestHelper t) {
+        WorkshopChecks.run(t);
         var reactor = machine(t, "catalytic_pool", 6);
         insert(t, reactor, CATALYST, Chemiera.stack("iron_catalyst", 1));
         feed(t, reactor, "chera:nitrogen", 400);
@@ -167,6 +169,7 @@ final class NativeChecks {
     }
 
     static void copper(GameTestHelper t) {
+        MiningChecks.run(t);
         var mill = machine(t, "slow_mill", 2);
         var leach = machine(t, "dissolver", 4);
         var refine = machine(t, "catalytic_pool", 6);

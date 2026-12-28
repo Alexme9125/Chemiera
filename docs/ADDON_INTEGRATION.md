@@ -57,7 +57,7 @@ python3 tools/process_pack.py my-pack --out dist/datapacks --version 1.21.1
 | `bonus`、`bonus_chance` | 仅用于必出的物品。两项一起指定额外数量和万分比，例如 `1` 和 `1250`。单项总数最多 64，机器开工时为最高可能产量留出空间 |
 | `catalyst` | 催化反应池及开启独立催化槽的机型可用，填写物品 ID。普通催化剂可重复使用，化工纪元内置高级催化剂沿用失活规则 |
 | `heat`、`pressure` | 各为 0 至 3。0 表示不指定该条件。催化反应池及开启温压控制的机型可设置非零值 |
-| `group` | 百科分类，默认 `inorganic`。可用 `biomass`、`salts`、`inorganic`、`nitrogen`、`aluminium`、`mineral`、`specialty`、`coal`、`oils`、`petroleum`、`organic`、`polymer` |
+| `group` | 百科分类，默认 `inorganic`。可用 `biomass`、`salts`、`inorganic`、`nitrogen`、`aluminium`、`mineral`、`specialty`、`coal`、`oils`、`petroleum`、`organic`、`polymer`、`electronics` |
 | `equation`、`note` | 可选的展示方程式与说明，上限分别为 512 和 1,024 个 Java 字符。配平和数值平衡由扩展作者核对 |
 
 每批至少有一种输入和一种输出，未用的数组可以省略。每个数组内的 ID 需唯一。物品和流体的输入可以用 `{"tag": "命名空间:标签", "amount": 1}` 或在 `id` 中使用 `#命名空间:标签`。[标签示例](MATERIAL_TAGS.md)给出游戏版本对应的目录。输出和催化剂使用完整注册 ID，暂不支持物品组件匹配或自定义脚本。服务器会拒绝多余字段、未知物料、越界数量及超出槽位的工艺。单个文件最多 64 KiB，最多读取 2,048 份工艺文件。生效目录含内置和附属工艺，总计最多 2,048 条，编码后最多 8 MiB。

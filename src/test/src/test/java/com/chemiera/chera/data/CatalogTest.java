@@ -55,7 +55,8 @@ final class CatalogTest {
                         "oils",
                         "petroleum",
                         "organic",
-                        "polymer"),
+                        "polymer",
+                        "electronics"),
                 lines);
     }
 

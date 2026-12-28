@@ -105,6 +105,14 @@ ICE = ('#17435e', '#218ba8', '#47d8e1', '#c2ffff')
 JADE = ('#155250', '#1e9685', '#57dfad', '#c0ffd7')
 RED = ('#661f36', '#b43341', '#f4554a', '#ffb380')
 PAINT = {
+    'electronic_workbench': JADE, 'soldering_machine': COPPER, 'smart_assembler': ICE,
+    'crystal_slicer': WATER, 'discrete_fabricator': JADE, 'cleanroom_controller': ICE,
+    'lithographer': ('#3b305e','#694c96','#ae90e3','#f7e6ff'), 'wafer_processor': WATER,
+    'chip_packager': OCHRE, 'consumer_assembler': JADE, 'smart_miner': OCHRE,
+    'trial_station': JADE, 'field_meter': ICE, 'metering_valve': COPPER,
+    'power_cabinet': HOT, 'service_station': WATER, 'workshop_controller': JADE,
+    'clean_panel': ICE, 'clean_filter': ICE, 'survey_array': WATER, 'excavation_unit': OCHRE,
+    'deep_drill': COPPER, 'signal_wire': JADE, 'wireless_terminal': ICE,
     'pyrolyzer': HOT, 'molten_electrolyzer': HOT, 'dissolver': JADE,
     'slow_mill': OCHRE, 'crystallizer': ICE, 'vacuum_still': WATER,
     'freezer': ICE, 'polymer_press': RED, 'catalytic_pool': JADE,
@@ -118,6 +126,7 @@ CHASSIS = {
     'alloy': ('#273348', '#40526b', '#72869f', '#b9cee6'),
 }
 COMPONENTS = {'casing', 'tower_segment', 'condenser', 'reaction_chamber', 'electrode_block'}
+COMPONENTS.update(('clean_panel','clean_filter','survey_array','excavation_unit','deep_drill','signal_wire','wireless_terminal'))
 LIQUIDS = {'dissolver', 'vacuum_still', 'filter', 'catalytic_pool', 'distillation_tower'}
 ROTORS = {'dissolver', 'slow_mill', 'freezer'}
 
@@ -125,6 +134,8 @@ ROTORS = {'dissolver', 'slow_mill', 'freezer'}
 def chassis(k):
     if k in ('pyrolyzer', 'molten_electrolyzer', 'electrode_block', 'condenser'):
         return 'graphite'
+    if k in ('smart_miner','smart_assembler','power_cabinet','deep_drill','excavation_unit','workshop_controller','survey_array'):
+        return 'alloy'
     if k in ('drilling_rig', 'distillation_tower', 'vacuum_still', 'catalytic_pool',
              'tower_segment', 'reaction_chamber', 'casing'):
         return 'alloy'
@@ -286,6 +297,113 @@ def shell(k, face, frame=None):
                 bar(5, 5, 6, 1, SHINE)
                 bar(6, 10, 4, 1, CAST)
                 bar(6, 11, 4, 1, mid)
+    elif k == 'electronic_workbench':
+        recess(2,3,12,10)
+        panel(3,4,9,7,JADE[2],JADE[0],WELL)
+        stamp(4,5,'owo#..3','o##amm3','3aaw..1','..33aa1')
+        draw.line((12,3,8,8), fill=CAST,width=2)
+        draw.line((11,3,7,7), fill=COPPER[2])
+        bar(4,12,7,1,CAST)
+        if on:bar(4+t,8,2,1,glint)
+    elif k in ('soldering_machine','chip_packager','smart_assembler','consumer_assembler'):
+        recess(2,2,12,11)
+        bar(3,4,10,1,CAST)
+        bar(3,10,10,1,mid)
+        bar(3,11,10,1,GRAY)
+        for x in range(3,13,2):bar(x,11,1,1,WELL)
+        if k=='smart_assembler':
+            for x in (3+stroke,10-stroke):panel(x,4,3,5,PALE,mid,WELL)
+            bar(4,9,8,1,glint)
+        elif k=='consumer_assembler':
+            panel(4,4,8,6,GRAY,dark,WELL)
+            stamp(5,5,'wmmm.4','42aa.2','..1221')
+            bar(3+t,9,2,1,glint if on else GRAY)
+        elif k=='soldering_machine':
+            panel(4+stroke,3,4,4,PALE,mid,WELL)
+            bar(5+stroke,7,1,2,COPPER[2]);bar(5+stroke,9,1,1,glint)
+            bar(10,5,2,3,CAST)
+        else:
+            panel(5,3,6,4+stroke,GRAY,main,WELL)
+            bar(6,8,4,2,DARK);bar(3+t,10,2,1,glint)
+        bar(3,13,4,1,main)
+    elif k in ('crystal_slicer','discrete_fabricator','lithographer','wafer_processor'):
+        recess(2,2,12,11)
+        draw.ellipse((4,4,11,11),fill=mid,outline=main)
+        stamp(5,5,'..44..','.32o3.','321121','312o21','.2111.','..11..')
+        if k=='crystal_slicer':
+            draw.line((4+stroke,4,8+stroke,11),fill=SHINE,width=2)
+            bar(3,3,9,1,CAST)
+        elif k=='discrete_fabricator':
+            for x in (4,7,10):
+                bar(x,3,2,4,PALE);bar(x,6,2,1,COPPER[2])
+                bar(x,7+stroke,1,1,glint if on else mid)
+        elif k=='lithographer':
+            panel(5,2,6,4,PALE,CAST,WELL)
+            bar(6,5,4,1,glint)
+            for x in (6,9):bar(x,6,1,2+stroke,glint if on else main)
+        else:
+            for x in range(5,11,2):
+                bar(x,5,1,6,dark);bar(5,x,6,1,dark)
+            if on:bar(4+t,5,1,6,glint)
+        bar(4,13,8,1,mid)
+    elif k in ('cleanroom_controller','clean_filter'):
+        rotor()
+        for y in (4,8,11):bar(3,y,10,1,CAST)
+        if k=='cleanroom_controller':
+            panel(9,9,5,4,PALE,WELL,CAST)
+            bar(10,10,3,1,glint if on else mid)
+            if on:bar(4+t,11,1,1,glint)
+    elif k=='clean_panel':
+        panel(2,2,12,12,SHINE,'#c2d4df',GRAY)
+        bar(3,12,10,1,'#a4bdce')
+    elif k in ('survey_array','wireless_terminal','field_meter','workshop_controller','trial_station'):
+        recess()
+        bar(3,4,10,7,dark)
+        if k=='field_meter':
+            stamp(3,5,'.3a.a.a.3.','2.......2.','3........3','..3....3..')
+            draw.line((7,10,5+stroke,5),fill=glint)
+        elif k=='workshop_controller':
+            stamp(4,5,'a22a...4','2..23a.2','44..3222','21....3.','2aa22113')
+        elif k=='trial_station':
+            stamp(4,4,'aaaa.aaa','.33...3.','.22...1.','.44...3.','3ww4.242','3aa4.222')
+        else:
+            draw.ellipse((4,4,11,10),outline=main)
+            draw.line((7,7,10,5),fill=glint)
+            if k=='wireless_terminal':stamp(3,4,'w.......w','.a.....a.','..3...3..')
+        if on:bar(4+t,5,1,5,glint)
+        for x in (4,7,10):bar(x,12,2,1,main if x==4 else CAST)
+    elif k in ('metering_valve','service_station'):
+        recess()
+        bar(1,6,14,4,CAST);bar(1,7,14,1,PALE)
+        panel(5,3,6,9,PALE,mid,WELL)
+        bar(6,6,4,4,dark);bar(7,7,2,2,glint)
+        if k=='metering_valve':bar(4,2,8,1,RED[2])
+        else:stamp(6,4,'..4.','.44.','3333','3443')
+        if on:bar(4+t,9,2,1,glint)
+    elif k=='power_cabinet':
+        panel(3,2,10,12,GRAY,CAST,RIM)
+        stamp(5,4,'...44.','..443.','.443..','444444','..443.','.44...','.3....')
+        for x in range(4,12,2):bar(x,11,1,1,JADE[2] if on else DARK)
+        if on:bar(4+t,3,1,1,glint)
+    elif k in ('smart_miner','deep_drill','excavation_unit'):
+        recess(2,2,12,12)
+        for x in (3,11):bar(x,3,2,10,CAST)
+        if k=='smart_miner':
+            bar(4,3,8,4,JADE[0]);stamp(4,3,'..a2.3..','334442aa','...a.3..','..3321.4')
+            bar(6,7,4,5,mid)
+        elif k=='deep_drill':
+            for i in range(4):
+                draw.line((5+i//2,3+2*i,10-i//2,5+2*i),fill=PALE,width=2)
+        else:
+            panel(4,4,8,7,GRAY,mid,WELL)
+            for x in range(5,11,2):bar(x,6,1,6,PALE)
+        for x in (4,7,10):bar(x,12,2,1,main)
+        if on:bar(4+t,10,2,1,glint)
+    elif k=='signal_wire':
+        recess(2,2,12,12)
+        for x,y,w,h in ((0,6,16,4),(6,0,4,16)):
+            bar(x,y,w,h,mid);bar(x,y,1 if w==4 else w,1 if h==4 else h,glint)
+        panel(5,5,6,6,GRAY,dark,WELL)
     elif k == 'pyrolyzer':
         recess(2, 3, 12, 11)
         stamp(3, 3, '.aaaaaaaa.', 'asoossoosa', 'ms######sm', 'ms2ssss2sm',
@@ -555,9 +673,81 @@ def sprite(name,kind,idx):
         if name=='bulldozer':P([(1,7),(3,7),(3,11),(5,13),(1,13)],BRASS,INK)
         if name=='road_roller':E((0,8,7,15),STEEL,outline=INK);E((2,10,5,13),BRASS,outline=INK)
         return im
-    if name=='pipette':
+    family=name.split('_')[0]
+    channel={'logic':'#7ae687','signal':'#bf90ff','memory':'#58c9e3','power':'#ff9e44','processor':'#f26a59','dedicated':'#f26a59'}
+    tone=channel.get(family,SEA)
+    if name=='soldering_iron':
+        L((1,14,13,2),fill=INK,width=3);L((2,13,9,6),fill='#ef9b53');L((8,7,13,2),fill=INK,width=5)
+        L((8,7,13,2),fill='#318785',width=3);L((9,5,12,2),fill='#97eadb')
+        L((6,6,9,9),fill=STEEL)
+    elif name=='solder':
+        E((2,6,13,14),STEEL,outline=INK);r((3,5,12,10),STEEL,outline=INK)
+        for y in (7,9):L((4,y,11,y),fill=LIGHT)
+        E((2,2,13,8),SEA,outline=INK);E((6,4,9,6),INK)
+        L((10,11,14,11,14,14),fill=LIGHT)
+    elif name in ('carbon_resistor','diode'):
+        L((0,7,15,7),fill=INK,width=3);L((0,7,15,7),fill=LIGHT)
+        metal((3,5,12,9),'#c89357' if name=='carbon_resistor' else '#3d4353')
+        for x,col in ([(4,'#672d20'),(6,INK),(8,'#cd342d'),(11,'#ffce47')] if name=='carbon_resistor' else [(10,LIGHT),(11,LIGHT)]):
+            r((x,5,x,9),col)
+    elif name in ('transistor','germanium_transistor','paper_capacitor'):
+        for x in ([5,10] if name=='paper_capacitor' else [4,7,10]):
+            r((x,8,x+1,14),INK);L((x,8,x,14),fill=LIGHT)
+        metal((3,3,11,9),{'transistor':'#454858','germanium_transistor':'#92a3b0','paper_capacitor':'#e3b456'}[name])
+        if name=='transistor':E((6,4,8,6),INK)
+        else:E((3,1,11,5),LIGHT,outline=INK)
+    elif name in ('silicon_wafer','germanium_wafer') or name.endswith('_pattern'):
+        E((1,1,14,14),INK);E((2,2,13,13),'#819aca' if name!='germanium_wafer' else '#bb9b7e')
+        L((2,8,8,2),fill='#c8d7eb',width=2);L((5,12,12,5),fill='#94e4ed')
+        if name.endswith('_pattern'):
+            for x in (4,7,10):L((x,3,x,12),fill=INK);L((3,x,12,x),fill=INK)
+            r((8,8,9,9),tone);r((5,5,6,6),tone)
+        r((5,14,10,14),INK)
+    elif name.endswith(('_chip','_die')) or name=='dedicated_processor':
+        n=5 if name.endswith('_die') else 3
+        if n==3:
+            for x in range(4,13,2):
+                r((1,x,14,x),LIGHT);r((x,1,x,14),STEEL)
+        metal((n,n,15-n,15-n),'#3a4758' if n==3 else tone)
+        r((5,5,10,10),INK);r((6,6,9,9),tone)
+        if n==3:r((4,4,4,4),LIGHT)
+        if name=='dedicated_processor':r((7,7,8,8),INK)
+    elif name in ('mask_blank','replication_module') or name.endswith(('_board','_prototype','_design','_mask','_card')) and name!='graphics_card':
+        col={'resin_board':'#a8693c','pending_board':'#872d38','integrated_board':'#195087','mask_blank':'#a8cfea','replication_module':'#705192'}.get(name,'#18725d')
+        if name.endswith('_mask'):col='#384568'
+        if name.endswith('_card'):col='#4d5578'
+        metal((2,3,13,12),col)
+        if name!='mask_blank':
+            for y in (5,8,10):
+                L((2,y,4,y,6,6,9,6,10,y,12,y),fill='#e8b454')
+            if name!='resin_board':
+                r((5,5,10,10),INK);r((6,6,9,9),tone)
+                if name=='pending_board':r((6,6,9,9),col)
+            for x in range(3,13,2):r((x,12,x,13),BRASS)
+            if name.endswith('_design'):L((8,9,10,11,14,6),fill=LIGHT,width=2)
+            if name.endswith('_mask'):
+                for x in (4,7,10):L((x,4,x,11),fill=LIGHT)
+        if name.startswith('mine_'):
+            for x in range(1+['mine_logic_card','mine_supply_card','mine_dispatch_card'].index(name)):r((3+x*2,3,3+x*2,4),BRASS)
+    elif name.startswith('drawing_') or name in ('plant_blueprint','trial_log'):
+        metal((3,1,12,14),'#345887' if name!='trial_log' else '#87573c')
+        r((4,3,10,3),LIGHT);r((5,6,9,9),outline=LIGHT)
+        for y in (6,9,11):L((4,y,11,y),fill='#98dcff')
+        marker=['drawing_redstone','drawing_silicon','drawing_germanium','drawing_si_control','drawing_ge_control','drawing_laminate','drawing_integrated','plant_blueprint','trial_log'].index(name)
+        r((3+marker,12,4+marker,13),'#ffc95a')
+    elif name in ('mobile_phone','laptop','graphics_card'):
+        if name=='graphics_card':
+            metal((1,4,14,11),'#284352');r((0,3,1,13),STEEL)
+            for x in (2,8):E((x,5,x+5,10),INK,outline=SEA);E((x+2,7,x+3,8),LIGHT)
+            r((3,12,10,12),BRASS)
+        else:
+            x,y,z,h=(4,1,11,14) if name=='mobile_phone' else (2,2,13,10)
+            metal((x,y,z,h),'#27354a');r((x+1,y+1,z-1,h-2),'#2983aa')
+            L((x+1,h-3,z-2,y+1),fill='#95e1ea',width=2);r((7,h-1,8,h-1),LIGHT)
+            if name=='laptop':P(((2,10),(13,10),(15,13),(14,14),(1,14),(0,13)),STEEL,INK);r((4,11,11,11),INK)
+    elif name=='pipette':
         L((1,14,13,2),fill=INK,width=3);L((1,14,13,2),fill='#a7e3ef');E((9,1,14,6),SEA,outline=INK);L((5,7,8,10),fill=STEEL)
-    elif name in ('prospector','detector','sensor','assembler','drive_conversion_kit'):
+    elif name in ('prospector','mine_probe','detector','sensor','assembler','drive_conversion_kit'):
         a=BRASS if name in ('drive_conversion_kit','assembler') else SEA
         metal((3,4,12,13));metal((4,5,11,9),INK);L([(5,8),(6,8),(7,6),(9,8),(10,7)],fill='#92ffcf')
         r((5,11,7,12),a);r((9,11,10,12),INK);metal((10,1,11,3),a)
@@ -583,7 +773,7 @@ def sprite(name,kind,idx):
         metal((2,4,13,13),'#586478');metal((3,2,5,4),'#dd7b4d');metal((10,2,12,4),LIGHT)
         for x in (4,7,10):metal((x,6,x+1,11),a)
         if name.startswith('dry_'):r((3,5,12,6),INK)
-    elif name in ('carbon_iron_charge','carbon_dust_charge','carbon_crushed_charge','dry_lithium_charge','dry_zinc_charge','iridium_charge'):
+    elif name in ('carbon_iron_charge','carbon_dust_charge','carbon_crushed_charge','dry_lithium_charge','dry_zinc_charge','platinum_charge','palladium_charge','iridium_charge'):
         metal((3,8,12,13),'#484956')
         r((2,7,13,9),INK)
         for x,y in [(3,5),(9,4),(6,2),(6,6)]:

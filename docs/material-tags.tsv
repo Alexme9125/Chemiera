@@ -26,6 +26,7 @@
 流体	chera:crude_oil	原油	chera:crude_oil chera:oils	forge:crude_oil	c:crude_oil
 流体	chera:diesel	柴油	chera:diesel chera:fuel_blending chera:fuels	forge:diesel	c:diesel
 流体	chera:diesel_cut	柴油馏分	chera:diesel_cut chera:distillates		
+流体	chera:electronic_cleaner	电子级清洗液	chera:electronic_cleaner chera:wafer_reagents		
 流体	chera:ester_oil	合成酯油	chera:ester_oil chera:esters chera:lubricants		
 流体	chera:ethane	乙烷	chera:ethane chera:light_alkanes	forge:ethane	c:ethane
 流体	chera:ethanoate	乙酸乙酯	chera:esters chera:ethanoate chera:organic_solvents		
@@ -63,6 +64,7 @@
 流体	chera:flowing_crude_oil	原油（流动）	chera:crude_oil chera:oils	forge:crude_oil	c:crude_oil
 流体	chera:flowing_diesel	柴油（流动）	chera:diesel chera:fuel_blending chera:fuels	forge:diesel	c:diesel
 流体	chera:flowing_diesel_cut	柴油馏分（流动）	chera:diesel_cut chera:distillates		
+流体	chera:flowing_electronic_cleaner	电子级清洗液（流动）	chera:electronic_cleaner chera:wafer_reagents		
 流体	chera:flowing_ester_oil	合成酯油（流动）	chera:ester_oil chera:esters chera:lubricants		
 流体	chera:flowing_ethane	乙烷（流动）	chera:ethane chera:light_alkanes	forge:ethane	c:ethane
 流体	chera:flowing_ethanoate	乙酸乙酯（流动）	chera:esters chera:ethanoate chera:organic_solvents		
@@ -88,6 +90,9 @@
 流体	chera:flowing_isopropanol	异丙醇（流动）	chera:alcohols chera:isopropanol chera:organic_solvents	forge:isopropanol	c:isopropanol
 流体	chera:flowing_lead_leachate	铅矿浸出液（流动）	chera:lead_leachate chera:ore_liquors		
 流体	chera:flowing_lead_mother_liquor	铅矿母液（流动）	chera:lead_mother_liquor chera:mother_liquors		
+流体	chera:flowing_lean_bauxite_pulp	铝土贫矿浆（流动）	chera:lean_bauxite_pulp chera:ore_pulps		
+流体	chera:flowing_lean_nickel_pulp	镍铜贫矿浆（流动）	chera:lean_nickel_pulp chera:ore_pulps		
+流体	chera:flowing_lean_pgm_pulp	铂族贫矿浆（流动）	chera:lean_pgm_pulp chera:ore_pulps		
 流体	chera:flowing_legacy_ethanol	乙醇（兼容）（流动）	chera:alcohols chera:ethanol chera:organic_solvents	forge:ethanol	c:ethanol
 流体	chera:flowing_legacy_hydrochloric_acid	盐酸（兼容）（流动）	chera:acids chera:hydrochloric_acid chera:mineral_acids	forge:hydrochloric_acid	c:hydrochloric_acid
 流体	chera:flowing_legacy_hydrolysate	水解糖液（兼容）（流动）	chera:biomass_liquids chera:hydrolysate		
@@ -112,11 +117,16 @@
 流体	chera:flowing_nitric_oxide	一氧化氮（流动）	chera:inorganic_gases chera:nitric_oxide	forge:nitric_oxide	c:nitric_oxide
 流体	chera:flowing_nitrogen	氮气（流动）	chera:air_products chera:inorganic_gases chera:nitrogen	forge:nitrogen	c:nitrogen
 流体	chera:flowing_nitrogen_dioxide	二氧化氮（流动）	chera:inorganic_gases chera:nitrogen_dioxide	forge:nitrogen_dioxide	c:nitrogen_dioxide
+流体	chera:flowing_palladium_iridium_liquor	钯铱母液（流动）	chera:palladium_iridium_liquor chera:platinum_group_liquors		
 流体	chera:flowing_paper_pulp	纸浆（流动）	chera:biomass_liquids chera:paper_pulp		
 流体	chera:flowing_para_xylene	对二甲苯（流动）	chera:aromatics chera:para_xylene	forge:para_xylene	c:para_xylene
+流体	chera:flowing_pgm_pulp	铂族矿浆（流动）	chera:ore_pulps chera:pgm_pulp		
 流体	chera:flowing_phenol	苯酚（流动）	chera:aromatics chera:phenol chera:polymer_feedstocks	forge:phenol	c:phenol
 流体	chera:flowing_phosphate_slurry	磷矿浆（流动）	chera:phosphate_slurry chera:slurries		
 流体	chera:flowing_phosphoric_acid	磷酸（流动）	chera:acids chera:mineral_acids chera:phosphoric_acid	forge:phosphoric_acid	c:phosphoric_acid
+流体	chera:flowing_photoresist	光刻胶（流动）	chera:photoresist chera:wafer_reagents		
+流体	chera:flowing_platinum_iridium_liquor	铂铱母液（流动）	chera:platinum_group_liquors chera:platinum_iridium_liquor		
+流体	chera:flowing_platinum_palladium_liquor	铂钯母液（流动）	chera:platinum_group_liquors chera:platinum_palladium_liquor		
 流体	chera:flowing_potash_liquor	碳酸钾浸出液（流动）	chera:brines chera:potash_liquor		
 流体	chera:flowing_potassium_brine	氯化钾溶液（流动）	chera:brines chera:potassium_brine		
 流体	chera:flowing_potassium_hydroxide	氢氧化钾溶液（流动）	chera:alkalis chera:electrolytes chera:potassium_hydroxide	forge:potassium_hydroxide	c:potassium_hydroxide
@@ -164,6 +174,9 @@
 流体	chera:isopropanol	异丙醇	chera:alcohols chera:isopropanol chera:organic_solvents	forge:isopropanol	c:isopropanol
 流体	chera:lead_leachate	铅矿浸出液	chera:lead_leachate chera:ore_liquors		
 流体	chera:lead_mother_liquor	铅矿母液	chera:lead_mother_liquor chera:mother_liquors		
+流体	chera:lean_bauxite_pulp	铝土贫矿浆	chera:lean_bauxite_pulp chera:ore_pulps		
+流体	chera:lean_nickel_pulp	镍铜贫矿浆	chera:lean_nickel_pulp chera:ore_pulps		
+流体	chera:lean_pgm_pulp	铂族贫矿浆	chera:lean_pgm_pulp chera:ore_pulps		
 流体	chera:legacy_ethanol	乙醇（兼容）	chera:alcohols chera:ethanol chera:organic_solvents	forge:ethanol	c:ethanol
 流体	chera:legacy_hydrochloric_acid	盐酸（兼容）	chera:acids chera:hydrochloric_acid chera:mineral_acids	forge:hydrochloric_acid	c:hydrochloric_acid
 流体	chera:legacy_hydrolysate	水解糖液（兼容）	chera:biomass_liquids chera:hydrolysate		
@@ -188,11 +201,16 @@
 流体	chera:nitric_oxide	一氧化氮	chera:inorganic_gases chera:nitric_oxide	forge:nitric_oxide	c:nitric_oxide
 流体	chera:nitrogen	氮气	chera:air_products chera:inorganic_gases chera:nitrogen	forge:nitrogen	c:nitrogen
 流体	chera:nitrogen_dioxide	二氧化氮	chera:inorganic_gases chera:nitrogen_dioxide	forge:nitrogen_dioxide	c:nitrogen_dioxide
+流体	chera:palladium_iridium_liquor	钯铱母液	chera:palladium_iridium_liquor chera:platinum_group_liquors		
 流体	chera:paper_pulp	纸浆	chera:biomass_liquids chera:paper_pulp		
 流体	chera:para_xylene	对二甲苯	chera:aromatics chera:para_xylene	forge:para_xylene	c:para_xylene
+流体	chera:pgm_pulp	铂族矿浆	chera:ore_pulps chera:pgm_pulp		
 流体	chera:phenol	苯酚	chera:aromatics chera:phenol chera:polymer_feedstocks	forge:phenol	c:phenol
 流体	chera:phosphate_slurry	磷矿浆	chera:phosphate_slurry chera:slurries		
 流体	chera:phosphoric_acid	磷酸	chera:acids chera:mineral_acids chera:phosphoric_acid	forge:phosphoric_acid	c:phosphoric_acid
+流体	chera:photoresist	光刻胶	chera:photoresist chera:wafer_reagents		
+流体	chera:platinum_iridium_liquor	铂铱母液	chera:platinum_group_liquors chera:platinum_iridium_liquor		
+流体	chera:platinum_palladium_liquor	铂钯母液	chera:platinum_group_liquors chera:platinum_palladium_liquor		
 流体	chera:potash_liquor	碳酸钾浸出液	chera:brines chera:potash_liquor		
 流体	chera:potassium_brine	氯化钾溶液	chera:brines chera:potassium_brine		
 流体	chera:potassium_hydroxide	氢氧化钾溶液	chera:alkalis chera:electrolytes chera:potassium_hydroxide	forge:potassium_hydroxide	c:potassium_hydroxide
@@ -241,6 +259,7 @@
 物品	chera:activated_carbon	活性炭	chera:carbon_materials		
 物品	chera:activated_spodumene	活化锂辉石	chera:roasted_minerals		
 物品	chera:advanced_metal_catalyst	负载型金属催化剂	chera:catalysts chera:regenerable_catalysts		
+物品	chera:advanced_platinum_catalyst	负载型铂催化剂	chera:catalysts chera:regenerable_catalysts		
 物品	chera:advanced_polymer_catalyst	聚合催化剂	chera:catalysts chera:regenerable_catalysts		
 物品	chera:advanced_zeolite_catalyst	分子筛催化剂	chera:catalysts chera:regenerable_catalysts		
 物品	chera:alum	明矾	chera:hydrated_salts chera:sulfates		
@@ -304,6 +323,7 @@
 物品	chera:carbon_iron_charge	含碳铁料	chera:iron_charges		
 物品	chera:carbon_monoxide_bucket	一氧化碳桶	chera:buckets chera:containers/carbon_monoxide	forge:buckets forge:buckets/carbon_monoxide	c:buckets c:buckets/carbon_monoxide
 物品	chera:carbon_monoxide_cell	一氧化碳单元	chera:containers/carbon_monoxide chera:fluid_cells		
+物品	chera:carbon_resistor	碳膜电阻	chera:passives		
 物品	chera:carbon_support	载体炭块	chera:carbon_materials		
 物品	chera:casing	工业耐压外壳	chera:structures		
 物品	chera:catalytic_pool	催化反应池	chera:machines		
@@ -312,8 +332,12 @@
 物品	chera:char_dust	炭粉	chera:carbon_materials		
 物品	chera:char_residue	浸取炭渣	chera:plant_residues		
 物品	chera:chassis	履带底盘	chera:drive_parts		
+物品	chera:chip_packager	芯片封装机	chera:machines		
 物品	chera:cinnabar	朱砂	chera:ore_samples	forge:ores forge:ores/cinnabar	c:ores c:ores/cinnabar
+物品	chera:clean_filter	层流过滤单元	chera:structures		
+物品	chera:clean_panel	洁净室壁板	chera:structures		
 物品	chera:clean_steel_plate	洁净钢板	chera:plates		
+物品	chera:cleanroom_controller	洁净室控制器	chera:machines		
 物品	chera:coal_light_oil_bucket	轻焦油桶	chera:buckets chera:containers/coal_light_oil	forge:buckets	c:buckets
 物品	chera:coal_light_oil_cell	轻焦油单元	chera:containers/coal_light_oil chera:fluid_cells		
 物品	chera:coal_tar_bucket	煤焦油桶	chera:buckets chera:containers/coal_tar	forge:buckets forge:buckets/coal_tar	c:buckets c:buckets/coal_tar
@@ -326,6 +350,7 @@
 物品	chera:compound_fertilizer	复合肥	chera:fertilizers	forge:fertilizers	c:fertilizers
 物品	chera:condenser	冷凝器	chera:structures		
 物品	chera:conductive_paste	导电银浆	chera:electronics		
+物品	chera:consumer_assembler	消费电子装配机	chera:machines		
 物品	chera:copper_catalyst	铜基催化剂	chera:catalysts		
 物品	chera:copper_clad_board	覆铜基板	chera:electronics		
 物品	chera:copper_leachate_bucket	铜矿浸出液桶	chera:buckets chera:containers/copper_leachate	forge:buckets	c:buckets
@@ -337,16 +362,29 @@
 物品	chera:cracked_naphtha_cell	裂解轻油单元	chera:containers/cracked_naphtha chera:fluid_cells		
 物品	chera:crude_oil_bucket	原油桶	chera:buckets chera:containers/crude_oil	forge:buckets forge:buckets/crude_oil	c:buckets c:buckets/crude_oil
 物品	chera:crude_oil_cell	原油单元	chera:containers/crude_oil chera:fluid_cells		
+物品	chera:crystal_slicer	长晶切片机	chera:machines		
 物品	chera:crystallizer	蒸发结晶炉	chera:machines		
+物品	chera:dedicated_processor	专用处理器	chera:integrated_circuits		
+物品	chera:deep_drill	深钻机头	chera:structures		
 物品	chera:detector	密封探测元件	chera:electronics		
 物品	chera:diesel_bucket	柴油桶	chera:buckets chera:containers/diesel	forge:buckets forge:buckets/diesel	c:buckets c:buckets/diesel
 物品	chera:diesel_cell	柴油单元	chera:containers/diesel chera:fluid_cells		
 物品	chera:diesel_cut_bucket	柴油馏分桶	chera:buckets chera:containers/diesel_cut	forge:buckets	c:buckets
 物品	chera:diesel_cut_cell	柴油馏分单元	chera:containers/diesel_cut chera:fluid_cells		
 物品	chera:diesel_engine	柴油发动机	chera:drive_parts		
+物品	chera:diode	二极管	chera:discrete_devices		
+物品	chera:discrete_fabricator	分立器件制造机	chera:machines		
+物品	chera:dispatch_card	调度卡	chera:control_cards		
 物品	chera:displacement_agent	化学驱油剂	chera:oilfield_supplies		
 物品	chera:dissolver	搅拌溶解仓	chera:machines		
 物品	chera:distillation_tower	原油初馏塔	chera:machines		
+物品	chera:drawing_ge_control	锗控制板图纸	chera:drawings		
+物品	chera:drawing_germanium	锗高级电路图纸	chera:drawings		
+物品	chera:drawing_integrated	集成主控板图纸	chera:drawings		
+物品	chera:drawing_laminate	树脂控制板图纸	chera:drawings		
+物品	chera:drawing_redstone	红石高级电路图纸	chera:drawings		
+物品	chera:drawing_si_control	硅控制板图纸	chera:drawings		
+物品	chera:drawing_silicon	硅高级电路图纸	chera:drawings		
 物品	chera:drilling_mud	加重钻井泥浆	chera:oilfield_supplies		
 物品	chera:drilling_rig	石油钻井架	chera:field_equipment chera:machines		
 物品	chera:drive_battery	动力电池组	chera:batteries chera:drive_parts	forge:batteries	c:batteries
@@ -357,6 +395,9 @@
 物品	chera:dry_zinc_charge	无水锌盐炉料	chera:electrolysis_charges		
 物品	chera:elastomer	合成弹性体	chera:rubber_materials		
 物品	chera:electrode_block	电极组	chera:structures		
+物品	chera:electronic_cleaner_bucket	电子级清洗液桶	chera:buckets chera:containers/electronic_cleaner	forge:buckets	c:buckets
+物品	chera:electronic_cleaner_cell	电子级清洗液单元	chera:containers/electronic_cleaner chera:fluid_cells		
+物品	chera:electronic_workbench	电子工作台	chera:machines		
 物品	chera:engineering_boots	磁力工程靴	chera:engineering_armor	forge:armors forge:armors/boots	c:armors
 物品	chera:engineering_chestplate	复合材料动力胸甲	chera:engineering_armor	forge:armors forge:armors/chestplates	c:armors
 物品	chera:engineering_helmet	智能工程头盔	chera:engineering_armor	forge:armors forge:armors/helmets	c:armors
@@ -376,6 +417,7 @@
 物品	chera:ethylene_cell	乙烯单元	chera:containers/ethylene chera:fluid_cells		
 物品	chera:ethylene_glycol_bucket	乙二醇桶	chera:buckets chera:containers/ethylene_glycol	forge:buckets forge:buckets/ethylene_glycol	c:buckets c:buckets/ethylene_glycol
 物品	chera:ethylene_glycol_cell	乙二醇单元	chera:containers/ethylene_glycol chera:fluid_cells		
+物品	chera:excavation_unit	采掘单元	chera:structures		
 物品	chera:excavator	挖掘机	chera:vehicles		
 物品	chera:fatty_acid_bucket	脂肪酸桶	chera:buckets chera:containers/fatty_acid	forge:buckets	c:buckets
 物品	chera:fatty_acid_cell	脂肪酸单元	chera:containers/fatty_acid chera:fluid_cells		
@@ -383,6 +425,7 @@
 物品	chera:ferric_etchant_cell	三氯化铁蚀刻液单元	chera:containers/ferric_etchant chera:fluid_cells		
 物品	chera:ferrous_liquor_bucket	含亚铁离子废液桶	chera:buckets chera:containers/ferrous_liquor	forge:buckets	c:buckets
 物品	chera:ferrous_liquor_cell	含亚铁离子废液单元	chera:containers/ferrous_liquor chera:fluid_cells		
+物品	chera:field_meter	现场综合仪表	chera:machines		
 物品	chera:filter	过滤机	chera:machines		
 物品	chera:filter_mesh	复合滤网	chera:plant_parts		
 物品	chera:fine_copper_ore	细磨铜矿	chera:fine_ores		
@@ -390,6 +433,7 @@
 物品	chera:fine_iron_ore	细磨铁矿	chera:fine_ores		
 物品	chera:fine_lead_ore	细磨铅矿	chera:fine_ores		
 物品	chera:fine_tin_ore	细磨锡矿	chera:fine_ores		
+物品	chera:flotation_agent	浮选药剂	chera:survey_supplies		
 物品	chera:fluorspar	萤石精矿	chera:concentrates		
 物品	chera:formaldehyde_bucket	甲醛溶液桶	chera:buckets chera:containers/formaldehyde	forge:buckets	c:buckets
 物品	chera:formaldehyde_cell	甲醛溶液单元	chera:containers/formaldehyde chera:fluid_cells		
@@ -397,7 +441,10 @@
 物品	chera:fuel_additive_bucket	燃油添加剂桶	chera:buckets chera:containers/fuel_additive	forge:buckets	c:buckets
 物品	chera:fuel_additive_cell	燃油添加剂单元	chera:containers/fuel_additive chera:fluid_cells		
 物品	chera:gallium_ingot	镓锭	chera:ingots	forge:ingots forge:ingots/gallium	c:ingots c:ingots/gallium
+物品	chera:gallium_tailings	含镓碱浸渣	chera:survey_supplies		
 物品	chera:gas_injector	注气筒	chera:oilfield_supplies		
+物品	chera:germanium_transistor	锗晶体管	chera:discrete_devices		
+物品	chera:germanium_wafer	锗晶片	chera:semiconductors		
 物品	chera:glucose	葡萄糖	chera:plant_products		
 物品	chera:glycerol_bucket	甘油桶	chera:buckets chera:containers/glycerol	forge:buckets forge:buckets/glycerol	c:buckets c:buckets/glycerol
 物品	chera:glycerol_cell	甘油单元	chera:containers/glycerol chera:fluid_cells		
@@ -409,6 +456,7 @@
 物品	chera:gold_mother_liquor_bucket	金矿洗选余液桶	chera:buckets chera:containers/gold_mother_liquor	forge:buckets	c:buckets
 物品	chera:gold_mother_liquor_cell	金矿洗选余液单元	chera:containers/gold_mother_liquor chera:fluid_cells		
 物品	chera:gold_tailings	含金尾矿	chera:metal_tailings		
+物品	chera:graphics_card	显卡	chera:consumer_electronics		
 物品	chera:gypsum_slurry_bucket	石膏悬浊液桶	chera:buckets chera:containers/gypsum_slurry	forge:buckets	c:buckets
 物品	chera:gypsum_slurry_cell	石膏悬浊液单元	chera:containers/gypsum_slurry chera:fluid_cells		
 物品	chera:heavy_oil_bucket	重油桶	chera:buckets chera:containers/heavy_oil	forge:buckets forge:buckets/heavy_oil	c:buckets c:buckets/heavy_oil
@@ -419,6 +467,7 @@
 物品	chera:industrial_solvent_bucket	工业溶剂桶	chera:buckets chera:containers/industrial_solvent	forge:buckets	c:buckets
 物品	chera:industrial_solvent_cell	工业溶剂单元	chera:containers/industrial_solvent chera:fluid_cells		
 物品	chera:insulator	绝缘件	chera:protective_parts		
+物品	chera:integrated_board	集成主控板	chera:controllers		
 物品	chera:iridium_charge	含铱炉料	chera:electrolysis_charges chera:trace_recovery		
 物品	chera:iron_catalyst	铁基催化剂	chera:catalysts		
 物品	chera:iron_hydroxide	氢氧化铁	chera:metal_hydroxides		
@@ -432,6 +481,7 @@
 物品	chera:isobutene_cell	异丁烯单元	chera:containers/isobutene chera:fluid_cells		
 物品	chera:isopropanol_bucket	异丙醇桶	chera:buckets chera:containers/isopropanol	forge:buckets forge:buckets/isopropanol	c:buckets c:buckets/isopropanol
 物品	chera:isopropanol_cell	异丙醇单元	chera:containers/isopropanol chera:fluid_cells		
+物品	chera:laptop	手提电脑	chera:consumer_electronics		
 物品	chera:lead_carbonate	碳酸铅	chera:carbonates		
 物品	chera:lead_leachate_bucket	铅矿浸出液桶	chera:buckets chera:containers/lead_leachate	forge:buckets	c:buckets
 物品	chera:lead_leachate_cell	铅矿浸出液单元	chera:containers/lead_leachate chera:fluid_cells		
@@ -439,6 +489,13 @@
 物品	chera:lead_mother_liquor_cell	铅矿母液单元	chera:containers/lead_mother_liquor chera:fluid_cells		
 物品	chera:lead_positive_mix	铅正极预制料	chera:battery_parts		
 物品	chera:lead_tailings	含铅尾矿	chera:metal_tailings		
+物品	chera:lean_bauxite_pulp_bucket	铝土贫矿浆桶	chera:buckets chera:containers/lean_bauxite_pulp	forge:buckets	c:buckets
+物品	chera:lean_bauxite_pulp_cell	铝土贫矿浆单元	chera:containers/lean_bauxite_pulp chera:fluid_cells		
+物品	chera:lean_nickel_pulp_bucket	镍铜贫矿浆桶	chera:buckets chera:containers/lean_nickel_pulp	forge:buckets	c:buckets
+物品	chera:lean_nickel_pulp_cell	镍铜贫矿浆单元	chera:containers/lean_nickel_pulp chera:fluid_cells		
+物品	chera:lean_nickel_tailings	含钴镍矿尾渣	chera:survey_supplies		
+物品	chera:lean_pgm_pulp_bucket	铂族贫矿浆桶	chera:buckets chera:containers/lean_pgm_pulp	forge:buckets	c:buckets
+物品	chera:lean_pgm_pulp_cell	铂族贫矿浆单元	chera:containers/lean_pgm_pulp chera:fluid_cells		
 物品	chera:legacy_boiler_descaler	锅炉除垢剂（兼容）	chera:boiler_descalers chera:process_aids		
 物品	chera:legacy_ethanol_bucket	乙醇（兼容）桶	chera:buckets chera:containers/ethanol	forge:buckets forge:buckets/ethanol	c:buckets c:buckets/ethanol
 物品	chera:legacy_ethanol_cell	乙醇（兼容）单元	chera:containers/ethanol chera:fluid_cells		
@@ -474,6 +531,13 @@
 物品	chera:lithium_chloride_solution_cell	氯化锂溶液单元	chera:containers/lithium_chloride_solution chera:fluid_cells		
 物品	chera:lithium_leachate_bucket	含锂浸出液桶	chera:buckets chera:containers/lithium_leachate	forge:buckets	c:buckets
 物品	chera:lithium_leachate_cell	含锂浸出液单元	chera:containers/lithium_leachate chera:fluid_cells		
+物品	chera:lithographer	光刻机	chera:machines		
+物品	chera:logic_chip	逻辑芯片	chera:integrated_circuits		
+物品	chera:logic_design	逻辑验证样板	chera:chip_fabrication/design		
+物品	chera:logic_die	逻辑裸片	chera:chip_fabrication/die		
+物品	chera:logic_mask	逻辑光刻掩模	chera:chip_fabrication/mask		
+物品	chera:logic_pattern	逻辑图形晶圆	chera:chip_fabrication/pattern		
+物品	chera:logic_prototype	逻辑原型板	chera:chip_fabrication/prototype		
 物品	chera:lube_cut_bucket	润滑油馏分桶	chera:buckets chera:containers/lube_cut	forge:buckets	c:buckets
 物品	chera:lube_cut_cell	润滑油馏分单元	chera:containers/lube_cut chera:fluid_cells		
 物品	chera:lubricant_bucket	润滑油桶	chera:buckets chera:containers/lubricant	forge:buckets forge:buckets/lubricant	c:buckets c:buckets/lubricant
@@ -483,13 +547,26 @@
 物品	chera:manganese_ingot	锰锭	chera:ingots	forge:ingots forge:ingots/manganese	c:ingots c:ingots/manganese
 物品	chera:manganese_oxide	氧化亚锰	chera:oxides		
 物品	chera:manganese_steel	锰钢锭	chera:alloys chera:ingots	forge:ingots forge:ingots/manganese_steel	c:ingots c:ingots/manganese_steel
+物品	chera:mask_blank	掩模基片	chera:mask_stock		
+物品	chera:memory_chip	存储芯片	chera:integrated_circuits		
+物品	chera:memory_design	存储验证样板	chera:chip_fabrication/design		
+物品	chera:memory_die	存储裸片	chera:chip_fabrication/die		
+物品	chera:memory_mask	存储光刻掩模	chera:chip_fabrication/mask		
+物品	chera:memory_pattern	存储图形晶圆	chera:chip_fabrication/pattern		
+物品	chera:memory_prototype	存储原型板	chera:chip_fabrication/prototype		
+物品	chera:metering_valve	电动计量阀	chera:machines		
 物品	chera:methane_bucket	甲烷桶	chera:buckets chera:containers/methane	forge:buckets forge:buckets/methane	c:buckets c:buckets/methane
 物品	chera:methane_cell	甲烷单元	chera:containers/methane chera:fluid_cells		
 物品	chera:methanol_bucket	甲醇桶	chera:buckets chera:containers/methanol	forge:buckets forge:buckets/methanol	c:buckets c:buckets/methanol
 物品	chera:methanol_cell	甲醇单元	chera:containers/methanol chera:fluid_cells		
+物品	chera:mine_dispatch_card	矿场调度卡	chera:control_cards		
+物品	chera:mine_logic_card	选矿控制卡	chera:control_cards		
+物品	chera:mine_probe	岩芯分析仪	chera:tools		
+物品	chera:mine_supply_card	库存控制卡	chera:control_cards		
 物品	chera:mirabilite	芒硝	chera:ore_samples	forge:ores/mirabilite	c:ores/mirabilite
 物品	chera:mixed_olefins_bucket	混合烯烃桶	chera:buckets chera:containers/mixed_olefins	forge:buckets	c:buckets
 物品	chera:mixed_olefins_cell	混合烯烃单元	chera:containers/mixed_olefins chera:fluid_cells		
+物品	chera:mobile_phone	手机	chera:consumer_electronics		
 物品	chera:molten_electrolyzer	熔融电解池	chera:machines		
 物品	chera:molten_flux_bucket	熔盐介质桶	chera:buckets chera:containers/molten_flux	forge:buckets	c:buckets
 物品	chera:molten_flux_cell	熔盐介质单元	chera:containers/molten_flux chera:fluid_cells		
@@ -518,13 +595,23 @@
 物品	chera:nmc_precursor	三元混合前驱体	chera:battery_parts		
 物品	chera:optical_crystal	密封光学晶体	chera:electronics		
 物品	chera:oxide_catalyst	复合氧化物催化剂	chera:catalysts		
+物品	chera:palladium_charge	含钯炉料	chera:survey_supplies		
+物品	chera:palladium_ingot	钯锭	chera:ingots	forge:ingots forge:ingots/palladium	c:ingots c:ingots/palladium
+物品	chera:palladium_iridium_liquor_bucket	钯铱母液桶	chera:buckets chera:containers/palladium_iridium_liquor	forge:buckets	c:buckets
+物品	chera:palladium_iridium_liquor_cell	钯铱母液单元	chera:containers/palladium_iridium_liquor chera:fluid_cells		
+物品	chera:paper_capacitor	纸介电容	chera:passives		
 物品	chera:paper_pulp_bucket	纸浆桶	chera:buckets chera:containers/paper_pulp	forge:buckets	c:buckets
 物品	chera:paper_pulp_cell	纸浆单元	chera:containers/paper_pulp chera:fluid_cells		
 物品	chera:para_xylene_bucket	对二甲苯桶	chera:buckets chera:containers/para_xylene	forge:buckets forge:buckets/para_xylene	c:buckets c:buckets/para_xylene
 物品	chera:para_xylene_cell	对二甲苯单元	chera:containers/para_xylene chera:fluid_cells		
+物品	chera:pending_board	待焊高级电路板	chera:board_stock		
 物品	chera:perovskite	钙钛矿	chera:ore_samples	forge:ores forge:ores/perovskite	c:ores c:ores/perovskite
+物品	chera:pgm_concentrate	铂族混合精矿	chera:survey_supplies		
 物品	chera:pgm_filter_cake	含铂族滤饼	chera:filter_cakes chera:trace_recovery		
+物品	chera:pgm_pulp_bucket	铂族矿浆桶	chera:buckets chera:containers/pgm_pulp	forge:buckets	c:buckets
+物品	chera:pgm_pulp_cell	铂族矿浆单元	chera:containers/pgm_pulp chera:fluid_cells		
 物品	chera:pgm_residue	铂族残渣	chera:trace_recovery		
+物品	chera:pgm_tailings	含铂族尾矿	chera:survey_supplies		
 物品	chera:phenol_bucket	苯酚桶	chera:buckets chera:containers/phenol	forge:buckets forge:buckets/phenol	c:buckets c:buckets/phenol
 物品	chera:phenol_cell	苯酚单元	chera:containers/phenol chera:fluid_cells		
 物品	chera:phenolic	酚醛树脂	chera:resins		
@@ -535,10 +622,19 @@
 物品	chera:phosphate_slurry_cell	磷矿浆单元	chera:containers/phosphate_slurry chera:fluid_cells		
 物品	chera:phosphoric_acid_bucket	磷酸桶	chera:buckets chera:containers/phosphoric_acid	forge:buckets forge:buckets/phosphoric_acid	c:buckets c:buckets/phosphoric_acid
 物品	chera:phosphoric_acid_cell	磷酸单元	chera:containers/phosphoric_acid chera:fluid_cells		
+物品	chera:photoresist_bucket	光刻胶桶	chera:buckets chera:containers/photoresist	forge:buckets	c:buckets
+物品	chera:photoresist_cell	光刻胶单元	chera:containers/photoresist chera:fluid_cells		
 物品	chera:pipette	定量移液器	chera:tools		
 物品	chera:pitch	沥青结合料	chera:paving_materials		
 物品	chera:pitch_fiber	沥青原丝	chera:fiber_products		
 物品	chera:plant_ash	草木灰	chera:plant_residues		
+物品	chera:plant_blueprint	车间工程图	chera:tools		
+物品	chera:platinum_charge	含铂炉料	chera:survey_supplies		
+物品	chera:platinum_ingot	铂锭	chera:ingots	forge:ingots forge:ingots/platinum	c:ingots c:ingots/platinum
+物品	chera:platinum_iridium_liquor_bucket	铂铱母液桶	chera:buckets chera:containers/platinum_iridium_liquor	forge:buckets	c:buckets
+物品	chera:platinum_iridium_liquor_cell	铂铱母液单元	chera:containers/platinum_iridium_liquor chera:fluid_cells		
+物品	chera:platinum_palladium_liquor_bucket	铂钯母液桶	chera:buckets chera:containers/platinum_palladium_liquor	forge:buckets	c:buckets
+物品	chera:platinum_palladium_liquor_cell	铂钯母液单元	chera:containers/platinum_palladium_liquor chera:fluid_cells		
 物品	chera:polybutadiene	顺丁橡胶	chera:rubber_materials		
 物品	chera:polyester	聚酯树脂	chera:resins		
 物品	chera:polyethylene	聚乙烯树脂	chera:resins		
@@ -555,15 +651,30 @@
 物品	chera:potassium_hydroxide_bucket	氢氧化钾溶液桶	chera:buckets chera:containers/potassium_hydroxide	forge:buckets forge:buckets/potassium_hydroxide	c:buckets c:buckets/potassium_hydroxide
 物品	chera:potassium_hydroxide_cell	氢氧化钾溶液单元	chera:containers/potassium_hydroxide chera:fluid_cells		
 物品	chera:potassium_sulfate	硫酸钾	chera:fertilizer_ingredients chera:sulfates		
+物品	chera:power_cabinet	智能配电柜	chera:machines		
+物品	chera:power_chip	电源管理芯片	chera:integrated_circuits		
+物品	chera:power_design	电源管理验证样板	chera:chip_fabrication/design		
+物品	chera:power_die	电源管理裸片	chera:chip_fabrication/die		
+物品	chera:power_mask	电源管理光刻掩模	chera:chip_fabrication/mask		
+物品	chera:power_pattern	电源管理图形晶圆	chera:chip_fabrication/pattern		
+物品	chera:power_prototype	电源管理原型板	chera:chip_fabrication/prototype		
+物品	chera:powered_plate	供电合金板	chera:controllers		
 物品	chera:premium_fuel_bucket	高性能燃油桶	chera:buckets chera:containers/premium_fuel	forge:buckets	c:buckets
 物品	chera:premium_fuel_cell	高性能燃油单元	chera:containers/premium_fuel chera:fluid_cells		
 物品	chera:press_cake	油粕	chera:plant_residues		
+物品	chera:processor_design	专用处理器验证样板	chera:chip_fabrication/design		
+物品	chera:processor_die	专用处理器裸片	chera:chip_fabrication/die		
+物品	chera:processor_mask	专用处理器光刻掩模	chera:chip_fabrication/mask		
+物品	chera:processor_pattern	专用处理器图形晶圆	chera:chip_fabrication/pattern		
+物品	chera:processor_prototype	专用处理器原型板	chera:chip_fabrication/prototype		
 物品	chera:propane_bucket	丙烷桶	chera:buckets chera:containers/propane	forge:buckets forge:buckets/propane	c:buckets c:buckets/propane
 物品	chera:propane_cell	丙烷单元	chera:containers/propane chera:fluid_cells		
 物品	chera:propylene_bucket	丙烯桶	chera:buckets chera:containers/propylene	forge:buckets forge:buckets/propylene	c:buckets c:buckets/propylene
 物品	chera:propylene_cell	丙烯单元	chera:containers/propylene chera:fluid_cells		
 物品	chera:prospector	石油勘探仪	chera:tools		
 物品	chera:pumpjack	抽油机	chera:field_equipment chera:machines		
+物品	chera:pure_germanium	高纯锗	chera:semiconductors		
+物品	chera:pure_silicon	高纯硅	chera:semiconductors		
 物品	chera:purified_lithium_liquor_bucket	净锂液桶	chera:buckets chera:containers/purified_lithium_liquor	forge:buckets	c:buckets
 物品	chera:purified_lithium_liquor_cell	净锂液单元	chera:containers/purified_lithium_liquor chera:fluid_cells		
 物品	chera:purified_zinc_liquor_bucket	净锌液桶	chera:buckets chera:containers/purified_zinc_liquor	forge:buckets	c:buckets
@@ -591,8 +702,10 @@
 物品	chera:refinery_gas_bucket	炼厂气桶	chera:buckets chera:containers/refinery_gas	forge:buckets	c:buckets
 物品	chera:refinery_gas_cell	炼厂气单元	chera:containers/refinery_gas chera:fluid_cells		
 物品	chera:refractory_brick	耐火砖	chera:plant_parts		
+物品	chera:replication_module	复制机运算模块	chera:controllers		
 物品	chera:residue_bucket	渣油桶	chera:buckets chera:containers/residue	forge:buckets	c:buckets
 物品	chera:residue_cell	渣油单元	chera:containers/residue chera:fluid_cells		
+物品	chera:resin_board	树脂基板	chera:board_stock		
 物品	chera:resin_fabric	脲醛树脂层材	chera:fiber_products		
 物品	chera:resin_prepreg	树脂预浸料	chera:fiber_products		
 物品	chera:road_roller	压路机	chera:vehicles		
@@ -601,11 +714,23 @@
 物品	chera:saline_wastewater_cell	含盐废水单元	chera:containers/saline_wastewater chera:fluid_cells		
 物品	chera:seal	弹性密封件	chera:protective_parts		
 物品	chera:sensor	镓基传感器	chera:electronics		
+物品	chera:service_station	公共水电站	chera:machines		
+物品	chera:signal_chip	信号处理芯片	chera:integrated_circuits		
+物品	chera:signal_design	信号处理验证样板	chera:chip_fabrication/design		
+物品	chera:signal_die	信号处理裸片	chera:chip_fabrication/die		
+物品	chera:signal_mask	信号处理光刻掩模	chera:chip_fabrication/mask		
+物品	chera:signal_pattern	信号处理图形晶圆	chera:chip_fabrication/pattern		
+物品	chera:signal_prototype	信号处理原型板	chera:chip_fabrication/prototype		
+物品	chera:signal_wire	工业信号线	chera:structures		
 物品	chera:silica_gel	硅胶干燥剂	chera:silica_products		
+物品	chera:silicon_wafer	硅晶圆	chera:semiconductors		
 物品	chera:silver_concentrate	银精矿	chera:concentrates		
+物品	chera:silver_palladium_paste	银钯浆	chera:board_stock		
 物品	chera:silver_slurry_bucket	辉银矿浆桶	chera:buckets chera:containers/silver_slurry	forge:buckets	c:buckets
 物品	chera:silver_slurry_cell	辉银矿浆单元	chera:containers/silver_slurry chera:fluid_cells		
 物品	chera:slow_mill	慢速研磨机	chera:machines		
+物品	chera:smart_assembler	智能装配机	chera:machines		
+物品	chera:smart_miner	智能采矿机	chera:machines		
 物品	chera:soap	脂肪酸钠皂	chera:process_aids		
 物品	chera:soda_ash	纯碱	chera:carbonates		
 物品	chera:soda_solution_bucket	碳酸钠溶液桶	chera:buckets chera:containers/soda_solution	forge:buckets	c:buckets
@@ -614,8 +739,12 @@
 物品	chera:sodium_aluminate_cell	铝酸钠溶液单元	chera:containers/sodium_aluminate chera:fluid_cells		
 物品	chera:sodium_sulfate_liquor_bucket	硫酸钠母液桶	chera:buckets chera:containers/sodium_sulfate_liquor	forge:buckets	c:buckets
 物品	chera:sodium_sulfate_liquor_cell	硫酸钠母液单元	chera:containers/sodium_sulfate_liquor chera:fluid_cells		
+物品	chera:solder	焊锡丝	chera:board_stock		
+物品	chera:soldering_iron	电烙铁	chera:tools		
+物品	chera:soldering_machine	自动焊接机	chera:machines		
 物品	chera:solid_lubricant	固体润滑块	chera:process_aids		
 物品	chera:spent_advanced_metal_catalyst	失活的负载型金属催化剂	chera:spent_catalysts		
+物品	chera:spent_advanced_platinum_catalyst	失活的负载型铂催化剂	chera:spent_catalysts		
 物品	chera:spent_advanced_polymer_catalyst	失活的聚合催化剂	chera:spent_catalysts		
 物品	chera:spent_advanced_zeolite_catalyst	失活的分子筛催化剂	chera:spent_catalysts		
 物品	chera:spent_etchant_bucket	废蚀刻液桶	chera:buckets chera:containers/spent_etchant	forge:buckets	c:buckets
@@ -636,6 +765,7 @@
 物品	chera:sulfur_suspension_bucket	回收硫悬浊液桶	chera:buckets chera:containers/sulfur_suspension	forge:buckets	c:buckets
 物品	chera:sulfur_suspension_cell	回收硫悬浊液单元	chera:containers/sulfur_suspension chera:fluid_cells		
 物品	chera:superphosphate	过磷酸钙	chera:fertilizer_ingredients		
+物品	chera:survey_array	勘探阵列	chera:structures		
 物品	chera:syngas_bucket	合成气桶	chera:buckets chera:containers/syngas	forge:buckets forge:buckets/syngas	c:buckets c:buckets/syngas
 物品	chera:syngas_cell	合成气单元	chera:containers/syngas chera:fluid_cells		
 物品	chera:synthetic_diesel_bucket	合成柴油桶	chera:buckets chera:containers/synthetic_diesel	forge:buckets	c:buckets
@@ -658,6 +788,10 @@
 物品	chera:titanium_slurry_cell	含钛细粒浆单元	chera:containers/titanium_slurry chera:fluid_cells		
 物品	chera:titanomagnetite	钒钛磁铁矿	chera:ore_samples	forge:ores forge:ores/titanomagnetite	c:ores c:ores/titanomagnetite
 物品	chera:tower_segment	精馏塔节	chera:structures		
+物品	chera:transistor	硅晶体管	chera:discrete_devices		
+物品	chera:transistor_board	晶体管控制板	chera:controllers		
+物品	chera:trial_log	试生产记录册	chera:survey_supplies		
+物品	chera:trial_station	工业试验台	chera:machines		
 物品	chera:tunnel_borer	盾构机	chera:vehicles		
 物品	chera:tunnel_segment	盾构管片	chera:civil_engineering		
 物品	chera:urea	尿素	chera:fertilizer_ingredients chera:polymer_ingredients		
@@ -672,10 +806,13 @@
 物品	chera:vegetable_oil_cell	植物油单元	chera:containers/vegetable_oil chera:fluid_cells		
 物品	chera:visor	透明面罩	chera:protective_parts		
 物品	chera:vulcanized_blank	硫化胶坯	chera:rubber_materials		
+物品	chera:wafer_processor	晶圆加工机	chera:machines		
 物品	chera:washed_fiber	洗净纸纤维	chera:plant_products		
+物品	chera:wireless_terminal	无线通信终端	chera:structures		
 物品	chera:wood_residue	木质残渣	chera:plant_residues		
 物品	chera:wood_vinegar_bucket	木醋液桶	chera:buckets chera:containers/wood_vinegar	forge:buckets	c:buckets
 物品	chera:wood_vinegar_cell	木醋液单元	chera:containers/wood_vinegar chera:fluid_cells		
+物品	chera:workshop_controller	车间控制器	chera:machines		
 物品	chera:woven_fiber	高强纤维带	chera:fiber_products		
 物品	chera:zinc_calcine	含锌焙砂	chera:roasted_minerals		
 物品	chera:zinc_ingot	锌锭	chera:ingots	forge:ingots forge:ingots/zinc	c:ingots c:ingots/zinc

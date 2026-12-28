@@ -39,7 +39,8 @@ public record MachineLayout(
     public static final int CAPACITY = 8_000;
 
     /** The process queue is empty on these machines, whose state belongs to the reservoir. */
-    public static final List<String> FIELD_EQUIPMENT = List.of("drilling_rig", "pumpjack");
+    public static final List<String> FIELD_EQUIPMENT =
+            List.of("drilling_rig", "pumpjack", "smart_miner");
 
     /** Resolves native paths without initializing the rule registry during bootstrap. */
     public static MachineLayout of(String machine) {
@@ -60,7 +61,19 @@ public record MachineLayout(
     /** Returns a fixed layout for a built-in controller path, or null for custom machines. */
     public static MachineLayout builtin(String machine) {
         return switch (machine) {
+            case "electronic_workbench", "consumer_assembler" -> new MachineLayout(6, 0, 1, 0);
+            case "soldering_machine", "smart_assembler" -> new MachineLayout(4, 0, 1, 0);
+            case "crystal_slicer", "discrete_fabricator" -> new MachineLayout(2, 1, 2, 0);
+            case "cleanroom_controller" -> new MachineLayout(1, 0, 1, 0);
+            case "lithographer" -> new MachineLayout(2, 2, 2, 0);
+            case "wafer_processor" -> new MachineLayout(1, 2, 1, 1);
+            case "chip_packager" -> new MachineLayout(3, 0, 1, 0);
+            case "workshop_controller", "power_cabinet", "field_meter" ->
+                    new MachineLayout(1, 0, 1, 0);
+            case "metering_valve", "service_station" -> new MachineLayout(0, 1, 0, 1);
             case "pyrolyzer" -> new MachineLayout(1, 1, 4, 2);
+            case "smart_miner" -> new MachineLayout(6, 0, 6, 1);
+            case "trial_station" -> new MachineLayout(3, 1, 3, 1);
             case "molten_electrolyzer" -> new MachineLayout(1, 1, 4, 4);
             case "dissolver", "freezer" -> new MachineLayout(1, 1, 1, 1);
             case "slow_mill", "polymer_press" -> new MachineLayout(1, 0, 1, 0);

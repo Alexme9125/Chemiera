@@ -101,7 +101,9 @@ def verify_wiki(files, jar):
             check(item in recipe_cards, f'{lang} missing crafting recipe card {item}')
         check(len([k for k in docs if k.startswith('chera:route_')]) == 12, 'Incomplete route list')
         for key in ('steel_ingot','blast_furnace','chemical_reaction_pool','heated_chemical_reaction_pool',
-                    'advanced_re_battery','lithium_dust','carbon_plate','fertilizer','centrifuge'):
+                    'advanced_re_battery','lithium_dust','carbon_plate','fertilizer','centrifuge',
+                    'advanced_circuit','mfsu','replicator','quantum_helmet','quantum_chestplate',
+                    'quantum_leggings','quantum_boots'):
             check('mhera:'+key in docs, 'Missing Machinera integration '+key)
         for key, doc in docs.items():
             text = json.dumps(doc, ensure_ascii=False)
@@ -109,6 +111,9 @@ def verify_wiki(files, jar):
                 check('chera:machinera_changes#' in text, 'Missing cross-link '+key)
             else:
                 check(root+'categories/'+doc['category']+'.json' in files, 'Missing category '+key)
+            if key == 'mhera:advanced_circuit':
+                check('chera:pending_board' in text and 'chera:electronic_workbench' in text
+                      and 'machine_recipe' not in text, 'Stale soldering guidance')
             if key == 'mhera:blast_furnace':
                 check('machine_recipe' not in text and 'chera:reduced_iron' in text,
                       'Embedded blast furnace examples mask the live recipes')

@@ -171,6 +171,71 @@ final class LinkedChecks {
                 red = "minecraft:redstone",
                 cable = "mhera:insulated_copper_cable",
                 bronze = "mhera:bronze_casing";
+        String basic = "mhera:circuit",
+                glow = "minecraft:glowstone_dust",
+                lapis = "minecraft:lapis_lazuli";
+        craft(t, "chera:pending_board", 1, red, glow, red, lapis, basic, lapis, red, glow, red);
+        craft(t, "chera:pending_board", 1, red, lapis, red, glow, basic, glow, red, lapis, red);
+        craft(t, "chera:pending_board", 1, "mhera:uu_matter", basic, glow, glow);
+        String crystal = "mhera:lapotron_crystal",
+                mfe = "mhera:mfe",
+                shell = "mhera:advanced_machine";
+        craft(
+                t,
+                "old mfsu",
+                0,
+                crystal,
+                "mhera:advanced_circuit",
+                crystal,
+                crystal,
+                mfe,
+                crystal,
+                crystal,
+                shell,
+                crystal);
+        craft(
+                t,
+                "mhera:mfsu",
+                1,
+                crystal,
+                "chera:integrated_board",
+                crystal,
+                crystal,
+                mfe,
+                crystal,
+                crystal,
+                shell,
+                crystal);
+        String module = "chera:replication_module",
+                tele = "mhera:teleporter",
+                hv = "mhera:hv_transformer";
+        craft(
+                t,
+                "mhera:replicator",
+                1,
+                module,
+                "mhera:reinforced_glass",
+                module,
+                tele,
+                tele,
+                tele,
+                hv,
+                mfe,
+                hv);
+        String ir = "mhera:iridium", boots = "mhera:rubber_boots";
+        craft(
+                t,
+                "mhera:quantum_boots",
+                1,
+                ir,
+                "mhera:nano_boots",
+                ir,
+                boots,
+                crystal,
+                boots,
+                "",
+                "chera:power_chip",
+                "");
         craft(t, "carbon shortcut", 0, coal, coal, "", coal, coal);
         craft(t, "old single use", 0, cable, "", "", red, "", "", coal);
         craft(t, "mhera:single_use_battery", 5, cable, "", "", red, "", "", "chera:manganese_cell");

@@ -323,3 +323,112 @@ nickel_copper_leachate	fluid	镍铜钴浸出液	Nickel-Copper-Cobalt Leachate
 nickel_cobalt_liquor	fluid	镍钴液	Nickel-Cobalt Liquor
 nickel_rich_liquor	fluid	镍富液	Nickel-Rich Liquor
 cobalt_mother_liquor	fluid	含钴母液	Cobalt Mother Liquor
+electronic_workbench	machine	电子工作台	Electronics Workbench
+soldering_machine	machine	自动焊接机	Automatic Soldering Machine
+smart_assembler	machine	智能装配机	Smart Assembler
+crystal_slicer	machine	长晶切片机	Crystal Slicer
+discrete_fabricator	machine	分立器件制造机	Discrete Device Fabricator
+cleanroom_controller	machine	洁净室控制器	Cleanroom Controller
+lithographer	machine	光刻机	Lithography Machine
+wafer_processor	machine	晶圆加工机	Wafer Processor
+chip_packager	machine	芯片封装机	Chip Packager
+consumer_assembler	machine	消费电子装配机	Consumer Electronics Assembler
+soldering_iron	tool	电烙铁	Soldering Iron
+clean_panel	block	洁净室壁板	Cleanroom Panel
+clean_filter	block	层流过滤单元	Laminar Filter
+pending_board	item	待焊高级电路板	Unfinished Advanced Circuit
+carbon_resistor	item	碳膜电阻	Carbon Resistor
+paper_capacitor	item	纸介电容	Paper Capacitor
+solder	item	焊锡丝	Solder Wire
+pure_silicon	item	高纯硅	High-Purity Silicon
+pure_germanium	item	高纯锗	High-Purity Germanium
+silicon_wafer	item	硅晶圆	Silicon Wafer
+germanium_wafer	item	锗晶片	Germanium Wafer
+diode	item	二极管	Diode
+transistor	item	硅晶体管	Silicon Transistor
+germanium_transistor	item	锗晶体管	Germanium Transistor
+transistor_board	item	晶体管控制板	Transistor Control Board
+resin_board	item	树脂基板	Resin Circuit Substrate
+integrated_board	item	集成主控板	Integrated Controller Board
+mask_blank	item	掩模基片	Photomask Blank
+replication_module	item	复制机运算模块	Replication Module
+powered_plate	item	供电合金板	Powered Alloy Plate
+mobile_phone	item	手机	Mobile Phone
+laptop	item	手提电脑	Laptop
+graphics_card	item	显卡	Graphics Card
+electronic_cleaner	fluid	电子级清洗液	Electronic Grade Cleaner
+photoresist	fluid	光刻胶	Photoresist
+drawing_redstone	item	红石高级电路图纸	Redstone Circuit Drawing
+drawing_silicon	item	硅高级电路图纸	Silicon Circuit Drawing
+drawing_germanium	item	锗高级电路图纸	Germanium Circuit Drawing
+drawing_si_control	item	硅控制板图纸	Silicon Control Drawing
+drawing_ge_control	item	锗控制板图纸	Germanium Control Drawing
+drawing_laminate	item	树脂控制板图纸	Laminated Control Drawing
+drawing_integrated	item	集成主控板图纸	Integrated Controller Drawing
+power_prototype	item	电源管理原型板	Power Management Prototype
+power_design	item	电源管理验证样板	Validated Power Management Design
+power_mask	item	电源管理光刻掩模	Power Management Photomask
+power_pattern	item	电源管理图形晶圆	Patterned Power Management Wafer
+power_die	item	电源管理裸片	Power Management Die
+power_chip	item	电源管理芯片	Power Management Chip
+logic_prototype	item	逻辑原型板	Logic Prototype
+logic_design	item	逻辑验证样板	Validated Logic Design
+logic_mask	item	逻辑光刻掩模	Logic Photomask
+logic_pattern	item	逻辑图形晶圆	Patterned Logic Wafer
+logic_die	item	逻辑裸片	Logic Die
+logic_chip	item	逻辑芯片	Logic Chip
+memory_prototype	item	存储原型板	Memory Prototype
+memory_design	item	存储验证样板	Validated Memory Design
+memory_mask	item	存储光刻掩模	Memory Photomask
+memory_pattern	item	存储图形晶圆	Patterned Memory Wafer
+memory_die	item	存储裸片	Memory Die
+memory_chip	item	存储芯片	Memory Chip
+signal_prototype	item	信号处理原型板	Signal Processing Prototype
+signal_design	item	信号处理验证样板	Validated Signal Processing Design
+signal_mask	item	信号处理光刻掩模	Signal Processing Photomask
+signal_pattern	item	信号处理图形晶圆	Patterned Signal Processing Wafer
+signal_die	item	信号处理裸片	Signal Processing Die
+signal_chip	item	信号处理芯片	Signal Processing Chip
+processor_prototype	item	专用处理器原型板	Dedicated Processor Prototype
+processor_design	item	专用处理器验证样板	Validated Dedicated Processor Design
+processor_mask	item	专用处理器光刻掩模	Dedicated Processor Photomask
+processor_pattern	item	专用处理器图形晶圆	Patterned Dedicated Processor Wafer
+processor_die	item	专用处理器裸片	Dedicated Processor Die
+dedicated_processor	item	专用处理器	Dedicated Processor
+smart_miner	machine	智能采矿机	Smart Miner
+trial_station	machine	工业试验台	Industrial Test Station
+survey_array	block	勘探阵列	Survey Array
+excavation_unit	block	采掘单元	Excavation Unit
+deep_drill	block	深钻机头	Deep Drilling Head
+mine_logic_card	item	选矿控制卡	Ore Selection Card
+mine_supply_card	item	库存控制卡	Stock Control Card
+mine_dispatch_card	item	矿场调度卡	Mine Dispatch Card
+trial_log	item	试生产记录册	Trial Production Log
+flotation_agent	item	浮选药剂	Flotation Reagent
+pgm_concentrate	item	铂族混合精矿	Mixed Platinum-Group Concentrate
+pgm_tailings	item	含铂族尾矿	Platinum-Group Tailings
+lean_nickel_tailings	item	含钴镍矿尾渣	Cobalt-Bearing Nickel Tailings
+gallium_tailings	item	含镓碱浸渣	Gallium-Bearing Leach Residue
+platinum_charge	item	含铂炉料	Platinum Charge
+palladium_charge	item	含钯炉料	Palladium Charge
+platinum_ingot	item	铂锭	Platinum Ingot
+palladium_ingot	item	钯锭	Palladium Ingot
+silver_palladium_paste	item	银钯浆	Silver-Palladium Paste
+mine_probe	tool	岩芯分析仪	Core Analyzer
+plant_blueprint	tool	车间工程图	Workshop Blueprint
+pgm_pulp	fluid	铂族矿浆	Platinum-Group Pulp
+lean_pgm_pulp	fluid	铂族贫矿浆	Lean Platinum-Group Pulp
+lean_nickel_pulp	fluid	镍铜贫矿浆	Lean Nickel-Copper Pulp
+lean_bauxite_pulp	fluid	铝土贫矿浆	Lean Bauxite Pulp
+platinum_palladium_liquor	fluid	铂钯母液	Platinum-Palladium Liquor
+platinum_iridium_liquor	fluid	铂铱母液	Platinum-Iridium Liquor
+palladium_iridium_liquor	fluid	钯铱母液	Palladium-Iridium Liquor
+advanced_platinum_catalyst	catalyst	负载型铂催化剂	Supported Platinum Catalyst
+workshop_controller	machine	车间控制器	Workshop Controller
+power_cabinet	machine	智能配电柜	Smart Switchboard
+metering_valve	machine	电动计量阀	Motorized Metering Valve
+field_meter	machine	现场综合仪表	Field Meter
+service_station	machine	公共水电站	Public Utility Station
+signal_wire	block	工业信号线	Industrial Signal Cable
+wireless_terminal	block	无线通信终端	Radio Terminal
+dispatch_card	item	调度卡	Dispatch Card

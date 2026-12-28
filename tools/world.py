@@ -105,7 +105,7 @@ def worldgen(out, forge, ore_names):
             suffix = {"apatite_ore": "apatite", "rare_earth_ore": "rare_earth"}.get(name, name)
             path = "stones/limestone" if name == "limestone" else "ores/" + suffix
             tag(out, common, family, path, ["chera:" + name])
-    for metal in ("nickel", "zinc", "aluminium", "gallium", "titanium", "manganese"):
+    for metal in ("nickel", "zinc", "aluminium", "gallium", "titanium", "manganese", "platinum", "palladium"):
         aliases = ("aluminium", "aluminum") if metal == "aluminium" else (metal,)
         for key in aliases:
             tag(out, common, "items" if forge else "item", "ingots/" + key, ["chera:" + metal + "_ingot"])
@@ -225,6 +225,21 @@ def advancements(target, out, forge, names, zh, en):
     add("fusion", "gear", "quantum_engineering_chestplate", "量子工程师", "Quantum Engineer",
         "分别取得四件融合装备。", "Obtain all four pieces of quantum engineering armor.", frame="challenge",
         collect=tuple("quantum_engineering_" + s for s in ("helmet", "chestplate", "leggings", "boots")))
+    for path, parent, item, title, english, note, detail in (
+        ("bench","root","electronic_workbench","第一块样板","First Prototype","用电烙铁焊接待焊板，用纸导出图纸。","Solder a board with the iron and copy the design onto paper."),
+        ("drawing","bench","drawing_redstone","留样","On File","导出红石高级电路图纸。","Export a redstone circuit drawing."),
+        ("transistors","bench","transistor_board","分立器件","Discrete Devices","用锗或硅晶体管装配一块控制板。","Assemble a germanium or silicon control board."),
+        ("soldering","transistors","soldering_machine","批量焊接","Production Run","给自动焊接机导入一张图纸。","Supply a drawing to an automatic soldering machine."),
+        ("cleanroom","transistors","cleanroom_controller","无尘车间","Cleanroom","在厂房西北底角安装控制器。","Put the controller at the northwest floor corner."),
+        ("power_chip","cleanroom","power_chip","稳压","Voltage Control","验证电源管理原型板，光刻、切割并封装芯片。","Validate the power prototype, then expose, dice and package a chip."),
+        ("control","power_chip","integrated_board","储能升级","Power Upgrade","制作 MFSU 所需的集成主控板。","Assemble the integrated controller for an MFSU."),
+        ("processor","cleanroom","dedicated_processor","四种功能，一枚芯片","Four Functions","集齐四类芯片，研制专用处理器。","Develop a dedicated processor from all four chips."),
+        ("shop","control","mobile_phone","便携通信","Pocket Communications","装配第一部手机。","Assemble a phone."),
+        ("miner","control","smart_miner","自动采掘","Smart Mining","制造智能采矿机。","Build a smart miner."),
+        ("orders","control","workshop_controller","协作车间","Supply Lines","制造车间控制器。","Build a workshop controller."),
+        ("services","transistors","service_station","水电联供","Public Utilities","制造公共水电站。","Build a utility station."),
+        ("blueprint","processor","plant_blueprint","投产验收","Commissioning","在工业试验台验收样品，取得车间工程图。","Verify trial samples to obtain a workshop blueprint.")):
+        add(path,parent,item,title,english,note,detail,frame="goal" if path in ("control","processor","blueprint") else "task")
     vehicles = ("excavator", "bulldozer", "tunnel_borer", "road_roller")
     for vehicle, title, english in zip(vehicles, ("起斗", "平整场地", "向山里掘进", "铺平道路"),
                                        ("First Scoop", "Level Ground", "Under the Mountain", "Pave the Road")):
@@ -251,6 +266,8 @@ def localize_processes(zh, en):
     tools = Path(__file__).resolve().parent
     translated = dict(line.split(" ", 1) for line in
                       (tools / "chemistry/notes_en.txt").read_text(encoding="utf8").splitlines() if line)
+    from encyclopedia import extension_rows
+    translated.update({r["id"]: r["note"] for r in extension_rows("process")})
     with (tools.parent / "spec/processes.tsv").open(encoding="utf8") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             path = row["id"]

@@ -125,6 +125,19 @@ final class ClientTour {
 
     private static final String[][] WIKI_PAGES = {
         {"chera:getting_started", "handbook"},
+        {"chera:machinera_changes#electronics", "electronics"},
+        {"mhera:advanced_circuit", "advanced-circuit"},
+        {"mhera:mfsu", "mfsu"},
+        {"mhera:replicator", "replicator"},
+        {"mhera:quantum_helmet", "helmet"},
+        {"chera:electronics#prototypes", "prototype-table"},
+        {"chera:processes_electronics", "electronics-index"},
+        {"chera:electronic_workbench", "workbench"},
+        {"chera:cleanroom_controller", "cleanroom"},
+        {"chera:process_dice_power", "dice-power"},
+        {"chera:workshop_controller", "workshop"},
+        {"chera:smart_miner", "mining"},
+        {"chera:plant_blueprint", "blueprint"},
         {"chera:process_ammonia_synthesis", "reaction"},
         {"chera:process_ammonia_synthesis#theory", "theory"},
         {"chera:route_steel", "routes"},
@@ -154,6 +167,24 @@ final class ClientTour {
                     && !entry.sections().toString().contains("chera:machinera_changes"))
                 throw new IllegalStateException("Original article still active " + anchor);
         }
+        if (Boolean.getBoolean("chera.test.survival")) {
+            for (var id :
+                    new String[] {
+                        "bank_blank",
+                        "mint_case",
+                        "cooperation_hub",
+                        "primitive_mint_machine",
+                        "mint_machine"
+                    })
+                if (repo.getEntry("mnera", id).isEmpty())
+                    throw new IllegalStateException("Missing market article " + id);
+            if (!Chemiera.eco()
+                    || Chemiera.item("cvera:bottle/wine/aromatic_beer/reserve")
+                            == net.minecraft.world.item.Items.AIR)
+                throw new IllegalStateException("Missing survival integration");
+            LOG.info(
+                    "CHERA-TOUR full pack includes village contracts, mint orders and graded beer");
+        }
         int count = 0;
         for (var row : Catalog.processes()) {
             var page = repo.getEntry("chera", "process_" + row.id().replace(':', '/'));
@@ -162,6 +193,13 @@ final class ClientTour {
                 throw new IllegalStateException("Wrong process visibility " + row.id());
             if (shown) count++;
         }
+        if (repo.getMachineRecipesForOutput("mhera:advanced_circuit").stream()
+                        .noneMatch(r -> r.consumes("chera:pending_board"))
+                || repo.getMachineRecipesForInput("chera:power_die").stream()
+                        .noneMatch(r -> r.produces("chera:power_chip"))
+                || repo.getMachineRecipesForOutput("chera:mobile_phone").stream()
+                        .noneMatch(r -> r.consumes("chera:integrated_board")))
+            throw new IllegalStateException("Missing electronics index");
         var steel =
                 repo.getMachineRecipesForOutput("mhera:steel_ingot").stream()
                         .filter(r -> r.machine().equals("mhera:blast_furnace"))
@@ -193,13 +231,43 @@ final class ClientTour {
                 steel.size());
     }
 
+    private static final String[] MACHINES = {
+        "electronic_workbench",
+        "wafer_processor",
+        "workshop_controller",
+        "smart_miner",
+        "power_cabinet",
+        "service_station"
+    };
+    private static int sample;
+
+    private static void inspect(ServerPlayer p) {
+        p.closeContainer();
+        BlockPos loc = new BlockPos(100, 203, 102);
+        var level = p.serverLevel();
+        if (level.getBlockEntity(loc) instanceof ProcessNode prev) prev.clearContent();
+        String name = MACHINES[sample];
+        level.setBlock(loc, Chemiera.block(name).defaultBlockState(), 3);
+        var device = (ProcessNode) level.getBlockEntity(loc);
+        device.receive(64000);
+        if (name.equals("electronic_workbench")) {
+            String id = "electronic_workbench_redstone";
+            device.selectProcess(id);
+            int n = 0;
+            for (var part : Catalog.process(id).itemsIn())
+                device.setItem(n++, Chemiera.stack(part.id(), part.amount()));
+        }
+        if (name.equals("wafer_processor")) device.selectProcess("dice_power");
+        device.open(p);
+    }
+
     static boolean advance(Minecraft game) {
         if (step == 0) return false;
         if (++frame % 25 != 0) return true;
         var screen = game.screen;
         String name = screen == null ? "world" : screen.getClass().getSimpleName();
         LOG.info("CHERA-TOUR step={} screen={} frame={}", step, name, frame);
-        if (frame > 1800) {
+        if (frame > 3600) {
             game.stop();
             return true;
         }
@@ -261,7 +329,17 @@ final class ClientTour {
             }
             case 70 -> {
                 capture(game, "recipes");
-                step = 8;
+                step = 71;
+            }
+            case 71 -> {
+                run(game, ClientTour::inspect);
+                step = 72;
+            }
+            case 72 -> {
+                if (name.equals("ProcessScreen")) {
+                    capture(game, "gui-" + MACHINES[sample]);
+                    step = ++sample < MACHINES.length ? 71 : 8;
+                }
             }
             case 8 -> {
                 run(

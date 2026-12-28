@@ -1,0 +1,377 @@
+type	id	zh	en	note
+guide	advanced_platinum_catalyst	用铂、氧化铝和炭粉制成。常规档可连续改质柴油 512 批，每批耗时 120 刻。失活后用热解炉和氢气再生。	Made with platinum, alumina and charcoal dust. At standard settings it upgrades 512 diesel batches at 120 ticks each. Regenerate it with hydrogen in the pyrolysis furnace.	
+guide	carbon_resistor	原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。	Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing.	
+guide	chip_packager	封装机可放在洁净室外。用聚乙烯和导电银浆封装裸片。改用银钯浆，每枚只需一份，封装用时缩短至 36 刻。	Place the packager outside the cleanroom. Bond each die with polyethylene and silver paste. One silver-palladium paste reduces bonding time to 36 ticks.	
+guide	clean_filter	将控制器置于厂房西北底角，向东、南、上三条棱用洁净室壁板标出外尺寸。长宽各 5 至 17 格，高 4 至 10 格。其余表面用壁板或玻璃封闭，在侧墙装铁门，屋顶内侧至少装一个层流过滤单元。可用计量阀、信号线和配电柜穿墙。过滤单元越多，净化越快。洁净度达到 60、80、95 后，每片分别产 2、3、4 枚裸片。单门开启会降低洁净度。沿出门方向隔一格再设一道铁门，封好通道两侧，轮流开门即可维持气闸。	Put the controller at the northwest floor corner. Run panel edges east, south and up. Outside dimensions are 5 to 17 blocks per side and 4 to 10 high. Seal with panels or glass. Install an iron door and at least one filter inside the roof perimeter. Cables, valves and switchboards can cross the wall. Add filters for faster cleaning. Purity 60, 80 and 95 yield two, three and four dies. For an airlock place another iron door two blocks outside, seal both sides and open one door at a time.	
+guide	clean_panel	将控制器置于厂房西北底角，向东、南、上三条棱用洁净室壁板标出外尺寸。长宽各 5 至 17 格，高 4 至 10 格。其余表面用壁板或玻璃封闭，在侧墙装铁门，屋顶内侧至少装一个层流过滤单元。可用计量阀、信号线和配电柜穿墙。过滤单元越多，净化越快。洁净度达到 60、80、95 后，每片分别产 2、3、4 枚裸片。单门开启会降低洁净度。沿出门方向隔一格再设一道铁门，封好通道两侧，轮流开门即可维持气闸。	Put the controller at the northwest floor corner. Run panel edges east, south and up. Outside dimensions are 5 to 17 blocks per side and 4 to 10 high. Seal with panels or glass. Install an iron door and at least one filter inside the roof perimeter. Cables, valves and switchboards can cross the wall. Add filters for faster cleaning. Purity 60, 80 and 95 yield two, three and four dies. For an airlock place another iron door two blocks outside, seal both sides and open one door at a time.	
+guide	cleanroom_controller	将控制器置于厂房西北底角，向东、南、上三条棱用洁净室壁板标出外尺寸。长宽各 5 至 17 格，高 4 至 10 格。其余表面用壁板或玻璃封闭，在侧墙装铁门，屋顶内侧至少装一个层流过滤单元。可用计量阀、信号线和配电柜穿墙。过滤单元越多，净化越快。洁净度达到 60、80、95 后，每片分别产 2、3、4 枚裸片。单门开启会降低洁净度。沿出门方向隔一格再设一道铁门，封好通道两侧，轮流开门即可维持气闸。	Put the controller at the northwest floor corner. Run panel edges east, south and up. Outside dimensions are 5 to 17 blocks per side and 4 to 10 high. Seal with panels or glass. Install an iron door and at least one filter inside the roof perimeter. Cables, valves and switchboards can cross the wall. Add filters for faster cleaning. Purity 60, 80 and 95 yield two, three and four dies. For an airlock place another iron door two blocks outside, seal both sides and open one door at a time.	
+guide	consumer_assembler	手机、手提电脑和显卡分别需要不同的芯片组合。安装经贸纪元后，可向已签约村庄的电子店供应订单商品。	Assemble phones, laptops and graphics cards with different chip sets. With Monetera, supply these goods to electronics stores in contracted villages.	
+guide	crystal_slicer	锌焙砂可伴生回收锗。另一条路线从二氧化硅粉制取高纯硅。提纯后的两种材料都可在此长晶切片，验证过的电路设计也在这里制成掩模。	Recover germanium from zinc calcine or refine silicon from silica dust. Grow and slice either crystal here. This machine also makes photomasks from validated designs.	
+guide	dedicated_processor	在电子工作台手焊专用处理器原型板。手持原型板右击正在工作的晶圆加工机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Dedicated Processor prototype. Use it on a running wafer processor, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	deep_drill	贴在主机任一面。每批消耗一份加重钻井泥浆和 92,160 FE，单路耗时 960 刻。富矿耗尽后整片矿区每千刻最多出一批。贫煤矿仍产 12 份净煤，直接燃烧共得 192,000 FE。铂族矿浆和贫矿浆需从出液口接入选矿线。	Attach beside the miner. Each run costs one weighted drilling mud and 92,160 FE over 960 ticks on one lane. Depleted fields share one run per 1,000 ticks. A lean coal field still yields 12 coal worth 192,000 FE when burned directly. Pipe platinum-group and lean pulps to processing.	
+guide	diode	晶片配铜板和蒸馏水即可开工，无需洁净室。改用电子级清洗液后，每片硅晶圆产六对器件，每片锗晶片产三对。	Supply a wafer, copper plate and distilled water. No cleanroom is needed. Cleaner yields six pairs from silicon or three from germanium.	
+guide	discrete_fabricator	晶片配铜板和蒸馏水即可开工，无需洁净室。改用电子级清洗液后，每片硅晶圆产六对器件，每片锗晶片产三对。	Supply a wafer, copper plate and distilled water. No cleanroom is needed. Cleaner yields six pairs from silicon or three from germanium.	
+guide	dispatch_card	单独手持一张卡，先右击车间控制器，再右击已手选配方的机器，将该工艺加入许可单。重复操作可移除。用空白卡右击受控机器可解除接管。先点需货方控制器，再点供货方控制器，可建立或取消供货关系。再次点击同一控制器可清空卡片。	Hold a single card. Use it on the workshop controller, then on a machine with a manually selected recipe to toggle permission. Use a blank card on a managed machine to release it. Select the receiving controller then the supplier to toggle a supply link. Select the same controller twice to clear the card.	
+guide	drawing_ge_control	在电子工作台焊好锗控制板，选择该配方并手持纸右击导出。右击另一台工作台、自动焊接机或智能装配机可导入。	Solder the Germanium Control design, select its recipe and use paper to copy it. Use the drawing on another bench, soldering machine or smart assembler.	
+guide	drawing_germanium	在电子工作台焊好锗高级电路，选择该配方并手持纸右击导出。右击另一台工作台、自动焊接机或智能装配机可导入。	Solder the Germanium Circuit design, select its recipe and use paper to copy it. Use the drawing on another bench, soldering machine or smart assembler.	
+guide	drawing_integrated	在电子工作台焊好集成主控板，选择该配方并手持纸右击导出。右击另一台工作台、自动焊接机或智能装配机可导入。	Solder the Integrated Controller design, select its recipe and use paper to copy it. Use the drawing on another bench, soldering machine or smart assembler.	
+guide	drawing_laminate	在电子工作台焊好树脂控制板，选择该配方并手持纸右击导出。右击另一台工作台、自动焊接机或智能装配机可导入。	Solder the Laminated Control design, select its recipe and use paper to copy it. Use the drawing on another bench, soldering machine or smart assembler.	
+guide	drawing_redstone	在电子工作台焊好红石高级电路，选择该配方并手持纸右击导出。右击另一台工作台、自动焊接机或智能装配机可导入。	Solder the Redstone Circuit design, select its recipe and use paper to copy it. Use the drawing on another bench, soldering machine or smart assembler.	
+guide	drawing_si_control	在电子工作台焊好硅控制板，选择该配方并手持纸右击导出。右击另一台工作台、自动焊接机或智能装配机可导入。	Solder the Silicon Control design, select its recipe and use paper to copy it. Use the drawing on another bench, soldering machine or smart assembler.	
+guide	drawing_silicon	在电子工作台焊好硅高级电路，选择该配方并手持纸右击导出。右击另一台工作台、自动焊接机或智能装配机可导入。	Solder the Silicon Circuit design, select its recipe and use paper to copy it. Use the drawing on another bench, soldering machine or smart assembler.	
+guide	electronic_cleaner	晶片配铜板和蒸馏水即可开工，无需洁净室。改用电子级清洗液后，每片硅晶圆产六对器件，每片锗晶片产三对。	Supply a wafer, copper plate and distilled water. No cleanroom is needed. Cleaner yields six pairs from silicon or three from germanium.	
+guide	electronic_workbench	原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。	Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing.	
+guide	excavation_unit	每个紧邻主机的单元增加一路采掘，含主机最多四路。提速按比例增加功率。调度卡在储能不足十万 FE 时只开一路，贫矿的开采限额由整座矿床共享。	Each adjacent unit adds one lane, up to four including the host. Power scales with speed. The dispatch card keeps one lane active below 100,000 FE. All lanes share the lean field quota.	
+guide	field_meter	选择相邻方向，读取设备电量、储液量或流量。接入本地控制器后，可用下限保护库存。低于设定值时暂缓下一批，恢复后自动启动。流量按相邻计量阀的实际读数统计。	Choose a neighboring side to monitor energy, liquid level or flow. A wired controller holds new batches below the selected minimum and resumes once it is met. Flow reads the adjacent metering valve's actual throughput.	
+guide	flotation_agent	肥皂、炭粉与硫粉配成八份浮选药剂。每桶铂族矿浆或镍铜贫矿浆消耗一份，四批尾矿合并再选时再补两份。	Soap, charcoal powder and sulfur make eight portions. Use one per bucket of platinum-group or lean nickel-copper pulp and two more to retreat four lots of tailings.	
+guide	gallium_tailings	集中处理十二份含镓碱浸渣，稳定回收一枚镓锭。	Reprocess twelve residues to recover one gallium ingot.	
+guide	germanium_transistor	晶片配铜板和蒸馏水即可开工，无需洁净室。改用电子级清洗液后，每片硅晶圆产六对器件，每片锗晶片产三对。	Supply a wafer, copper plate and distilled water. No cleanroom is needed. Cleaner yields six pairs from silicon or three from germanium.	
+guide	germanium_wafer	锌焙砂可伴生回收锗。另一条路线从二氧化硅粉制取高纯硅。提纯后的两种材料都可在此长晶切片，验证过的电路设计也在这里制成掩模。	Recover germanium from zinc calcine or refine silicon from silica dust. Grow and slice either crystal here. This machine also makes photomasks from validated designs.	
+guide	graphics_card	手机、手提电脑和显卡分别需要不同的芯片组合。安装经贸纪元后，可向已签约村庄的电子店供应订单商品。	Assemble phones, laptops and graphics cards with different chip sets. With Monetera, supply these goods to electronics stores in contracted villages.	
+guide	integrated_board	首批电源管理芯片可与晶体管控制板、树脂基板和焊锡丝装成主控板。用它升级 MFE 至 MFSU。	Solder the first power chip to a resin substrate with a transistor board. Use the controller to upgrade an MFE to an MFSU.	
+guide	laptop	手机、手提电脑和显卡分别需要不同的芯片组合。安装经贸纪元后，可向已签约村庄的电子店供应订单商品。	Assemble phones, laptops and graphics cards with different chip sets. With Monetera, supply these goods to electronics stores in contracted villages.	
+guide	lean_bauxite_pulp	贫矿碱浸直接出铝酸钠溶液。另存含镓浸渣，攒够十二份再提镓。	Leaching yields sodium aluminate solution directly. Collect twelve residues to recover gallium.	
+guide	lean_nickel_pulp	浸取后镍富液直接送去还原。铜、钴和铂族金属留在尾渣中，另取药剂集中回收。	Reduce the nickel-rich liquor directly. Reprocess the tailings separately for copper, cobalt and platinum-group metals.	
+guide	lean_nickel_tailings	浸出贫矿后集中处理四份尾渣，回收铜、钴和铂族残渣。	Collect four lots after leaching to reclaim copper, cobalt and platinum-group residue.	
+guide	lean_pgm_pulp	贫矿期每次深钻取得一桶低品位矿浆，浮选后还需集中再选。	Each deep run in a depleted field yields one bucket of lean pulp. Its flotation tailings need a second pass.	
+guide	lithographer	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	logic_chip	在电子工作台手焊逻辑原型板。手持原型板右击正在工作的分立器件制造机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Logic prototype. Use it on a running discrete fabricator, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	logic_design	在电子工作台手焊逻辑原型板。手持原型板右击正在工作的分立器件制造机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Logic prototype. Use it on a running discrete fabricator, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	logic_die	封装机可放在洁净室外。用聚乙烯和导电银浆封装裸片。改用银钯浆，每枚只需一份，封装用时缩短至 36 刻。	Place the packager outside the cleanroom. Bond each die with polyethylene and silver paste. One silver-palladium paste reduces bonding time to 36 ticks.	
+guide	logic_mask	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	logic_pattern	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	logic_prototype	在电子工作台手焊逻辑原型板。手持原型板右击正在工作的分立器件制造机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Logic prototype. Use it on a running discrete fabricator, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	mask_blank	锌焙砂可伴生回收锗。另一条路线从二氧化硅粉制取高纯硅。提纯后的两种材料都可在此长晶切片，验证过的电路设计也在这里制成掩模。	Recover germanium from zinc calcine or refine silicon from silica dust. Grow and slice either crystal here. This machine also makes photomasks from validated designs.	
+guide	memory_chip	在电子工作台手焊存储原型板。手持原型板右击正在工作的自动焊接机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Memory prototype. Use it on a running soldering machine, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	memory_design	在电子工作台手焊存储原型板。手持原型板右击正在工作的自动焊接机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Memory prototype. Use it on a running soldering machine, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	memory_die	封装机可放在洁净室外。用聚乙烯和导电银浆封装裸片。改用银钯浆，每枚只需一份，封装用时缩短至 36 刻。	Place the packager outside the cleanroom. Bond each die with polyethylene and silver paste. One silver-palladium paste reduces bonding time to 36 ticks.	
+guide	memory_mask	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	memory_pattern	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	memory_prototype	在电子工作台手焊存储原型板。手持原型板右击正在工作的自动焊接机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Memory prototype. Use it on a running soldering machine, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	metering_valve	独立使用时把进液按设定流量泵入出口，红石信号可关阀。贴在受控机器旁并接入信号线后，阀门只送本批缺少的液体。将出口接到回流管，换产时先退回不再使用的余液，出口未清空就等待。	A standalone valve pumps inlet fluid to its outlet at a set rate. Redstone closes it. Wire it to the controller and place it against the managed machine to supply only the missing dose. Pipe the valve outlet to a return tank. Recipe changes wait for leftover fluids to drain.	
+guide	mine_dispatch_card	用钴氧化物样品可优先找镍铜硫化矿。可选有信号暂停、有信号启动、忽略信号或木桶控制。木桶控制时，机顶木桶前四格只放一张调度卡。按从零计数，0、1、2 格依次选择三个样品，3 格待机。手动移卡或用计算纪元脚本移卡均可，例如 devices.barrel_1.move(3, 0, 1)。红石仍可急停。	A cobalt oxide sample requests nickel-copper sulfide. Select stop high, run high, ignore signal or barrel control. In barrel mode put one Dispatch Card in the first four slots of a barrel on top. Slots 0, 1 and 2 select samples in order. Slot 3 holds the mine. Move the card by hand or with Computera, e.g. devices.barrel_1.move(3, 0, 1). Redstone can still stop work.	
+guide	mine_logic_card	插入上排中槽。下排左、中和上排右槽依次放三种目标样品，留空则采全部。下排右槽始终保留同类矿石。样品不会消耗，粗矿、对应矿石和部分精炼成品均可作样品。	Insert in the upper middle slot. Set targets in order at lower left, lower middle and upper right. Leave all three empty for all ores. The lower right sample always protects its ore family. Samples are retained. Raw ores and selected refined products also work.	
+guide	mine_probe	在主世界手持使用，查看所在 128×128 格矿区的主矿物、每批产量与剩余富矿。右击智能采矿机，将机位的岩芯报告登记在本机，再装深钻机头并切到深钻。拆机、重装和重新加载都不会恢复矿床储量。	Use in the Overworld to read the resource, batch yield and remaining rich reserve in this 128 by 128 sector. Use on the miner to register its core. Fit the deep head and switch to deep mode. Moving or reloading the machine cannot reset reserves.	
+guide	mine_supply_card	继承筛选功能，低于库存下限时开始补货，补到上限后换下一项。可选 8 到 32、16 到 64 或 32 到 128。机顶箱子、木桶或漏斗存目标成品，下方存待处理矿石。机内与下方的原矿达到上限也会停采，避免精炼线堵塞。	Keeps ore selection and restocks below the low mark until the high mark is reached. Select 8 to 32, 16 to 64 or 32 to 128. Use a chest, barrel or hopper above for finished stock and below for pending ore. Ore inside the miner and below it also has a high limit.	
+guide	mobile_phone	手机、手提电脑和显卡分别需要不同的芯片组合。安装经贸纪元后，可向已签约村庄的电子店供应订单商品。	Assemble phones, laptops and graphics cards with different chip sets. With Monetera, supply these goods to electronics stores in contracted villages.	
+guide	palladium_charge	将含钯炉料与熔融助熔剂送入熔融电解池，出锭后回收剩余助熔剂。	Feed the palladium charge and molten flux into the molten salt electrolyzer. Collect the ingot and remaining flux.	
+guide	palladium_ingot	钯炉料电解成锭，加入导电银浆制成封装用银钯浆。	Refine the charge to an ingot and blend it with conductive silver paste for chip packaging.	
+guide	palladium_iridium_liquor	先行分离一种金属后，钯、铱仍留在母液中。每 600 mB 母液配 180 mB 氢气分离出两种炉料。	The remaining liquor contains palladium and iridium. Use 180 mB of hydrogen per 600 mB to separate the two charges.	
+guide	paper_capacitor	原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。	Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing.	
+guide	pending_board	两种红石摆法和固态 UU 配方都需要最后焊接。液态 UU 物质仍可按已有图样复制普通和高级电路板。	Both redstone layouts and the solid UU recipe require soldering. Existing templates still allow liquid UU replication of basic and advanced circuits.	
+guide	pgm_concentrate	富矿浮选直接取得，贫矿要先攒四份尾矿再选。按订单优先分离铂、钯或铱，暂存含另两种金属的母液。第二步处理母液，三种炉料各得一份。铱炉料送入熔融电解池制铱碎片。	Float rich ore directly or retreat four lean tailings. Separate platinum, palladium or iridium first and save the other two in liquor. Finishing the liquor gives exactly one charge of each metal overall. Electrolyze the iridium charge into a shard.	
+guide	pgm_pulp	富矿期每次深钻取得一桶铂族矿浆。送入催化反应池，加入浮选药剂得到混合精矿。	A rich field yields one bucket of platinum-group pulp per deep run. Add flotation reagent in a catalytic pool for mixed concentrate.	
+guide	pgm_tailings	每四批铂族尾矿加浮选药剂与工业溶剂再选，回收一份混合精矿。	Reprocess four lots of tailings with flotation reagent and industrial solvent for a mixed concentrate.	
+guide	photoresist	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	plant_blueprint	依次右击长方体对角的两台化工设备，登记最多 8×8×8 格内的 192 个设备、结构块、信号线、机电管道与绝缘线缆。手持使用查材料，在新址放好同型首台设备，带齐背包材料，右击施工，每格耗 400 FE。配方与工况可复用，需另接水电和供货关系。潜行对空使用两次清空图纸。	Use on two Chemiera machines at opposite corners to record up to 192 machines, structural blocks, signal lines, Machinera pipes and insulated cables within 8 by 8 by 8. Use in air for the bill. Place a matching first machine elsewhere and use the plan on it with materials in your inventory. Each new block costs 400 FE. Recipes and settings transfer. Reconnect utilities and supply links. Sneak-use in air twice to clear.	
+guide	platinum_charge	将含铂炉料与熔融助熔剂送入熔融电解池，出锭后回收剩余助熔剂。	Feed the platinum charge and molten flux into the molten salt electrolyzer. Collect the ingot and remaining flux.	
+guide	platinum_ingot	混合精矿先提铂或处理含铂母液都能获得炉料，电解后制成铂催化剂。	Obtain a charge from mixed concentrate or a platinum-bearing liquor. Use the refined metal in fuel catalysts.	
+guide	platinum_iridium_liquor	先行分离一种金属后，铂、铱仍留在母液中。每 600 mB 母液配 180 mB 氢气分离出两种炉料。	The remaining liquor contains platinum and iridium. Use 180 mB of hydrogen per 600 mB to separate the two charges.	
+guide	platinum_palladium_liquor	先行分离一种金属后，铂、钯仍留在母液中。每 600 mB 母液配 180 mB 氢气分离出两种炉料。	The remaining liquor contains platinum and palladium. Use 180 mB of hydrogen per 600 mB to separate the two charges.	
+guide	power_cabinet	上下两面接入电源，东西南北四面各接一条支路。逐路设定优先级和功率上限，总输出上限为 4096 FE/t。接入信号线后，控制器可按储电量、订单和公共负荷切换优先支路。各路上限始终有效。	Supply power from above or below. Connect four horizontal branches and set each priority and cap. Total output is limited to 4096 FE/t. A wired controller can prioritize a branch based on stored energy, production orders or public demand. Caps always apply.	
+guide	power_chip	在电子工作台手焊电源管理原型板。手持原型板右击正在工作的长晶切片机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Power Management prototype. Use it on a running crystal slicer, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	power_design	在电子工作台手焊电源管理原型板。手持原型板右击正在工作的长晶切片机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Power Management prototype. Use it on a running crystal slicer, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	power_die	封装机可放在洁净室外。用聚乙烯和导电银浆封装裸片。改用银钯浆，每枚只需一份，封装用时缩短至 36 刻。	Place the packager outside the cleanroom. Bond each die with polyethylene and silver paste. One silver-palladium paste reduces bonding time to 36 ticks.	
+guide	power_mask	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	power_pattern	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	power_prototype	在电子工作台手焊电源管理原型板。手持原型板右击正在工作的长晶切片机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Power Management prototype. Use it on a running crystal slicer, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	powered_plate	电源管理芯片控制高级合金板供电，用于制作量子护甲。	A power management chip regulates this alloy plate for a quantum bodyarmor.	
+guide	processor_design	在电子工作台手焊专用处理器原型板。手持原型板右击正在工作的晶圆加工机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Dedicated Processor prototype. Use it on a running wafer processor, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	processor_die	封装机可放在洁净室外。用聚乙烯和导电银浆封装裸片。改用银钯浆，每枚只需一份，封装用时缩短至 36 刻。	Place the packager outside the cleanroom. Bond each die with polyethylene and silver paste. One silver-palladium paste reduces bonding time to 36 ticks.	
+guide	processor_mask	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	processor_pattern	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	processor_prototype	在电子工作台手焊专用处理器原型板。手持原型板右击正在工作的晶圆加工机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Dedicated Processor prototype. Use it on a running wafer processor, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	pure_germanium	锌焙砂可伴生回收锗。另一条路线从二氧化硅粉制取高纯硅。提纯后的两种材料都可在此长晶切片，验证过的电路设计也在这里制成掩模。	Recover germanium from zinc calcine or refine silicon from silica dust. Grow and slice either crystal here. This machine also makes photomasks from validated designs.	
+guide	pure_silicon	锌焙砂可伴生回收锗。另一条路线从二氧化硅粉制取高纯硅。提纯后的两种材料都可在此长晶切片，验证过的电路设计也在这里制成掩模。	Recover germanium from zinc calcine or refine silicon from silica dust. Grow and slice either crystal here. This machine also makes photomasks from validated designs.	
+guide	replication_module	在加固石材上安装逻辑芯片与存储芯片。每台复制机使用两块运算模块。	Mount logic and memory chips on reinforced stone. Each replicator uses two modules.	
+guide	resin_board	用酚醛层材、蚀刻板和铜板制作。集成电路必须使用树脂基板，分立元件也能用它批量装配控制板。	Combine phenolic layup, etched board and copper plate. This substrate is required for integrated boards and improves the yield of transistor control boards.	
+guide	service_station	输入电力和水，选择工业、灌溉或公共服务。工业供水能加快相邻化工设备，灌溉能促进附近作物生长。与经贸纪元合作枢纽相邻时，合同按实际交付的水电结算。每刻最多交付 512 FE 和 20 mB，库存不足时基础服务不受影响。	Supply power and water. Industrial service speeds adjacent chemical machines and irrigation helps nearby crops. Place the station beside a Monetera cooperation hub to deliver contracted utilities. Only accepted supplies are billed, up to 512 FE and 20 mB per tick. Basic services remain available during shortages.	
+guide	signal_chip	在电子工作台手焊信号处理原型板。手持原型板右击正在工作的过滤机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Signal Processing prototype. Use it on a running filter, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	signal_design	在电子工作台手焊信号处理原型板。手持原型板右击正在工作的过滤机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Signal Processing prototype. Use it on a running filter, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	signal_die	封装机可放在洁净室外。用聚乙烯和导电银浆封装裸片。改用银钯浆，每枚只需一份，封装用时缩短至 36 刻。	Place the packager outside the cleanroom. Bond each die with polyethylene and silver paste. One silver-palladium paste reduces bonding time to 36 ticks.	
+guide	signal_mask	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	signal_pattern	将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。	Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input.	
+guide	signal_prototype	在电子工作台手焊信号处理原型板。手持原型板右击正在工作的过滤机，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。	Hand-solder the Signal Processing prototype. Use it on a running filter, then load the validated design and a mask blank into the crystal slicer. The design is reusable.	
+guide	signal_wire	把控制器、加工设备与现场仪表接到同一段连续的信号线上。控制器最多巡检 128 段线，不会主动加载区块。断线后设备完成在制品再等待，配电柜恢复本地顺序。	Connect the controller, machine and instruments with a continuous line of up to 128 cable blocks. The controller never loads chunks. A disconnected machine finishes its current batch, then waits. Switchboards revert to local priority.	
+guide	silicon_wafer	锌焙砂可伴生回收锗。另一条路线从二氧化硅粉制取高纯硅。提纯后的两种材料都可在此长晶切片，验证过的电路设计也在这里制成掩模。	Recover germanium from zinc calcine or refine silicon from silica dust. Grow and slice either crystal here. This machine also makes photomasks from validated designs.	
+guide	silver_palladium_paste	将钯与导电银浆混合，可加快合格裸片的封装。芯片产量仍由晶圆工序决定。	Blend palladium into conductive silver paste for faster packaging. Wafer processing still determines how many dies qualify.	
+guide	smart_assembler	依次导入多张图纸，车间控制器可在允许的款式中换产。使用调度卡时先手选配方。	Import multiple drawings. Select a recipe before registering it on a dispatch card. The controller may switch between permitted recipes.	
+guide	smart_miner	放在矿区上方，接通电源并打开面板登记操作员。平时勘探所在区块，按矿图开采下方的真实矿石。作业前复核矿位、权限和出料空间。操作员离开维度时暂停实矿开采，未加载的区块留待补扫。手持岩芯分析仪右击可重新登记。深钻模式只需要加载矿场。	Place above the ore and open the powered miner to register its operator. It surveys blocks below it in its chunk and checks each ore, permission and output before digging. It revisits unloaded chunks. Local mining pauses when the operator leaves the dimension. Use the core analyzer to reassign the operator. A loaded deep mine can continue unattended.	
+guide	solder	原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。	Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing.	
+guide	soldering_iron	原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。	Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing.	
+guide	soldering_machine	用锗或硅晶体管制成控制板。持图纸右击焊接机，机器连续消耗元件与焊锡。换图纸时只保留新款式。	Build a controller with either germanium or silicon transistors. Use a drawing on the machine to run that board continuously. A new drawing replaces the old one.	
+guide	survey_array	贴在智能采矿机任一面，将勘探范围扩到本区块和四周八个区块，共 48×48 格。扩建时保留已探明的矿位，换矿物样品也无需重扫。	Attach to any face of the smart miner to survey the surrounding eight chunks as well, covering 48 by 48 blocks. Expansion and sample changes preserve the survey map.	
+guide	transistor	晶片配铜板和蒸馏水即可开工，无需洁净室。改用电子级清洗液后，每片硅晶圆产六对器件，每片锗晶片产三对。	Supply a wafer, copper plate and distilled water. No cleanroom is needed. Cleaner yields six pairs from silicon or three from germanium.	
+guide	transistor_board	原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。	Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing.	
+guide	trial_log	用 900 mB 植物油试排三批生产。制皂两批、乙醇法制油一批，再蒸馏全部甘油溶液。用肥皂制成钻井泥浆，用甘油和银粉制导电银浆。若车队要更多柴油，改为两批制油、一批制皂。	Plan three batches from 900 mB of vegetable oil. Run two soap batches and one ethanol biodiesel batch, then distill all the glycerol solution. Convert soap to mud and use glycerol with silver dust for paste. Reverse the split to supply more biodiesel.	
+guide	trial_station	把试生产记录册与一组实物送入试验台。每组都要 16 份导电银浆，另交 32 份钻井泥浆和 360 mB 生物柴油，或 16 份泥浆和 720 mB 生物柴油。验收后全部样品可继续供给下游，记录册制成工程图。	Submit a trial log and 16 conductive paste with either 32 drilling mud and 360 mB of biodiesel or 16 mud and 720 mB. The station returns all samples for downstream use and converts the log into a workshop blueprint.	
+guide	wafer_processor	供给图形晶圆、电子级清洗液和三氯化铁蚀刻液。开工时锁定本批合格裸片数。净化不足时生产暂停，恢复后接着加工。废蚀刻液可回收铜。	Feed a patterned wafer, cleaner and ferric etchant. The machine reserves its advertised die count at startup and pauses if purity drops. Recover copper from spent etchant.	
+guide	wireless_terminal	需货和供货两端各接一台通信终端，使用调度卡指定上游。终端只传订单，货物仍通过管线或运输设备交付。远处车间须保持加载。各厂自行供电并选择允许的工艺。	Wire one terminal to each controller and link the receiver to its supplier with a dispatch card. Radio carries orders only. Use physical logistics to deliver goods. Keep distant workshops loaded. Each workshop controls its own power and recipes.	
+guide	workshop_controller	每台控制器管理一台生产设备。用信号线连接设备，给仪表、阀门和配电柜分别刷调度卡，登记同一产品的配方。设置订单数量后下单，可按交期、耗材或耗电选择整批组合。追加订单会累加，换方只发生在批次之间。已下单的原料要等实物到货，丢失货物时可手动清除在途记录。	One controller schedules one production machine. Wire and bind each meter, valve and switchboard with a card. Register alternative recipes for the same product with a dispatch card. Set an amount and submit the order. Choose delivery speed, material savings or energy savings. Orders add up and changes wait for the current batch. Clear outstanding deliveries manually if cargo is lost.	
+process	assemble_graphics_card	显卡总装	Graphics card assembly	Install packaged chips in the finished product for village electronics orders.
+process	assemble_laptop	手提电脑总装	Laptop assembly	Install packaged chips in the finished product for village electronics orders.
+process	assemble_mobile_phone	手机总装	Mobile phone assembly	Install packaged chips in the finished product for village electronics orders.
+process	devices_germanium	锗器件制造	germanium devices	Dope and bond devices in a sealed chamber. Cleaner yields 50% more devices.
+process	devices_germanium_clean	锗器件精制	Precision germanium devices	Dope and bond devices in a sealed chamber. Cleaner yields 50% more devices.
+process	devices_silicon	硅器件制造	silicon devices	Dope and bond devices in a sealed chamber. Cleaner yields 50% more devices.
+process	devices_silicon_clean	硅器件精制	Precision silicon devices	Dope and bond devices in a sealed chamber. Cleaner yields 50% more devices.
+process	dice_logic	逻辑晶圆加工	Logic wafer processing	Check the projected die count before starting. A loss of cleanliness pauses this batch until recovery.
+process	dice_memory	存储晶圆加工	Memory wafer processing	Check the projected die count before starting. A loss of cleanliness pauses this batch until recovery.
+process	dice_power	电源管理晶圆加工	Power Management wafer processing	Check the projected die count before starting. A loss of cleanliness pauses this batch until recovery.
+process	dice_processor	专用处理器晶圆加工	Dedicated Processor wafer processing	Check the projected die count before starting. A loss of cleanliness pauses this batch until recovery.
+process	dice_signal	信号处理晶圆加工	Signal Processing wafer processing	Check the projected die count before starting. A loss of cleanliness pauses this batch until recovery.
+process	electronic_workbench_ge_control	手焊锗控制板	Hand solder Germanium Control	Load the parts and use the iron on each joint. Use paper to copy the saved drawing.
+process	electronic_workbench_germanium	手焊锗高级电路	Hand solder Germanium Circuit	Load the parts and use the iron on each joint. Use paper to copy the saved drawing.
+process	electronic_workbench_integrated	手焊集成主控板	Hand solder Integrated Controller	Load the parts and use the iron on each joint. Use paper to copy the saved drawing.
+process	electronic_workbench_laminate	手焊树脂控制板	Hand solder Laminated Control	Load the parts and use the iron on each joint. Use paper to copy the saved drawing.
+process	electronic_workbench_redstone	手焊红石高级电路	Hand solder Redstone Circuit	Load the parts and use the iron on each joint. Use paper to copy the saved drawing.
+process	electronic_workbench_si_control	手焊硅控制板	Hand solder Silicon Control	Load the parts and use the iron on each joint. Use paper to copy the saved drawing.
+process	electronic_workbench_silicon	手焊硅高级电路	Hand solder Silicon Circuit	Load the parts and use the iron on each joint. Use paper to copy the saved drawing.
+process	expose_logic	逻辑光刻	Logic exposure	Coat, expose and develop in the cleanroom. Recover the mask.
+process	expose_memory	存储光刻	Memory exposure	Coat, expose and develop in the cleanroom. Recover the mask.
+process	expose_power	电源管理光刻	Power Management exposure	Coat, expose and develop in the cleanroom. Recover the mask.
+process	expose_processor	专用处理器光刻	Dedicated Processor exposure	Coat, expose and develop in the cleanroom. Recover the mask.
+process	expose_signal	信号处理光刻	Signal Processing exposure	Coat, expose and develop in the cleanroom. Recover the mask.
+process	gallium_retreatment	含镓浸渣富集	Gallium residue recovery	Extraction and refining recover one gallium ingot from twelve lots of residue.
+process	grow_germanium	锗单晶切片	Germanium crystal slicing	Grow a single crystal and rinse the sliced wafers.
+process	grow_silicon	硅单晶切片	Silicon crystal slicing	Grow a single crystal and rinse the sliced wafers.
+process	lean_bauxite_leaching	铝土贫矿浸取	Lean bauxite leaching	The alkaline leach feeds sodium aluminate straight to cooling. Only the residue supplies gallium.
+process	lean_nickel_leaching	镍铜贫矿浸取	Lean nickel leaching	Only nickel enters the main liquor. Copper, cobalt and platinum-group minerals remain in the tailings.
+process	lean_nickel_recovery	镍矿尾渣再选	Nickel tailings recovery	Four lots supply copper ingots, cobalt precipitate and platinum-group residue for existing refineries.
+process	lean_pgm_flotation	铂族贫矿浮选	Lean platinum-group flotation	The useful minerals remain in fine tailings. Collect four batches before reprocessing.
+process	mask_logic	逻辑制版	Logic mask making	The design can be reused to make additional masks.
+process	mask_memory	存储制版	Memory mask making	The design can be reused to make additional masks.
+process	mask_power	电源管理制版	Power Management mask making	The design can be reused to make additional masks.
+process	mask_processor	专用处理器制版	Dedicated Processor mask making	The design can be reused to make additional masks.
+process	mask_signal	信号处理制版	Signal Processing mask making	The design can be reused to make additional masks.
+process	mix_resist	配制光刻胶	Photoresist preparation	Dissolve phenolic resin to form a coating for silicon wafers.
+process	package_logic	逻辑封装	Logic packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_logic_fast	逻辑银钯封装	Logic fast packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_memory	存储封装	Memory packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_memory_fast	存储银钯封装	Memory fast packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_power	电源管理封装	Power Management packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_power_fast	电源管理银钯封装	Power Management fast packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_processor	专用处理器封装	Dedicated Processor packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_processor_fast	专用处理器银钯封装	Dedicated Processor fast packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_signal	信号处理封装	Signal Processing packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	package_signal_fast	信号处理银钯封装	Signal Processing fast packaging	Package dies outside the cleanroom. Silver-palladium paste speeds up bonding.
+process	palladium_refining	钯精炼	Palladium refining	Refine a charge into one palladium ingot and reclaim 400 mB of molten flux.
+process	pgm_first_iridium	优先提铱	Recover iridium first	Leaching and separation deliver the iridium charge first. Store the other two metals in the liquor.
+process	pgm_first_palladium	优先提钯	Recover palladium first	Leaching and separation deliver the palladium charge first. Store the other two metals in the liquor.
+process	pgm_first_platinum	优先提铂	Recover platinum first	Leaching and separation deliver the platinum charge first. Store the other two metals in the liquor.
+process	pgm_flotation	铂族矿浆浮选	Platinum-group flotation	The reagent lets bubbles lift mineral grains carrying platinum, palladium and iridium.
+process	pgm_retreatment	铂族尾矿再选	Platinum-group tailings recovery	Reprocessing four lots yields one mixed concentrate. The spent residue has no more recoverable metals.
+process	platinum_refining	铂精炼	Platinum refining	Refine a charge into one platinum ingot and reclaim 400 mB of molten flux.
+process	platinum_regeneration	铂催化剂再生	Platinum catalyst regeneration	Hydrogen reduces surface oxides and restores catalytic activity.
+process	premium_platinum	铂催化柴油改质	Platinum-catalyzed diesel upgrading	At normal settings the catalyst lasts 512 batches. It shortens the run without altering fuel yield.
+process	prototype_logic	试制逻辑原型板	Logic prototype	After soldering, use the prototype on a running discrete fabricator to validate it.
+process	prototype_memory	试制存储原型板	Memory prototype	After soldering, use the prototype on a running soldering machine to validate it.
+process	prototype_power	试制电源管理原型板	Power Management prototype	After soldering, use the prototype on a running crystal slicer to validate it.
+process	prototype_processor	试制专用处理器原型板	Dedicated Processor prototype	After soldering, use the prototype on a running wafer processor to validate it.
+process	prototype_signal	试制信号处理原型板	Signal Processing prototype	After soldering, use the prototype on a running filter to validate it.
+process	purify_cleaner	精滤电子级清洗液	Electronic cleaner filtration	Adsorb impurities before fine filtration to increase discrete device yield.
+process	recover_germanium	锌焙砂伴生锗回收	Germanium from zinc calcine	Separate and refine trace germanium while leaching zinc. Filter the remaining zinc liquor.
+process	smart_assembler_ge_control	智能装配锗控制板	Assemble Germanium Control	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	smart_assembler_germanium	智能装配锗高级电路	Assemble Germanium Circuit	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	smart_assembler_integrated	智能装配集成主控板	Assemble Integrated Controller	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	smart_assembler_laminate	智能装配树脂控制板	Assemble Laminated Control	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	smart_assembler_redstone	智能装配红石高级电路	Assemble Redstone Circuit	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	smart_assembler_si_control	智能装配硅控制板	Assemble Silicon Control	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	smart_assembler_silicon	智能装配硅高级电路	Assemble Silicon Circuit	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	soldering_machine_ge_control	自动焊接锗控制板	Solder Germanium Control	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	soldering_machine_germanium	自动焊接锗高级电路	Solder Germanium Circuit	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	soldering_machine_integrated	自动焊接集成主控板	Solder Integrated Controller	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	soldering_machine_laminate	自动焊接树脂控制板	Solder Laminated Control	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	soldering_machine_redstone	自动焊接红石高级电路	Solder Redstone Circuit	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	soldering_machine_si_control	自动焊接硅控制板	Solder Silicon Control	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	soldering_machine_silicon	自动焊接硅高级电路	Solder Silicon Circuit	Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.
+process	split_palladium_iridium	钯铱母液分离	Separate palladium and iridium	Finish the liquor by separating the remaining palladium and iridium charges.
+process	split_platinum_iridium	铂铱母液分离	Separate platinum and iridium	Finish the liquor by separating the remaining platinum and iridium charges.
+process	split_platinum_palladium	铂钯母液分离	Separate platinum and palladium	Finish the liquor by separating the remaining platinum and palladium charges.
+process	trial_balance_1	油料联产验收（360 mB）	Oil line acceptance (360 mB)	Verify 32 mud, 16 paste and 360 mB of biodiesel. Return the samples and turn the log into a reusable blueprint.
+process	trial_balance_2	油料联产验收（720 mB）	Oil line acceptance (720 mB)	Verify 16 mud, 16 paste and 720 mB of biodiesel. Return the samples and turn the log into a reusable blueprint.
+process	water_gas_quick	水煤气快速调质	Rapid Water Gas Conditioning	Quick purification and blending yield 600 mB of synthesis gas from a bucket of water gas in 120 ticks.
+process	water_gas_recovery	水煤气高回收率调质	High-Recovery Water Gas Conditioning	Longer separation recovers 800 mB per bucket in 200 ticks. The still waits for 800 mB of free outlet capacity.
+process	zone_silicon	硅还原与区熔	Silicon reduction and refining	Reduce silica with carbon and refine the silicon by zone melting.
+text	gui.chera.dispatch.batches	批次	Lots	
+text	gui.chera.dispatch.branch	%s侧支路	%s branch	
+text	gui.chera.dispatch.busy	本批结束后再调整供货关系	Wait for this batch to finish.	
+text	gui.chera.dispatch.cancel	撤销余单	Cancel rest	
+text	gui.chera.dispatch.choose	请先在机器上手选配方	Choose a machine recipe first.	
+text	gui.chera.dispatch.clear_way	清除在途	Clear transit	
+text	gui.chera.dispatch.cleared	已清空调度卡	Card cleared.	
+text	gui.chera.dispatch.controller_help	先用调度卡选控制器，再选机器上的工艺或上游控制器	Use a card on this controller, then a programmed machine or supplier.	
+text	gui.chera.dispatch.cycle	供货路径循环、过长或上游未加载	Cyclic, too long or unloaded supply route.	
+text	gui.chera.dispatch.due	待产	Due	
+text	gui.chera.dispatch.en_route	待收	Ordered	
+text	gui.chera.dispatch.field	现场设备已登记，请接通信号线	Device registered. Connect its signal cable.	
+text	gui.chera.dispatch.field_meter_help	接入控制器后，读数低于下限时不再开新批次	A linked controller pauses new batches below the minimum.	
+text	gui.chera.dispatch.field_meter_hint	选择仪表读取的相邻方向	Select an adjacent side to monitor.	
+text	gui.chera.dispatch.first	已记录控制器。右击设备登记工艺，或右击供货方控制器	Controller selected. Use the card on a machine or a supplier.	
+text	gui.chera.dispatch.invalid	控制器不可用。请检查区块和调度卡，再重新选择	Controller unavailable. Check that both sites are loaded and reselect.	
+text	gui.chera.dispatch.limit	每台控制器最多登记八种工艺和八家供货方	A controller supports up to eight recipes and eight suppliers.	
+text	gui.chera.dispatch.linked	已指定供货方。两厂都要接入通信终端，原料走实物运输	Supplier assigned. Wire radio terminals at both sites and transport goods physically.	
+text	gui.chera.dispatch.local	按本地顺序配电	Local priority	
+text	gui.chera.dispatch.managed	等待车间指令	Awaiting orders	
+text	gui.chera.dispatch.manual	电子工作台须手焊，请改用自动焊接机或智能装配机	Solder this bench manually. Automate a soldering machine or smart assembler.	
+text	gui.chera.dispatch.meter_0	电量	Charge	
+text	gui.chera.dispatch.meter_1	液位	Fluid level	
+text	gui.chera.dispatch.meter_2	流量	Flow	
+text	gui.chera.dispatch.meter_reading	储量或流量占比 %s	Measured level or flow %s	
+text	gui.chera.dispatch.metering_valve_help	贴在工艺设备旁，用调度卡登记，出口接回流管	Place against the machine, bind by card and pipe the outlet back.	
+text	gui.chera.dispatch.metering_valve_hint	左进液，右回流。红石信号关阀	Inlet left, return right. Redstone closes the valve.	
+text	gui.chera.dispatch.minimum	下限 %s	Minimum %s	
+text	gui.chera.dispatch.next	下批 %s    计划剩余 %s 批	Next %s    Planned batches %s	
+text	gui.chera.dispatch.occupied	已绑定其他设备或同种物料已有供货方	Another binding or a supplier for this product already exists.	
+text	gui.chera.dispatch.offline	离线	offline	
+text	gui.chera.dispatch.online	在线	online	
+text	gui.chera.dispatch.override	控制器优先保障%s侧	Controller prioritizes %s	
+text	gui.chera.dispatch.paused_help	货物丢失才清除在途。解除绑定会清空工艺和订单	Clear transit only for lost cargo. Resetting also clears recipes and orders.	
+text	gui.chera.dispatch.permissions	点击查看下一条许可工艺。在机器上选方，再刷一次调度卡即可移除	Click to cycle allowed recipes. Select one on the machine and bind again to remove it.	
+text	gui.chera.dispatch.policy_0	交期优先	Fastest	
+text	gui.chera.dispatch.policy_1	节省原料	Save inputs	
+text	gui.chera.dispatch.policy_2	节省电力	Save power	
+text	gui.chera.dispatch.power_cabinet_help	先选支路，再设置优先级和上限。自动规则需调度卡和信号线	Select a branch, rank and cap. Automation needs a card and cable.	
+text	gui.chera.dispatch.power_cabinet_hint	顶底受电，水平支路送电。优先级 1 最高	Vertical input, horizontal output. Priority 1 is highest.	
+text	gui.chera.dispatch.priority	优先%s侧	Favor %s	
+text	gui.chera.dispatch.queue	本次订购 %s    尚需生产 %s	Order %s    Still required %s	
+text	gui.chera.dispatch.rank	优先级 %s	Priority %s	
+text	gui.chera.dispatch.registered	已允许这条工艺，接通信号线后即可下单	Recipe authorized. Connect signal cable and place an order.	
+text	gui.chera.dispatch.release	退到出口	Drain to outlet	
+text	gui.chera.dispatch.released	设备已恢复独立运行	The machine is now independent.	
+text	gui.chera.dispatch.removed	已移除这条工艺许可	Recipe permission removed.	
+text	gui.chera.dispatch.reserve	留用 %s mB	Keep %s mB	
+text	gui.chera.dispatch.reset	解除绑定	Reset links	
+text	gui.chera.dispatch.reset_hint	最后一条工艺需在控制器暂停后解除	Pause the controller and reset it to remove the last recipe.	
+text	gui.chera.dispatch.routing	许可工艺 %s    供货方 %s    无线%s	Recipes %s    Suppliers %s    Radio %s	
+text	gui.chera.dispatch.service_0	综合服务	Combined	
+text	gui.chera.dispatch.service_1	工业供水	Industry	
+text	gui.chera.dispatch.service_2	农业灌溉	Irrigation	
+text	gui.chera.dispatch.service_3	公共合同	Contracts	
+text	gui.chera.dispatch.service_station_help	贴着合作枢纽交付水电。灌溉服务覆盖同层 9×9 区域	Supply adjacent hubs. Irrigation covers a 9×9 area at station height.	
+text	gui.chera.dispatch.service_station_hint	左侧供水。工业用水加快相邻机器运转	Supply water on the left to speed adjacent machines.	
+text	gui.chera.dispatch.side_0	北	North	
+text	gui.chera.dispatch.side_1	东	East	
+text	gui.chera.dispatch.side_2	南	South	
+text	gui.chera.dispatch.side_3	西	West	
+text	gui.chera.dispatch.side_4	上	Up	
+text	gui.chera.dispatch.side_5	下	Down	
+text	gui.chera.dispatch.single	请单独手持一张调度卡	Hold a single dispatch card	
+text	gui.chera.dispatch.sources	上游	Sources	
+text	gui.chera.dispatch.state	状态	State	
+text	gui.chera.dispatch.state_0	就绪	Ready	
+text	gui.chera.dispatch.state_1	等待接入	No target	
+text	gui.chera.dispatch.state_10	检查许可或升级	Check permits or upgrades	
+text	gui.chera.dispatch.state_11	已暂停	Paused	
+text	gui.chera.dispatch.state_12	等待洁净室净化	Waiting for clean air	
+text	gui.chera.dispatch.state_2	信号中断	Signal lost	
+text	gui.chera.dispatch.state_3	供电不足	Low power	
+text	gui.chera.dispatch.state_4	库存保护	On hold	
+text	gui.chera.dispatch.state_5	等待余液回流	Drain return	
+text	gui.chera.dispatch.state_6	等待设备或原料	Awaiting inputs	
+text	gui.chera.dispatch.state_7	生产中	Running	
+text	gui.chera.dispatch.state_8	出口已满	Output full	
+text	gui.chera.dispatch.state_9	等待上游	Supplier unavailable	
+text	gui.chera.dispatch.submit	下单 · 先扣可用库存	Order after deducting stock	
+text	gui.chera.dispatch.supply	上刻输出 %s / 4096 FE	Last tick %s / 4096 FE	
+text	gui.chera.dispatch.switch_0	本地顺序	Manual priority	
+text	gui.chera.dispatch.switch_1	有生产订单时	Production demand	
+text	gui.chera.dispatch.switch_2	电量或库存偏低时	Low charge or stock	
+text	gui.chera.dispatch.switch_3	公共设施有负荷时	Utility demand	
+text	gui.chera.dispatch.throughput	上秒实际流量	Flow last second	
+text	gui.chera.dispatch.unlinked	已解除供货关系	Supply link removed.	
+text	gui.chera.dispatch.use_controller	先用调度卡右击本地控制器	Select the local controller first.	
+text	gui.chera.dispatch.wrong_product	所选工艺不供应指定产品，或下游用不到这种原料	No guaranteed matching product or downstream ingredient.	
+text	gui.chera.fab.air	洁净度 %s%%	Purity %s%%	
+text	gui.chera.fab.automatic	手持图纸右击导入焊接样板	Use a drawing to load a design	
+text	gui.chera.fab.busy	请先完成当前批次。	Finish the current batch first.	
+text	gui.chera.fab.dies	良品 %s / 4	Good %s / 4	
+text	gui.chera.fab.export	已将样板复制到图纸。	Drawing copied.	
+text	gui.chera.fab.grades	洁净度达到 60、80、95 时，每片分别合格 2、3、4 枚	Purity 60 / 80 / 95 yields 2 / 3 / 4 dies	
+text	gui.chera.fab.ingredients	检查配方、元件、焊锡和暂停开关。	Check recipe, components, solder and pause switch.	
+text	gui.chera.fab.joint	焊接进度 %s / %s	Solder joints %s / %s	
+text	gui.chera.fab.loaded	已导入图纸，共 %s 份。	Drawing imported. %s stored.	
+text	gui.chera.fab.manual	备齐材料后用电烙铁右击，焊好后用纸复制图纸	Load parts, use the iron, then copy with paper	
+text	gui.chera.fab.pads	焊点 %s	Joints %s	
+text	gui.chera.fab.patterns	样板 %s 份	Drawings %s	
+text	gui.chera.fab.quick	交付	Fast	
+text	gui.chera.fab.range	%s ×2–4	%s ×2–4	
+text	gui.chera.fab.recipe	配方	Recipe	
+text	gui.chera.fab.room	西北底角放控制器，壁板封边，顶装过滤单元，墙装铁门	NW floor corner, panel edges, roof filters, iron door	
+text	gui.chera.fab.save	节料	Yield	
+text	gui.chera.fab.state_14	等待手焊	Use iron	
+text	gui.chera.fab.state_15	缺少图纸	Need drawing	
+text	gui.chera.fab.state_16	等待净化	Purifying	
+text	gui.chera.fab.state_17	层流净化	Filtering	
+text	gui.chera.fab.strategy	交付优先在洁净度达到 60 时开工，节料优先等待 95。换档只影响下一批，接管后由控制器设置。	Start at 60 for speed or 95 for yield. Changes apply to the next batch. The controller sets this on managed machines.	
+text	gui.chera.fab.target	请接入正在运行的%s。	Use this on a running %s.	
+text	gui.chera.fab.unsaved	还没有这款样板。先焊好一块，再用纸复制图纸。	Solder this board before copying its drawing onto paper.	
+text	gui.chera.fab.validated	功能验证通过。在长晶切片机中用样板和掩模基片制版。	Validated. Pair the design with a mask blank in a crystal slicer.	
+text	gui.chera.mine.array	缺勘探阵列	Needs array	
+text	gui.chera.mine.deep	深钻	Deep	
+text	gui.chera.mine.denied	矿位不可采	Ore protected	
+text	gui.chera.mine.deposit	%s ×%s　%s　富矿余 %s 批　间隔 %s 刻	%s ×%s  %s  Rich %s  Wait %s t	
+text	gui.chera.mine.dig	开采矿石	Extracting	
+text	gui.chera.mine.drill	深钻作业	Drilling	
+text	gui.chera.mine.finished	暂无目标矿石	No targets	
+text	gui.chera.mine.full	出料受阻	Output full	
+text	gui.chera.mine.gate_0	信号暂停	Stop high	
+text	gui.chera.mine.gate_1	信号启动	Run high	
+text	gui.chera.mine.gate_2	忽略信号	Ignore	
+text	gui.chera.mine.gate_3	木桶控制	Barrel	
+text	gui.chera.mine.gate_help	矿场调度卡切换红石档或木桶档。机顶木桶 0～2 格放调度卡选样，3 格待机	Dispatch card selects redstone or barrel mode. Top barrel slots 0–2 select targets, 3 holds.	
+text	gui.chera.mine.head	缺深钻机头	Needs head	
+text	gui.chera.mine.local	实矿	Local	
+text	gui.chera.mine.marked	矿位	Ores	
+text	gui.chera.mine.mode_help	切换真实矿石与深层矿床	Switch between real ores and deep deposits	
+text	gui.chera.mine.mud	缺钻井泥浆	Needs mud	
+text	gui.chera.mine.offline	等待操作员	Operator away	
+text	gui.chera.mine.poor	贫矿	Lean	
+text	gui.chera.mine.power	电量不足	Low power	
+text	gui.chera.mine.rescan	重新勘探	Rescan	
+text	gui.chera.mine.reserve	富矿	Rich	
+text	gui.chera.mine.reset_help	清空本机矿图并重扫，矿床储量保持不变	Clear this map and resurvey. Field reserves stay unchanged.	
+text	gui.chera.mine.rich	富矿	Rich	
+text	gui.chera.mine.sample	请先取岩芯	Analyze core	
+text	gui.chera.mine.signal	等待信号	Signal hold	
+text	gui.chera.mine.slot_0	加重钻井泥浆，深钻每批消耗一份	Weighted drilling mud, one per deep cycle	
+text	gui.chera.mine.slot_1	选矿、库存或矿场调度卡	Selection, stock or dispatch card	
+text	gui.chera.mine.slot_2	首选样品，装控制卡后生效	First target, requires a card	
+text	gui.chera.mine.slot_3	第二样品，装控制卡后生效	Second target, requires a card	
+text	gui.chera.mine.slot_4	第三样品，装控制卡后生效	Third target, requires a card	
+text	gui.chera.mine.slot_5	保留样品，同类矿石始终不采	Protected sample, always skip this ore	
+text	gui.chera.mine.stock_help	库存卡设补货下限和上限，机顶放成品箱，机底放待处理矿箱	Stock card thresholds. Product chest above and ore queue below.	
+text	gui.chera.mine.stocked	库存充足	Stock full	
+text	gui.chera.mine.survey	分区勘探	Surveying	
+text	gui.chera.mine.threshold	补货 %s～%s	Stock %s–%s	
+text	gui.chera.mine.units	采掘单元 ×%s	Lanes ×%s	
+text	gui.chera.mine.unloaded	等待区块加载	Chunk unloaded	
+text	gui.chera.mine.waiting	等待矿床恢复	Field cooldown	
+text	gui.chera.mine.zone_0	全区	All	
+text	gui.chera.mine.zone_1	西北	NW	
+text	gui.chera.mine.zone_2	北	N	
+text	gui.chera.mine.zone_3	东北	NE	
+text	gui.chera.mine.zone_4	西	W	
+text	gui.chera.mine.zone_5	中心	Mid	
+text	gui.chera.mine.zone_6	东	E	
+text	gui.chera.mine.zone_7	西南	SW	
+text	gui.chera.mine.zone_8	南	S	
+text	gui.chera.mine.zone_9	东南	SE	
+text	gui.chera.mine.zone_help	调度卡选择区块，勘探阵列扩至周围八区	Dispatch card selects a chunk. An array adds eight chunks.	
+text	gui.chera.smart_miner_help	用岩芯分析仪右击主机，装上深钻机头可开采矿床	Use the core analyzer on this miner and fit a deep head	
+text	info.chera.mine.none	仅主世界有深层矿床	Deep deposits occur only in the Overworld	
+text	info.chera.mine.report	矿区 (%s, %s)　%s ×%s／批　%s　富矿剩余 %s／%s 批	Sector (%s, %s)  %s ×%s per batch  %s  Rich batches left %s/%s	
+text	info.chera.plan.anchor	请先放置 %s，作为新车间基准。	Place %s as the first machine at the new site.	
+text	info.chera.plan.bill	车间用料（含首台设备）　%s	Workshop materials including anchor  %s	
+text	info.chera.plan.blocked	%s 处受阻或无权限。清理后可继续施工。	Cannot work at %s. Clear the site or check permissions, then resume.	
+text	info.chera.plan.confirm	再次潜行对空使用将清空图纸，普通使用取消。	Sneak-use in air again to clear the plan. Normal use cancels.	
+text	info.chera.plan.corner	首台设备在 %s，右击对角设备完成测绘。	First machine at %s. Use on the opposite corner to finish.	
+text	info.chera.plan.done	本次已建 %s 格。请复核管口并登记当地供货关系。	Built %s blocks. Check pipe ports and register local suppliers.	
+text	info.chera.plan.energy	基准设备需储存 %s FE。	Store %s FE in the anchor.	
+text	info.chera.plan.help	依次右击车间对角的两台机器。范围最多 8×8×8 格。	Use on two machines at opposite corners, up to 8 by 8 by 8.	
+text	info.chera.plan.invalid	请检查图纸，等基准设备空闲后再施工。	Check the plan and wait for the anchor to finish its batch.	
+text	info.chera.plan.range	需在场地八格内，区块已加载，图纸最多记录 192 格。	Stay within eight blocks of the loaded site. Maximum 192 blocks.	
+text	info.chera.plan.recipe	%s 的工艺不可用，请手动选定。	Recipe unavailable at %s. Select it manually.	
+text	info.chera.plan.reset	已清空工程图。	Blueprint cleared.	
+text	info.chera.plan.saved	已记录 %s 格。对空使用查材料，在新址右击同型首台设备施工。	Recorded %s blocks. Use in air for materials. Use on a matching anchor to build.	
+text	info.chera.plan.short	背包还缺 %s ×%s	Still needed in inventory  %s ×%s	

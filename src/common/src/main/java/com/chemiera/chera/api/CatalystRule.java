@@ -20,20 +20,24 @@ public record CatalystRule(
 
     private static Map<String, Map<String, String>> builtins() {
         Map<String, Map<String, String>> rules = new LinkedHashMap<>();
-        for (String material : new String[] {"zeolite", "metal", "polymer"}) {
+        for (String material : new String[] {"zeolite", "metal", "polymer", "platinum"}) {
             String item = "advanced_" + material + "_catalyst";
             rules.put(
                     "chera:" + item,
                     Map.of(
                             "spent",
                             "chera:spent_" + item,
+                            "life",
+                            material.equals("platinum")
+                                    ? "512"
+                                    : Integer.toString(ProcessMath.CATALYST_LIFE),
                             "regeneration",
                             "chera:" + material + "_regeneration"));
         }
         return Map.copyOf(rules);
     }
 
-    /** Original catalyst items and their three recovery recipes. */
+    /** Original catalyst items, their service lives and recovery recipes. */
     public static Map<String, Map<String, String>> defaults() {
         return BASE;
     }

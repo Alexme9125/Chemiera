@@ -5,6 +5,7 @@ def v = project.ext.minecraftVersion.toString()
 def old = v in ['1.19.2', '1.20.1']
 def variant = old ? 'forge' : 'neo'
 def tour = v == '1.21.1' && providers.gradleProperty('chera.tour').isPresent()
+def survival = tour && providers.gradleProperty('chera.survival').isPresent()
 def online = providers.gradleProperty('chera.connect').isPresent()
 def selected = providers.gradleProperty('chera.viewers').getOrElse('none')
 def liveDir = providers.gradleProperty('chera.live.dir').getOrElse('')
@@ -54,7 +55,15 @@ def probe = sourceSets.create('cheraClientProbe') {
         def mezz = providers.gradleProperty('chera.mezz')
         if (!old && mezz.isPresent()) runtimeClasspath += files(rootProject.file(mezz.get()))
     }
-    if (v == '1.21.1' && providers.gradleProperty('chera.client.eco').isPresent())
+    def probeClasspath = objects.fileCollection()
+    if (survival) {
+        [Ecolera:'ecera',Monetera:'mnera',Transitera:'trera',Cultivera:'cvera'].each { projectName, mod ->
+            def companion = rootProject.file("../${projectName}/src/neoforge/${v}/build/libs/${mod}-neoforge-${v}-4.1.0.jar".toString())
+            if (!companion.isFile()) throw new GradleException("Missing survival client companion ${companion}")
+            probeClasspath.from(companion)
+        }
+        runtimeClasspath += probeClasspath
+    } else if (v == '1.21.1' && providers.gradleProperty('chera.client.eco').isPresent())
         runtimeClasspath += files(rootProject.file(providers.gradleProperty('chera.client.eco').get()))
     if (tour || online || providers.gradleProperty('chera.wiki').isPresent()) {
         def target = old ? 'forge' : 'neoforge'
@@ -88,6 +97,7 @@ api.runs.create('cheraClient') {
     gameDirectory.set(work)
     programArguments.addAll '--username', 'ChemTester', '--width', '1120', '--height', '700'
     systemProperty 'chera.test.client', 'true'
+    systemProperty 'chera.test.survival', survival.toString()
     if (online) {
         systemProperty 'chera.live.dir', liveDir
         systemProperty 'chera.live.port', port

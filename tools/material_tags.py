@@ -8,7 +8,16 @@ import legacy
 ITEM_FAMILIES = [
     ("ingots", "金属锭", "Metal ingots",
      "gallium_ingot aluminium_ingot titanium_ingot manganese_ingot nickel_ingot zinc_ingot "
-     "manganese_steel vanadium_steel"),
+     "manganese_steel vanadium_steel platinum_ingot palladium_ingot"),
+    ("passives", "无源元件", "Passive components", "carbon_resistor paper_capacitor"),
+    ("discrete_devices", "分立器件", "Discrete devices", "germanium_transistor transistor diode"),
+    ("semiconductors", "半导体材料", "Semiconductor materials", "pure_silicon pure_germanium silicon_wafer germanium_wafer"),
+    ("board_stock", "制板材料", "Board stock", "pending_board resin_board solder silver_palladium_paste"),
+    ("controllers", "控制板和模组", "Control boards and modules", "integrated_board transistor_board powered_plate replication_module"),
+    ("control_cards", "控制卡", "Control cards", "dispatch_card mine_logic_card mine_supply_card mine_dispatch_card"),
+    ("consumer_electronics", "消费电子产品", "Consumer electronics", "mobile_phone laptop graphics_card"),
+    ("survey_supplies", "选矿与试生产材料", "Beneficiation and commissioning supplies",
+     "flotation_agent gallium_tailings lean_nickel_tailings pgm_concentrate pgm_tailings platinum_charge palladium_charge trial_log"),
     ("alloys", "合金", "Alloys", "manganese_steel vanadium_steel rare_earth_alloy"),
     ("metal_products", "冶炼金属", "Refined metals", "gold_grains reduced_iron calcium_granules"),
     ("plates", "工业板材", "Industrial plates", "aluminium_plate clean_steel_plate composite_plate"),
@@ -80,6 +89,10 @@ ITEM_FAMILIES = [
 # Every fluid has a leaf tag containing its still and flowing forms. Families refer to those
 # leaves, so a pack adding an equivalent fluid to a leaf also updates the relevant family.
 FLUID_FAMILIES = [
+    ("wafer_reagents", "晶圆工艺用液", "Wafer reagents", "electronic_cleaner photoresist"),
+    ("ore_pulps", "深层矿浆", "Deep ore pulps", "pgm_pulp lean_pgm_pulp lean_bauxite_pulp lean_nickel_pulp"),
+    ("platinum_group_liquors", "铂族分离母液", "Platinum-group liquors",
+     "platinum_palladium_liquor platinum_iridium_liquor palladium_iridium_liquor"),
     ("fuels", "发动机燃料", "Engine fuels", "diesel synthetic_diesel biodiesel premium_fuel"),
     ("acids", "酸", "Acids", "nitric_acid sulfuric_acid hydrochloric_acid phosphoric_acid acetic_acid "
      "fatty_acid acrylic_acid"),
@@ -169,6 +182,14 @@ def generate(version, entries, tag, name):
     def kind_ids(kind):
         return {k for k, v in records.items() if v["kind"] == kind}
 
+    chips = ("logic", "power", "signal", "memory", "processor")
+    group("integrated_circuits", "集成芯片", "Integrated circuits",
+          [part + "_chip" for part in chips[:-1]] + ["dedicated_processor"])
+    group("drawings", "电路图纸", "Circuit drawings", [key for key in kind_ids("item") if key.startswith("drawing_")])
+    for ending, zh, en in (("prototype","原型板","Prototypes"), ("design","验证样板","Validated designs"),
+                            ("mask","光刻掩模","Photomasks"), ("pattern","图形晶圆","Patterned wafers"), ("die","裸片","Dies")):
+        group("chip_fabrication/"+ending, zh, en, [part+"_"+ending for part in chips])
+    group("mask_stock","制版材料","Mask substrate",["mask_blank"])
     group("ore_samples", "矿物样本", "Mineral samples", kind_ids("ore"))
     group("machines", "化工设备", "Chemical machinery", kind_ids("machine"))
     group("field_equipment", "油田设备", "Oilfield equipment", ["drilling_rig", "pumpjack"])
