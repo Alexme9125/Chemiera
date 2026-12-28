@@ -60,7 +60,7 @@ calcium_nitrate|硝酸钙制取|Calcium nitrate
 ammonia_stripping|氨水回收氨气|Ammonia stripping
 flux_preparation|熔盐配制|Molten flux preparation
 bauxite_leaching|铝土矿碱浸|Bauxite leaching
-gallium_separation|铝土矿过滤与回收镓|Gallium recovery
+gallium_separation|铝土矿过滤与回收镓|Bauxite filtration and gallium recovery
 aluminate_precipitation|氢氧化铝析出|Aluminium precipitation
 alumina_calcination|氢氧化铝煅烧|Alumina calcination
 aluminium_electrolysis|熔盐电解制铝|Aluminium electrolysis
@@ -70,7 +70,7 @@ alum_crystals|明矾结晶|Alum crystallization
 aluminium_recovery|氨水沉铝|Aluminium recovery
 red_mud_washing|赤泥洗选|Red mud washing
 aluminium_redissolution|氢氧化铝碱溶|Aluminate recovery
-chloride_hydrolysis|氯化铝加碱沉淀|Chloride precipitation
+chloride_hydrolysis|氯化铝加碱沉淀|Aluminium chloride precipitation
 copper_leaching|铜矿酸浸|Copper leaching
 copper_refining|铜矿浸出液还原|Copper reduction
 copper_liquor_recovery|铜矿母液回收|Copper liquor recovery
@@ -96,7 +96,7 @@ lead_liquor_recovery|铅矿母液回收|Lead liquor recovery
 lead_reduction|碳酸铅还原|Lead carbonate reduction
 lead_tail_recovery|含铅尾矿回收|Lead tailings recovery
 copper_culture_leaching|培养液辅助浸铜|Copper bioleaching
-iron_gas_reduction|水煤气还原铁|Water gas reduction
+iron_gas_reduction|水煤气还原铁|Iron reduction with water gas
 manganese_grinding|软锰矿研磨|Pyrolusite milling
 manganese_roasting|锰精粉还原焙烧|Manganese roasting
 manganese_electrolysis|熔盐电解制锰|Manganese electrolysis
@@ -117,14 +117,14 @@ silver_roasting|银精矿焙烧|Silver roasting
 silver_paste|导电银浆配制|Conductive silver paste
 zeolite_regeneration|分子筛催化剂再生|Zeolite regeneration
 metal_regeneration|负载型金属催化剂再生|Metal catalyst regeneration
-polymer_regeneration|聚合催化剂再生|Polymer catalyst recovery
+polymer_regeneration|聚合催化剂再生|Polymer catalyst regeneration
 coal_pyrolysis|煤炭干馏|Coal pyrolysis
 tar_distillation|煤焦油分馏|Coal tar distillation
 light_oil_fractionation|轻焦油分馏|Light oil fractionation
 tar_oil_fractionation|重焦油分馏|Tar oil fractionation
 creosote_refining|杂酚油精制|Creosote refining
 coal_water_gas|煤粉蒸汽气化|Steam gasification
-syngas_blending|合成气调配|Syngas blending
+syngas_blending|合成气调配|Synthesis gas blending
 shift_conversion|水煤气变换|Water-gas shift
 methanol_synthesis|甲醇合成|Methanol synthesis
 synthetic_diesel|合成气制柴油|Diesel synthesis
@@ -140,7 +140,7 @@ oil_berry_press|油浆果榨油|Oil berry pressing
 seed_oil_press|南瓜种子榨油|Pumpkin seed pressing
 sunflower_oil|向日葵榨油|Sunflower pressing
 starch_milling|马铃薯制淀粉|Potato starch
-cellulose_separation|糠中分离纤维素|Cellulose separation
+cellulose_separation|生物质糠分离纤维素|Cellulose separation
 starch_hydrolysis|淀粉水解|Starch hydrolysis
 cellulose_hydrolysis|纤维素水解|Cellulose hydrolysis
 glucose_crystals|葡萄糖结晶|Glucose crystallization
@@ -169,8 +169,8 @@ lube_refining|润滑油加氢精制|Lubricant refining
 coal_pitch_processing|煤沥青制沥青结合料|Coal pitch binder
 residue_processing|渣油制沥青结合料|Residue binder
 fuel_ether|燃料添加剂合成|Fuel ether synthesis
-premium_refining|柴油调和|Diesel blending
-premium_synthetic|合成柴油调和|Synthetic diesel blending
+premium_refining|柴油制高性能燃油|Premium fuel from diesel
+premium_synthetic|合成柴油制高性能燃油|Premium fuel from synthetic diesel
 renewable_diesel|生物柴油加氢|Biodiesel hydrotreating
 olefin_separation|混合烯烃分离|Olefin separation
 light_oil_separation|裂解轻油分离|Cracked oil separation
@@ -221,15 +221,15 @@ titanium_filtration|钛矿浆过滤|Titanium filtration
 culture_rare_earth|培养液辅助浸稀土|Rare earth bioleaching
 culture_ash_wash|培养液浸取草木灰|Ash bioleaching
 oil_cake_digestion|油粕厌氧消化|Press cake digestion
-solvent_recovery|浸渍与溶剂回收|Solvent recovery
+solvent_recovery|浸渍与溶剂回收|Impregnation with solvent recovery
 tailings_binding|尾渣制沥青混合料|Asphalt from gangue
-waste_heat_activation|水煤气活化炭渣|Water gas activation
+waste_heat_activation|水煤气活化炭渣|Char activation with water gas
 spodumene_milling|锂辉石研磨|Spodumene milling
 spodumene_activation|锂辉石活化|Spodumene activation
 lithium_leaching|锂辉石酸浸|Lithium leaching
 lithium_filtration|含锂浸出液过滤|Lithium filtration
 lithium_precipitation|碳酸锂沉淀|Lithium precipitation
-aluminosilicate_milling|铝硅渣研磨|Slag milling
+aluminosilicate_milling|铝硅渣研磨|Aluminosilicate slag milling
 lithium_chlorination|碳酸锂制氯化锂|Lithium chloride
 lithium_crystallization|水合氯化锂结晶|Lithium crystallization
 lithium_drying|水合氯化锂脱水|Lithium salt drying
@@ -246,7 +246,7 @@ nickel_copper_milling|镍铜硫化矿研磨|Nickel ore milling
 nickel_copper_roasting|镍铜精矿焙烧|Nickel ore roasting
 nickel_copper_leaching|镍铜焙砂浸出|Nickel ore leaching
 mixed_copper_recovery|镍铜钴浸出液分铜|Copper separation
-nickel_cobalt_separation|镍钴分离|Nickel and cobalt
+nickel_cobalt_separation|镍钴分离|Nickel-cobalt separation
 nickel_reduction|镍富液还原|Nickel reduction
 cobalt_precipitation|含钴母液沉钴|Cobalt precipitation
 pgm_recovery|铂族滤饼洗选|Platinum group recovery
@@ -267,7 +267,7 @@ wastewater_treatment|含盐废水处理|Wastewater treatment
 pulp_washing|纸浆洗涤|Pulp washing
 pulp_char|木质残渣热解|Wood residue pyrolysis
 biogas_purification|沼气提纯|Biogas purification
-syngas_separation|合成气分离|Syngas separation
+syngas_separation|合成气分离|Synthesis gas separation
 crude_spinning_pitch|煤焦油制可纺沥青|Spinning pitch from tar
-refined_spinning_pitch|煤沥青制可纺沥青|Refining coal pitch
+refined_spinning_pitch|煤沥青制可纺沥青|Spinning pitch from coal pitch
 pitch_carbonization|沥青原丝炭化|Pitch fiber carbonization

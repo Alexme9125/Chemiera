@@ -1,273 +1,273 @@
-plant_pyrolysis Heat wheat without air to make charcoal. The game collects the remaining minerals as plant ash. Mix it with bone meal for fertilizer.
-ammonia_synthesis Pressure favors ammonia. Iron speeds up equilibration. Route the two unreacted gases back through separate pipes.
-cane_pyrolysis Sugar cane yields charcoal and wood vinegar for acetic acid. The remaining minerals become plant ash.
-kelp_pyrolysis Dried kelp contains mineral salts. Leach the ash for potassium salts.
-biomass_pyrolysis Carbonize plant balls for charcoal and condense the vapors. The mineral residue becomes plant ash.
-wood_pyrolysis Collect wood vinegar separately. The tar joins the coal tar stream for distillation, and mineral residue becomes plant ash.
-charcoal_milling Mill charcoal for electrode compaction or gasification.
-sugar_carbonization Heating sugar leaves carbon. The equation models complete dehydration. Real products also include other organic compounds.
-char_activation Steam reacts with part of the carbon at high heat, opening pores in the remaining catalyst support.
-carbon_gasification Heat favors the endothermic forward reaction. Convert recovered carbon dioxide to feedstock for synthesis gas.
-carbon_combustion Ample oxygen oxidizes carbon completely. Use the carbon dioxide to make soda ash.
-oxide_reduction Carbon monoxide removes oxygen from iron oxide. Return carbon dioxide to the gasifier.
-pyroligneous_distillation Separate water from wood vinegar under reduced pressure. The acidic cut counts as acetic acid, leaving traces of impurities behind.
-ash_leaching Water dissolves potassium salts from plant ash. Fine charcoal and grit remain suspended.
-ash_filtration Use the residue for activated carbon. The potassium salts follow the filtrate to the crystallizer.
-potash_crystallization Concentrate the filtrate to recover potassium carbonate and return the condensed water to leaching.
-limestone_calcination Heat splits limestone into quicklime and carbon dioxide. Use the lime for alkali and the gas for soda ash.
-lime_slaking Quicklime reacts with water and releases heat. Calcium hydroxide dissolves sparingly, so the suspension forms milk of lime.
-potash_causticization Precipitating calcium carbonate drives the reaction. The dissolver separates the chalk and retains the potassium hydroxide solution.
-potassium_chloride_solution Acid reacts with carbonate to produce salt, water and carbon dioxide. The chamber treats the gas internally.
-potassium_chloride_crystals Evaporate water to recover potassium chloride crystals for fertilizer.
-sulfate_of_potash Neutralize the acid and recover potassium sulfate. Use it as fertilizer or as a source of potassium ions for alum.
-soda_carbonation With excess alkali the main product is sodium carbonate. More carbon dioxide changes the composition.
-bicarbonate_precipitation Sodium bicarbonate is less soluble. Cooling a concentrated solution after carbonation brings out crystals.
-bicarbonate_decomposition Heat releases carbon dioxide and water. Sodium carbonate is more thermally stable.
-soda_recovery Evaporate and dry the carbonate solution for solid soda ash.
-mirabilite_dehydration Mirabilite loses water of crystallization. The anhydrous sodium sulfate also works in Machinera glass production.
-chalk_dissolution Recover calcium from precipitated chalk. The chamber handles the gas and collects the brine for purification.
-brine_drying Recover calcium chloride for molten salt electrolysis.
-carbonate_softening Calcium carbonate precipitates. Send the remaining sodium chloride solution to a Machinera electrolyzer.
-potash_recovery Absorb a limited amount of carbon dioxide in excess alkali. Concentrate to recover potassium carbonate.
-apatite_milling Fine grinding liberates apatite from its associated minerals before washing.
-apatite_washing Separate fluorspar for the first molten bath. Send the phosphate slurry to a filter.
-phosphate_filtration Use the phosphate concentrate for fertilizer or process it further into phosphoric acid.
-single_superphosphate Calcium phosphate represents the phosphate fraction. Limited acid produces more soluble monocalcium phosphate. Separate part of the gypsum.
-phosphoric_acid More acid than in the superphosphate route releases phosphoric acid for ammonium phosphate production.
-gypsum_filtration Recover fine gypsum for precast parts and construction foam.
-calcium_desulfurization Milk of lime absorbs a limited supply of sulfur dioxide. Oxidize the calcium sulfite in the next step.
-sulfite_oxidation Sulfur changes from oxidation state +4 to +6. Filter the resulting gypsum suspension.
-gypsum_exchange In concentrated solutions, sparingly soluble calcium sulfate precipitates. Electrolyze the filtrate to recover alkali.
-barite_conversion Fusion and washing are combined into one batch to separate barium carbonate and soluble sodium sulfate.
-barium_calcination Separate carbon dioxide during thermal decomposition. The oxide stays in the closed line for the next step.
-barium_hydration A basic oxide combines with water to form a soluble hydroxide.
-barium_sulfate_precipitation Barium and sulfate form an insoluble precipitate for drilling mud. Return the alkali to the bauxite line.
-barium_neutralization Neutralization and precipitation occur together. The precipitate is a stable sulfate.
-silicate_gelation Acid turns sodium silicate solution into a hydrated gel, shown here by a simplified formula. Dry it for a porous catalyst support.
-soda_glass The equation only covers soda ash and silica. Excess quartz and the remaining ingredients form glass.
-air_liquefaction Cool compressed air to condense its main constituents, then separate them by distillation.
-air_separation Nitrogen and oxygen have different boiling points. The game omits trace gases.
-ammonia_absorption Only part of the dissolved ammonia reacts with water to form ammonium and hydroxide ions.
-ammonia_oxidation Catalytic oxidation raises the oxidation state of nitrogen from −3 to +2. The machine separates water from the enclosed gas stream.
-nitric_oxide_oxidation Nitric oxide is oxidized further. The return stream from absorption can feed this step.
-nitrogen_absorption Nitrogen is both oxidized and reduced. Recycle the nitric oxide to the oxidation step.
-oxygen_absorption Three feeds allow direct oxidative absorption without a separate gas return line.
-ammonium_sulfate Ammonia accepts protons to form an ammonium salt. Crystallize it for nitrogen fertilizer.
-diammonium_phosphate Two moles of ammonia react per mole of phosphoric acid. The product supplies both nitrogen and phosphorus.
-ammonium_bicarbonate Aqueous ammonia absorbs carbon dioxide. Cooling separates ammonium bicarbonate.
-urea_synthesis The overall equation combines pressurized synthesis and dehydration, omitting the carbamate intermediate. Urea supplies fertilizer and resin.
-calcium_nitrate Acid reacts with a basic oxide. Recover the salt for a nitrogen fertilizer that also supplies calcium.
-ammonia_stripping Reducing pressure releases dissolved ammonia. Return it to the gas header with some loss.
-flux_preparation Concentrate brine and prepare a mixed salt flux. The bath has no single molecular formula.
-bauxite_leaching Alumina represents the aluminium fraction. Hot alkali dissolves it and leaves iron-bearing red mud.
-gallium_separation Each bauxite batch has one chance to yield gallium. The game combines trace enrichment, separation and reduction.
-aluminate_precipitation Cool the solution to precipitate aluminium hydroxide. Recycle some alkali and make up the loss.
-alumina_calcination Heat removes water. Mix the resulting alumina with carbon for the molten bath.
-aluminium_electrolysis Carbon anodes wear down during electrolysis. The charge includes replacement carbon. Part of the salt bath is recovered.
-aluminium_chloride The amphoteric hydroxide also dissolves in acid. The concentrate supplies aluminium chloride for catalysts.
-aluminium_sulfate Use the sulfate solution for alum or precipitate its aluminium with aqueous ammonia.
-alum_crystals Cool a solution of aluminium and potassium sulfates to form a double salt. The water of crystallization comes from the solution.
-aluminium_recovery Ammonia precipitates aluminium hydroxide. Unlike excess strong alkali, excess aqueous ammonia does not redissolve it.
-red_mud_washing Wash and separate the iron-bearing fraction. This byproduct never receives a second gallium roll.
-aluminium_redissolution Strong alkali redissolves the hydroxide. This recovered solution contains no more gallium.
-chloride_hydrolysis A limited dose of alkali precipitates aluminium hydroxide. Excess alkali redissolves it. Return brine to electrolysis.
-copper_leaching Copper oxide represents the soluble minerals. Five copper units enter solution. The remaining unit stays in the tailings.
-copper_refining Pressurized hydrogen reduces four copper units. Recycle the recovered acid and process the copper still in the mother liquor.
-copper_liquor_recovery Refine dilute mother liquor separately for a fifth ingot and send recovered acid back to leaching.
-copper_tail_recovery Reduce the remaining oxide for the sixth ingot. Depleted gangue is suitable for construction.
-iron_leaching Hematite illustrates the formation of iron(III) ions. Process the siliceous tailings separately.
-iron_refining Add alkali in stages to precipitate four iron units. The liquor retains some iron ions. Electrolyze the separated brine.
-iron_liquor_recovery Aqueous ammonia precipitates the remaining iron. The equipment treats the ammonium salt solution internally and recovers condensate.
-iron_reduction Dehydrate the precipitate and reduce the oxide with hydrogen. The equation combines both steps.
-iron_tail_recovery Reduce the remaining oxide to recover the last iron unit and separate depleted gangue.
-gold_leaching Fine gold particles remain suspended. Gravity separation concentrates accessible grains and leaves trapped gold in the tailings.
-gold_refining A fine screen collects coarser gold grains. Small particles remain in the washings.
-gold_liquor_recovery Alum hydrolysis forms a colloid that collects suspended particles. Let them settle to recover fine gold.
-gold_smelting Melt and cast the separated grains. Gold retains its oxidation state.
-gold_tail_recovery Combine gravity separation, flocculation and smelting to recover trapped gold. Adsorption helps remove impurities.
-tin_leaching Hot alkali converts cassiterite to soluble stannate. The equation uses the anhydrous salt formula.
-tin_refining Acidification precipitates hydrated tin oxide. Dry it to recover four units of oxide.
-tin_liquor_recovery Carbon dioxide lowers the alkalinity of the liquor. Recover the hydrated precipitate on a dry oxide basis.
-tin_reduction Carbon monoxide reduces the oxide at high heat. Return carbon dioxide to gasification.
-tin_tail_recovery Carbon reduces the remaining cassiterite, releasing the final ingot and a little gas.
-lead_leaching Lead oxide represents the pretreated ore. Separate soluble material from the refractory tailings.
-lead_refining Carbonate precipitates lead ions. Collect four units of precipitate and keep the mother liquor for recovery.
-lead_liquor_recovery Precipitate residual lead using a potassium salt. The machine treats the impure liquor and returns condensate.
-lead_reduction Thermal decomposition releases carbon dioxide, then hydrogen reduces the oxide. The equation combines both steps.
-lead_tail_recovery Reduce the remaining oxide. Use depleted gangue in bound construction materials.
-copper_culture_leaching Culture medium from Ecolera cuts sulfuric acid use by one third. Total copper yield and the recovery steps stay unchanged.
-iron_gas_reduction Ecolera water gas supplies both hydrogen and carbon monoxide. This saves electricity without increasing iron yield.
-manganese_grinding Mill pyrolusite for manganese dioxide concentrate. Use it in cells or reduce it to metal.
-manganese_roasting Manganese is reduced in stages to oxidation state +2. Intermediate oxides are omitted.
-manganese_electrolysis The equation models molten oxide electrolysis with inert electrodes. Top up the bath after recovering the metal.
-manganese_steel Melt iron with manganese and carbon to obtain wear-resistant steel. Alloy composition can vary.
-perovskite_leaching Acid treatment, hydrolysis and drying are combined. Calcium enters the liquid and the solids count as titanium dioxide.
-calcium_electrolysis Electrolyze dry calcium chloride in the melt. Electrolysis in water cannot deposit metallic calcium directly.
-titanium_reduction Calcium binds oxygen strongly and reduces titanium dioxide. Use the byproduct quicklime to make milk of lime.
-magnetite_roasting The equation shows magnetite oxidation only. Roasting and separation also recover titanium and vanadium fractions.
-vanadium_alloy Add the recovered vanadium to molten steel and recover alumina from the slag. Vanadium steel can replace standard wear parts.
-rare_earth_crushing Mill the ore for separation or to modify catalyst supports.
-rare_earth_leaching Neodymium oxide represents trivalent rare earths. Insoluble impurities remain suspended.
-rare_earth_filtration Separate barite for a second reliable supply of barium compounds and drilling mud.
-rare_earth_oxide The equation combines hydroxide precipitation and calcination using neodymium as an example. The machine separates the ammonium salt.
-rare_earth_alloy Multiple rare earths are reduced together. The equation uses neodymium and an inert anode as an example.
-argentite_concentration Separate barite by gravity. The silver sulfide slurry goes to the filter.
-silver_filtration Roast the concentrate and return the recovered water to ore washing.
-silver_roasting Roast silver sulfide in oxygen. Send sulfur dioxide to the Machinera acid line.
-silver_paste Glycerol disperses silver particles into conductive paste for sensors and batteries.
-zeolite_regeneration Oxidize coke deposits to reopen the pores. Return the regenerated catalyst through an item pipe.
-metal_regeneration Reduce the oxide layer on the metal surface. No active catalyst of the same kind is needed.
-polymer_regeneration Wash polymer residue from the pores. The machine treats the washings and retains the support.
-coal_pyrolysis Heat coal without air to obtain coke, coal tar and gas. Purify the gas for the synthesis line.
-tar_distillation Split coal tar into light oil for organic synthesis, heavy oil for lubricants and pitch for roads.
-light_oil_fractionation Extract and fractionate light oil to recover aromatic compounds, phenols and light cracking feedstock.
-tar_oil_fractionation Refine heavy tar oil for a lubricant fraction, residual phenols and paving binder.
-creosote_refining Process creosote from a Machinera coke kiln for phenols, heavy oil and pitch.
-coal_water_gas Hot carbon reacts with steam to make carbon monoxide and hydrogen. The combined gas contains equal volumes of each.
-syngas_blending Combine equal volumes of the two gases for continuous methanol or synthetic fuel production.
-shift_conversion Shift the gas mixture toward hydrogen. Some gas is lost in separation. Send carbon dioxide to soda production.
-methanol_synthesis The gas blend contains too little hydrogen for methanol. Supply extra hydrogen to feed resin and fuel production.
-synthetic_diesel Hexadecane represents the longer hydrocarbons in synthetic diesel. A small fraction may separate as wax.
-wax_cracking The equation shows one long-chain alkane splitting into shorter hydrocarbons for vehicle fuel.
-methanation With ample hydrogen, reduce carbon dioxide to methane for synthesis gas production.
-methane_reforming Hot steam produces a hydrogen-rich gas. Separate excess hydrogen from the equal-volume blend.
-methane_pyrolysis Heating methane without oxygen deposits carbon for electrodes.
-methanol_oxidation Partial oxidation converts an alcohol to an aldehyde. The aqueous formaldehyde feeds polycondensation.
-olefin_synthesis Zeolites convert methanol to a mix of small olefins. The equation shows only the ethylene branch.
-ecological_syngas Use Ecolera water gas directly without gasifying carbon and blending the gases separately.
-natural_gas_feed Separate methane and smaller amounts of ethane and propane from Ecolera natural gas.
-oil_berry_press Crush and separate oil berries with water. The press cake can return to the fields.
-seed_oil_press Pumpkin seeds supply vegetable oil on farms without oil berries.
-sunflower_oil Sunflowers supply oil from the seeds in their flower heads. Reuse the press cake as fertilizer.
-starch_milling Mill potatoes and collect starch for sugar and ethanol production.
-cellulose_separation Alkali separates plant fibers. Use the cellulose for sugar or film, and send the liquid to biomass fermentation.
-starch_hydrolysis Aqueous acid breaks down starch into a solution rich in glucose.
-cellulose_hydrolysis Cellulose and starch differ in how glucose units are linked. Cellulose is harder to hydrolyze and takes longer.
-glucose_crystals Concentrate sugar solution to recover glucose crystals and condensed water.
-ethanol_fermentation The equation summarizes alcoholic fermentation. Ethanol can power a generator or feed ester and olefin production.
-culture_ethanol Ecolera culture medium shortens fermentation and increases the recovered ethanol per batch.
-oil_hydrolysis Triolein represents vegetable oil. Hydrolysis splits ester bonds to give fatty acids and glycerol in separate phases.
-saponification Alkaline hydrolysis produces sodium soap for oil recovery. Collect glycerol separately.
-soap_recovery Neutralization also makes soap. Free fatty acids have no glycerol backbone and yield no glycerol.
-biodiesel_ethanol Ethanol exchanges with glycerol in a triglyceride. Ethyl oleate represents the ester product. Replenish the alkaline catalyst.
-biodiesel_methanol Methanol produces methyl esters. The game stores methyl and ethyl esters as the same biodiesel.
-glycerol_distillation Refine glycerol under reduced pressure for silver paste and ester synthesis. Recover a little water.
-ester_lubricant Glycerol has three hydroxyl groups and forms a triester with fatty acids. Remove water to refine the ester base oil.
-bio_lubricant A porous adsorbent purifies ester oil for a petroleum-free lubricant.
-oil_cake_recovery Recover organic matter for fertilizer and send the liquid fraction to a fermenter.
-grease_block Soap thickens lubricant so it stays on bearings and hydraulic components.
-gas_cartridge Fill a pressure cartridge with separated nitrogen to restore production at a declining oil field.
-crude_distillation Separate crude oil into naphtha, gas oil and heavy oil. Assemble the tower and condenser first.
-vacuum_distillation Low pressure separates heavy fractions at lower temperatures, limiting thermal cracking. Keep the residue for paving.
-diesel_hydrotreatment Olefin hydrogenation illustrates saturation during refining. The purification stage also collects sulfur-bearing filter cake.
-sulfur_recycling Recover sulfur from the suspension and return the filtrate to washing.
-sulfur_wash Collect several batches of filter cake and disperse them in wash water before filtering.
-gas_oil_cracking A single long-chain molecule illustrates hydrocracking. The actual cut also contains some light oil.
-refinery_gas_separation Recover light alkanes from the gas stream. Heavier traces remain at the bottom of the column.
-naphtha_cracking Octane illustrates one cracking branch. Steam dilutes the feed and the olefins go to monomer separation.
-lube_refining Hydrogen saturates unsaturated hydrocarbons. Cool the oil to remove wax crystals separately.
-coal_pitch_processing Mix coal tar pitch with mineral fines to pave roads without access to an oil field.
-residue_processing Use heavy components in refinery residue as the binder for road aggregate.
-fuel_ether Ethanol adds to isobutene to form an ether used in the game's fuel blend.
-premium_refining Rearrange straight-chain alkanes and blend with an additive. The game represents heavy-duty range with a fuel grade.
-premium_synthetic Upgrade coal-derived synthetic diesel by blending it with a fuel additive.
-renewable_diesel Methyl oleate illustrates hydrodeoxygenation. The resulting long-chain alkane is further upgraded for premium fuel.
-olefin_separation Separate olefins by chain length. The outlets supply polymers, solvents and fuel additives.
-light_oil_separation Cracking, extraction and fractionation recover a conjugated diene, aromatic feedstock and light olefins.
-ethanol_dehydration Removing water forms a carbon double bond. An ethanol line can supply all the ethylene required for polyethylene.
-ethene_hydration Water adds across the double bond. Ethylene from coal or petroleum can feed ethanol production.
-ethane_dehydrogenation Heat removes hydrogen from an alkane. Reuse the hydrogen in refining.
-propane_dehydrogenation Removing hydrogen forms a double bond. Propylene can enter polymerization or hydration.
-ethyl_chloride Chlorine replaces the hydroxyl group. Recovered chloroethane can supplement ethylene production.
-alkene_elimination Heating in an alcoholic medium favors elimination. Recover some ethanol and potassium salt after removing residual water.
-ethanol_oxidation Copper catalyzes partial oxidation of a primary alcohol to an aldehyde. Further oxidation produces an acid.
-aldehyde_oxidation An aldehyde readily oxidizes to a carboxylic acid. Use acetic acid for esters.
-ethyl_acetate Esterification is reversible. Removing water favors the ester, which also cleans spent catalysts.
-ester_hydrolysis Acidic hydrolysis reverses esterification. Convert surplus solvent back into acid and alcohol.
-propylene_hydration Hydration favors the hydroxyl group on the middle carbon, producing a secondary alcohol.
-isopropanol_oxidation Oxidation of a secondary alcohol yields a ketone. Blend the acetone with ethyl acetate for cleaning.
-solvent_blend Mix two solvents for degreasing and resin impregnation. No new molecular species are needed.
-benzene_alkylation An ethyl group replaces hydrogen on the benzene ring. Use ethylbenzene for styrene.
-styrene_synthesis Removing hydrogen from the side chain preserves the ring and creates a double bond for polymerization.
-glycol_synthesis Oxidation followed by hydration produces a diol. The equation omits an epoxide intermediate.
-xylene_oxidation Both methyl groups oxidize to carboxyl groups. The resulting diacid can form polyester.
-methacrylic_synthesis Selective oxidation retains a double bond. The equation omits the aldehyde intermediate.
-methyl_methacrylate Esterification preserves the double bond. The monomer can form a clear acrylic resin.
-ethylene_polymerization The double bonds open and the monomers form a chain. Mold polyethylene into corrosion-resistant liners.
-propylene_polymerization Polymerization retains methyl side groups. Mold the resin into electrical insulators.
-styrene_polymerization The side-chain double bond reacts, leaving phenyl groups along the chain. Mold the polymer into rigid insulators.
-acrylic_polymerization Methyl methacrylate forms a clear acrylic sheet with ester groups attached to the polymer chain.
-butadiene_polymerization The conjugated diene undergoes 1,4-addition. Double bonds remaining in the chain allow crosslinking.
-pet_synthesis A diacid and a diol condense to a polyester. The ideal repeating-unit equation omits end groups.
-phenolic_condensation Methylene groups link phenol rings. A linear prepolymer illustrates the resin before molding. End groups and branching are omitted.
-urea_condensation Addition and condensation form a urea resin adhesive. The ideal linear repeat omits end groups.
-acetate_esterification The model assumes two esterified hydroxyls per cellulose unit. Activation, esterification and film formation share one process.
-rubber_blending Blend synthetic rubber with natural rubber and add sulfur for crosslinking.
-rubber_crosslinking Heat forms sulfur bridges between chains to reduce permanent deformation. Crosslink density varies.
-elastomer_molding Mold an abrasion-resistant seal for hydraulic cylinders.
-rubber_seal A small workshop can mold Machinera reinforced rubber directly into seals.
-lining_molding Mold a corrosion-resistant liner for the reaction chamber and pipette.
-insulator_molding Mold insulating parts for motors and traction batteries.
-rigid_insulator Polystyrene provides another insulating material from the aromatic fraction of coal tar.
-visor_forming Press a curved transparent plate for the engineering helmet.
-fiber_spinning Melt spin, draw and weave the fibers into reinforcing tape.
-resin_impregnation A solvent lets the resin penetrate the fibers. Remove solvent to obtain prepreg.
-lamination Press and cure stacked prepreg. Fibers carry the load and resin transfers stress between them.
-phenolic_lamination Laminate phenolic resin and fiber tape without an additional solvent.
-granulated_fertilizer Granulate six solids together. Press cake and calcium salts add organic matter and mineral nutrients to compound fertilizer.
-culture_granulation Ecolera culture medium helps process the press cake. The same six solids yield one extra unit of compound fertilizer.
-alloy_sorting Combine roasting, gravity separation and washing. Six trays collect different concentrates at the cost of some byproducts.
-titanium_filtration Collect the fine titanium-bearing solid from mixed ore separation as titanium dioxide.
-culture_rare_earth Ecolera culture medium reduces hydrochloric acid use while retaining the barium-bearing byproduct.
-culture_ash_wash Replace clean water with Ecolera culture medium. Combining several batches recovers more potassium salts.
-oil_cake_digestion Use Ecolera culture medium to recover fertilizer and biogas directly from press cake.
-solvent_recovery The aqueous phase of Ecolera culture medium helps separate and recover solvent after impregnation.
-tailings_binding Recover three depleted gangue portions for road aggregate by wet granulation. No further metals are recovered.
-waste_heat_activation Ecolera water gas supplies heat for activation. Recover a small amount of unused carbon monoxide.
-spodumene_milling Mill one spodumene ore into one concentrate. The salt and metal routes draw from this same batch.
-spodumene_activation Heating changes the crystal structure of spodumene and makes it easier to leach.
-lithium_leaching Transfer lithium to a sulfate solution. Grind the remaining aluminosilicate residue into construction filler.
-lithium_filtration Remove suspended gangue. Dissolved lithium sulfate stays in the filtrate.
-lithium_precipitation Soda ash precipitates lithium carbonate. Reserve the solid for cathodes and cell kits, then crystallize the mother liquor.
-aluminosilicate_milling Use the ground residue in asphalt or tunnel linings. It contains no recoverable lithium.
-lithium_chlorination Divert carbonate to lithium chloride only when you need the metal. The same salt cannot also supply cathodes.
-lithium_crystallization The crystals still contain water after evaporation. Dry them before electrolysis.
-lithium_drying The furnace combines purification and dehydration. Only the dry charge can enter the molten salt cell.
-lithium_electrolysis Lithium ions gain electrons and chloride ions lose electrons in the melt. Use the lithium dust in Machinera recipes.
-sphalerite_milling Mill each sphalerite ore into one concentrate to supply zinc for alkaline cells.
-sphalerite_roasting Roasting converts zinc sulfide to zinc oxide. Route sulfur dioxide to the Machinera acid line.
-zinc_leaching Zinc oxide reacts with hydrochloric acid. Filter the solution and keep the coarse residue for construction.
-zinc_filtration Filter out fine particles. Zinc remains in the chloride solution.
-zinc_crystallization Recover most of the water first. The hydrated salt still needs drying.
-zinc_drying This step combines purification and drying. Aqueous zinc chloride cannot be fed straight into the molten salt cell.
-zinc_electrolysis Electrolysis of the molten salt yields four zinc ingots and chlorine. Recover 400 mB of flux per batch.
-manganese_cell_filling Zinc and manganese dioxide supply the active electrode materials. Potassium hydroxide solution conducts ions. Seal two cells per assembly.
-nickel_copper_milling Mill each sulfide ore into one dedicated concentrate. Copper, nickel and both trace products share this batch.
-nickel_copper_roasting Roasting transfers some sulfur to sulfur dioxide. The concentrate has a variable composition, so use the listed batch sizes.
-nickel_copper_leaching Nickel, copper and cobalt enter the liquor. Platinum group minerals stay in the cake. Process the two streams separately.
-mixed_copper_recovery The equation shows the net reaction for copper. Collect one finished ingot and retain the nickel-cobalt liquor.
-nickel_cobalt_separation Nickel and cobalt distribute differently between the two phases. Each batch produces one portion of cobalt mother liquor.
-nickel_reduction The equation shows the nickel reaction. Collect four ingots per batch and return the recovered acid to leaching.
-cobalt_precipitation Every batch gives one precipitate, with a 12.5% chance of a second at standard settings. Calcine eight at a time.
-pgm_recovery Each cake yields at least one platinum group residue. The standard chance of a second is 6.25%. Use the depleted gangue for roads.
-cobalt_calcination The equation models cobalt hydroxide decomposition. Eight precipitates supply one cobalt oxide feed for nickel manganese cobalt cathodes.
-iridium_concentration Concentrate 32 residues into one iridium-bearing charge. Save leftovers for the next batch. This step has no random yield.
-iridium_refining One dedicated charge always yields one Machinera iridium shard and 400 mB of recovered flux. Ordinary slag cannot substitute.
-lfp_precursor Iron dust, lithium carbonate and phosphoric acid supply iron, lithium and phosphorus. Sinter the precursor before assembly.
-lfp_sintering One precursor yields two lithium iron phosphate cathodes, enough for one battery.
-nmc_precursor Nickel, manganese and cobalt supply the transition metals. The recipe combines refining and blending. Batch quantities do not specify a crystal composition.
-nmc_sintering Sinter the precursor with oxygen to make two nickel manganese cobalt cathodes for upgrading one lithium iron phosphate battery.
-lithium_cell_kit Each kit represents electrolyte processing and separator assembly. One batch supplies four lithium iron phosphate batteries.
-vanadium_oxidation A vanadium catalyst speeds up oxidation without changing equilibrium. Send sulfur trioxide to an ambient Machinera pool.
-sulfate_crystallization Combine sulfate liquor from neutralization, lithium or cobalt recovery. Three cobalt batches supply one crystallizer run.
-ferric_etchant Prepare etchant using iron oxide from red mud or titanomagnetite. Ferric ions oxidize copper during etching.
-etchant_copper_recovery Iron displaces some of the copper in the spent bath. Combine the small dust piles with refined copper products.
-etchant_regeneration Oxidize ferrous ions to recover 300 mB of etchant. Top up the shortfall with fresh solution.
-wastewater_treatment The pool combines neutralization, separation and disposal of residual salts. Recover a little water without producing fresh salt or lithium.
-pulp_washing Collect four washed fibers from the pulp. Press them into twelve sheets of paper in a Machinera compressor.
-pulp_char Collect the residue from pulping. Carbonize four pieces into one charcoal powder for an iron charge.
-biogas_purification Separate the methane for reforming and use the recovered carbon dioxide for soda production.
-syngas_separation Separate standard syngas into its two components without increasing the total volume. Use the shift reaction for more hydrogen.
-crude_spinning_pitch Concentrate coal tar directly for one portion of spinnable pitch. Extrude the precursor fiber before carbonization.
-refined_spinning_pitch Distill the tar first to make three portions of spinnable pitch. Set some pitch aside for paving if needed.
-pitch_carbonization Stabilize and carbonize pitch fibers to obtain raw carbon fiber. Weave two into a carbon mesh.
+plant_pyrolysis Heat wheat without air to produce charcoal and plant ash. Craft plant ash with bone meal for early fertilizer, or leach it in an Agitated Dissolver for potassium carbonate.
+ammonia_synthesis Synthesize ammonia under pressure using a permanent Iron Catalyst. Install a Fluid Tank Expansion Upgrade for the three gas outlets. Higher pressure raises single-pass conversion, while higher heat speeds up the batch at the cost of lower equilibrium yield; pipe the unreacted nitrogen and hydrogen back to the inlets.
+cane_pyrolysis Pyrolyze sugar cane into charcoal, plant ash, and wood vinegar. Refine wood vinegar into acetic acid in a Vacuum Still, and use the plant ash for fertilizer or potash leaching.
+kelp_pyrolysis Dried kelp yields 3 plant ash per batch along with charcoal powder and wood vinegar, well suited for bulk potassium carbonate production.
+biomass_pyrolysis Pyrolyze plant balls for high yields of plant ash and wood vinegar along with charcoal. Use the ash for potash leaching and the wood vinegar for acetic acid.
+wood_pyrolysis Distill oak logs into charcoal, plant ash, wood vinegar, and coal tar. Feed the coal tar into a Vacuum Still for organic fractions when coal is scarce.
+charcoal_milling Mill charcoal into charcoal powder for compressing carbon electrodes in a Machinera Compressor, mixing blast furnace or alumina charges, or gasifying in a Pyrolysis Furnace.
+sugar_carbonization Heat sugar to dehydrate it into charcoal powder and condensed water. This supplies farm-based carbon for electrodes and metallurgy without spending wood or coal.
+char_activation React leached char with steam at high heat to produce porous activated carbon for catalysts, catalyst supports, bio-lubricant, and gold tailings recovery. Route the byproduct carbon monoxide and hydrogen to synthesis gas blending.
+carbon_gasification React charcoal powder with carbon dioxide at high heat to produce carbon monoxide. Recycled carbon dioxide from calcination or smelting becomes reducing gas and synthesis gas feedstock.
+carbon_combustion Burn charcoal powder in oxygen for a steady supply of carbon dioxide to feed soda ash production, ammonium bicarbonate synthesis, or carbon gasification.
+oxide_reduction Reduce iron(III) oxide with carbon monoxide to recover 2 iron ingots per batch from red mud or titanomagnetite. Pipe the byproduct carbon dioxide back to carbon gasification.
+pyroligneous_distillation Distill wood vinegar under reduced pressure to recover acetic acid and reusable water. Use acetic acid to make ethyl acetate solvent or cellulose acetate film.
+ash_leaching Dissolve soluble potassium salts from plant ash in water to form ash suspension. Send the suspension to a Filter to separate leached char from potash liquor.
+ash_filtration Filter ash suspension into leached char and potash liquor. Send the liquor to an Evaporative Crystallizer for potassium carbonate, and activate the char into activated carbon.
+potash_crystallization Evaporate potash liquor to crystallize potassium carbonate and recover water for leaching. Use potassium carbonate for potash fertilizer, causticization to potassium hydroxide, or potassium chloride.
+limestone_calcination Calcine limestone into quicklime and carbon dioxide. Slake the quicklime into milk of lime or make calcium nitrate, and pipe the carbon dioxide to soda production.
+lime_slaking Slake quicklime with water to produce milk of lime (calcium hydroxide suspension) for causticizing potash into potassium hydroxide or scrubbing sulfur dioxide.
+potash_causticization React potassium carbonate with milk of lime to produce potassium hydroxide solution and precipitated calcium carbonate. Use the hydroxide for alkaline cells, potassium sulfate, or biodiesel, and recycle the chalk into calcium brine or granulated fertilizer.
+potassium_chloride_solution Neutralize potassium carbonate with hydrochloric acid to obtain potassium chloride solution (carbon dioxide vents off). Evaporate the solution in an Evaporative Crystallizer to collect crystals.
+potassium_chloride_crystals Evaporate potassium chloride solution into crystals and recover condensed water. Crafting 2 potassium chloride with bone meal gives 3 potash fertilizer, more than using raw potassium carbonate.
+sulfate_of_potash Neutralize potassium hydroxide with sulfuric acid to produce potassium sulfate and water. Use potassium sulfate for potash fertilizer or to crystallize potassium alum.
+soda_carbonation React sodium hydroxide solution with carbon dioxide to make sodium carbonate solution. Evaporate it for soda ash, smelt glass in a Pyrolysis Furnace, or carbonate it further into sodium bicarbonate.
+bicarbonate_precipitation Carbonate concentrated sodium carbonate solution under light pressure to precipitate less soluble sodium bicarbonate crystals. Calcine the crystals in a Pyrolysis Furnace to obtain soda ash.
+bicarbonate_decomposition Decompose sodium bicarbonate by heat into soda ash, carbon dioxide, and water. Recycle the carbon dioxide back to carbonation, and use soda ash for lead refining, lithium precipitation, softening, or glass.
+soda_recovery Evaporate and dry sodium carbonate solution directly into solid soda ash and recover condensed water without the bicarbonate step. Use soda ash for barite conversion, lithium or lead refining, and Machinera glassmaking.
+mirabilite_dehydration Dehydrate riverbed mirabilite into anhydrous sodium sulfate dust and water. Use sodium sulfate in Machinera glassmaking, gypsum precipitation, barium-route alkali recovery, or oil displacement agent.
+chalk_dissolution Dissolve byproduct precipitated calcium carbonate in hydrochloric acid to make calcium chloride solution (carbon dioxide vents off). Evaporate it for calcium chloride, precipitate gypsum, or feed gold tailings recovery.
+brine_drying Evaporate calcium chloride solution into dry calcium chloride crystals and recover water. Feed dry calcium chloride into a Molten Salt Electrolyzer to produce calcium granules for titanium reduction.
+carbonate_softening Precipitate calcium from calcium chloride solution with soda ash to obtain sodium chloride solution. Send the brine back to a Machinera Electrolyzer to regenerate hydrogen, chlorine, and sodium hydroxide.
+potash_recovery Carbonate surplus potassium hydroxide solution to recover solid potassium carbonate and water, and return the recovered salt to potash fertilizer or lead mother liquor recovery.
+apatite_milling Grind apatite ore into 3 apatite powder to liberate the phosphate minerals from associated fluorspar. Send the powder to an Agitated Dissolver for washing.
+apatite_washing Wash apatite powder with water to separate fluorspar concentrate and phosphate slurry. Use fluorspar to prepare molten flux, and send the slurry to a Filter.
+phosphate_filtration Filter phosphate slurry into 2 phosphate concentrate and return most of the water to washing. Process phosphate concentrate into superphosphate for fertilizer or phosphoric acid.
+single_superphosphate React phosphate concentrate with sulfuric acid to make water-soluble superphosphate for crafting phosphate fertilizer. Filter the byproduct gypsum suspension to recover gypsum dust.
+phosphoric_acid Use extra sulfuric acid at heat level 1 to extract 250 mB liquid phosphoric acid and 450 mB gypsum suspension from phosphate concentrate. Use phosphoric acid for diammonium phosphate fertilizer and lithium iron phosphate precursors.
+gypsum_filtration Filter gypsum suspension to recover Machinera gypsum dust and water. Use gypsum dust for tunnel lining segments, granulated fertilizer, or Machinera construction foam and precast walls.
+calcium_desulfurization Scrub sulfur dioxide gas with milk of lime to capture it as solid calcium sulfite and water. Oxidize the calcium sulfite in the next step to produce gypsum.
+sulfite_oxidation Oxidize calcium sulfite with oxygen and water into gypsum suspension as sulfur shifts from +4 to +6. Send the suspension to a Filter to collect gypsum dust.
+gypsum_exchange React sodium sulfate dust with calcium chloride solution to precipitate Machinera gypsum dust and sodium chloride solution. Electrolyze the sodium chloride solution in a Machinera Electrolyzer to recover chlorine and alkali.
+barite_conversion Convert barite powder with soda ash at heat level 3 to obtain barium carbonate and sodium sulfate dust. Send barium carbonate to a Pyrolysis Furnace to make barium oxide.
+barium_calcination Calcine barium carbonate at high heat into barium oxide and recyclable carbon dioxide. Hydrate the barium oxide in an Agitated Dissolver to prepare barium hydroxide solution.
+barium_hydration Hydrate barium oxide with water to make barium hydroxide solution. Use it to regenerate sodium hydroxide from sodium sulfate or neutralize it to recover precipitated barium sulfate.
+barium_sulfate_precipitation Precipitate sulfate from sodium sulfate using barium hydroxide solution to recover 300 mB of sodium hydroxide and precipitated barium sulfate. Use the precipitate for weighted drilling mud and return the alkali to bauxite leaching.
+barium_neutralization Neutralize excess barium hydroxide solution with sulfuric acid to produce water and stable precipitated barium sulfate, which can craft weighted drilling mud.
+silicate_gelation Acidify sodium silicate solution with hydrochloric acid to produce porous silica gel and sodium chloride solution. Use silica gel for acid catalysts and carbon supports, and electrolyze the brine in Machinera.
+soda_glass Smelt sand with sodium carbonate solution in a Pyrolysis Furnace to produce glass and recover carbon dioxide, without drying soda ash first.
+air_liquefaction Cool Machinera compressed air in a Refrigeration Unit to condense it into liquid air. Send liquid air to a Vacuum Still to separate nitrogen and oxygen.
+air_separation Distill liquid air in a Vacuum Still by boiling point difference into 600 mB nitrogen and 160 mB oxygen. Use nitrogen for ammonia synthesis and gas cartridges, and oxygen for roasting and oxidation.
+ammonia_absorption Dissolve ammonia gas in water to prepare weakly alkaline aqueous ammonia for ammonium bicarbonate synthesis, aluminium recovery, iron liquor recovery, and rare earth precipitation.
+ammonia_oxidation Catalytically oxidize ammonia at heat level 3 using a permanent Mixed Oxide Catalyst to produce nitric oxide and water. Route the nitric oxide to the next oxidation step on the nitric acid line.
+nitric_oxide_oxidation Oxidize nitric oxide with oxygen into nitrogen dioxide. When using two-feed water absorption for nitric acid, pipe the byproduct nitric oxide back here.
+nitrogen_absorption Absorb nitrogen dioxide in water at pressure level 1 to make nitric acid and nitric oxide without needing a Fluid Tank Expansion Upgrade. Pipe the byproduct nitric oxide back to oxidation.
+oxygen_absorption Feed nitrogen dioxide, water, and oxygen together at pressure level 2 to produce 400 mB of nitric acid in one step with no tail gas return. Requires a Fluid Tank Expansion Upgrade for the three fluid inlets.
+ammonium_sulfate Neutralize ammonia gas with sulfuric acid to produce solid ammonium sulfate. Craft it with dirt for 3 nitrogen fertilizer per unit.
+diammonium_phosphate Neutralize ammonia with phosphoric acid to produce diammonium phosphate. Craft it with dirt for 4 phosphate fertilizer per unit, twice the yield of superphosphate.
+ammonium_bicarbonate React aqueous ammonia with carbon dioxide at ambient settings to produce ammonium bicarbonate and water for low-power nitrogen fertilizer production.
+urea_synthesis Synthesize urea and water from ammonia and carbon dioxide at heat level 2 and pressure level 3. Craft urea with dirt for 4 nitrogen fertilizer per unit, or condense it with formaldehyde into urea resin.
+calcium_nitrate Neutralize quicklime with nitric acid to produce calcium nitrate and water. Craft calcium nitrate with dirt for 3 nitrogen fertilizer per unit.
+ammonia_stripping Strip dissolved ammonia from aqueous ammonia under reduced pressure to recover ammonia gas and water with some loss, so surplus aqueous ammonia can return to the gas header.
+flux_preparation Heat fluorspar concentrate and Machinera brine in a Pyrolysis Furnace to prepare molten flux and recover water. Every Molten Salt Electrolyzer metal route requires molten flux and recovers most of it each run.
+bauxite_leaching Leach bauxite with sodium hydroxide solution to dissolve aluminium into bauxite leach slurry and leave iron-rich red mud. Send the slurry to a Filter and wash the red mud for iron oxide.
+gallium_separation Filter bauxite leach slurry into sodium aluminate solution, with a 12.5% chance per batch to recover a gallium ingot for gallium sensors. Send the solution to a Refrigeration Unit; each bauxite batch rolls for gallium only here.
+aluminate_precipitation Cool sodium aluminate solution in a Refrigeration Unit to precipitate 2 aluminium hydroxide and recover 300 mB of sodium hydroxide. Return the alkali to bauxite leaching and calcine the hydroxide into alumina.
+alumina_calcination Calcine aluminium hydroxide in a Pyrolysis Furnace to produce alumina and water. Combine 2 alumina with 3 charcoal powder for an alumina charge, or use alumina to craft catalysts.
+aluminium_electrolysis Electrolyze alumina charge in a Molten Salt Electrolyzer to produce 4 aluminium ingots, 450 mB carbon dioxide, and 400 mB recovered molten flux (top up 100 mB per batch). Compress ingots into aluminium plates or smelt vanadium steel.
+aluminium_chloride Dissolve amphoteric aluminium hydroxide in hydrochloric acid to produce aluminium chloride and water. Use aluminium chloride to craft solid acid and polymerization catalysts.
+aluminium_sulfate React aluminium hydroxide with sulfuric acid to prepare aluminium sulfate solution. Crystallize it with potassium sulfate for potassium alum, or precipitate aluminium with aqueous ammonia.
+alum_crystals Cool aluminium sulfate solution with potassium sulfate in a Refrigeration Unit to crystallize 2 potassium alum. Use alum as a flocculant in gold washings and gold tailings recovery.
+aluminium_recovery Precipitate 2 aluminium hydroxide and 2 ammonium sulfate from aluminium sulfate solution using aqueous ammonia, which does not redissolve the precipitate. Return the hydroxide to the aluminium line and use ammonium sulfate for fertilizer.
+red_mud_washing Wash 4 red mud with water to recover 1 iron(III) oxide and return water. Reduce the oxide to iron ingots or prepare ferric chloride etchant; this step yields no gallium.
+aluminium_redissolution Redissolve aluminium hydroxide in sodium hydroxide to obtain gallium-free sodium aluminate solution. Because it skips filtration, it cannot be used to roll for gallium again.
+chloride_hydrolysis Precipitate aluminium hydroxide from aluminium chloride with a controlled dose of sodium hydroxide and recover sodium chloride solution for a Machinera Electrolyzer.
+copper_leaching Leach finely ground copper ore with sulfuric acid to put 5 copper units into leachate and 1 unit into copper tailings. Send leachate to hydrogen reduction and process tailings separately.
+copper_refining Reduce copper leachate with hydrogen at heat 2 and pressure 2 using a permanent Copper Catalyst to produce 4 copper ingots, 200 mB mother liquor, and 300 mB recovered sulfuric acid. Recycle the acid and refine the liquor for a fifth ingot.
+copper_liquor_recovery Reduce dilute copper mother liquor with hydrogen at heat 1 and pressure 1 using a permanent Iron Catalyst to recover the fifth copper ingot and 80 mB sulfuric acid for leaching.
+copper_tail_recovery Reduce copper tailings with hydrogen at heat 2 using a Supported Metal Catalyst (regenerable after 128 batches) to recover the sixth copper ingot, water, and depleted gangue for asphalt or tunnel linings.
+iron_leaching Leach finely ground iron ore with hydrochloric acid to dissolve 5 iron units into leachate and leave 1 unit in iron tailings. Precipitate the leachate next and recover the tailings separately.
+iron_refining Precipitate 4 iron(III) hydroxide from iron leachate with sodium hydroxide along with iron mother liquor and 300 mB sodium chloride solution. Reduce the hydroxide to ingots, electrolyze the brine, and treat the liquor with aqueous ammonia.
+iron_liquor_recovery Precipitate the remaining iron from iron mother liquor with aqueous ammonia to recover the fifth iron(III) hydroxide and condensed water before reduction to ingots.
+iron_reduction Dehydrate and reduce iron(III) hydroxide with hydrogen in a Pyrolysis Furnace to obtain iron ingots and 100 mB water for electrolysis. With Ecolera installed, water gas can substitute for hydrogen.
+iron_tail_recovery Reduce iron tailings with hydrogen at heat 2 using a Supported Metal Catalyst (regenerable after 128 batches) to recover the sixth iron ingot, water, and depleted gangue for construction.
+gold_leaching Wash finely ground gold ore with water to carry 5 gold units into gold slurry for filtration while the sixth trapped unit stays in gold tailings.
+gold_refining Filter gold slurry to capture 4 coarser gold grains and pass fine particles into gold washings. Smelt the grains in a Pyrolysis Furnace and flocculate the washings with alum for the fifth unit.
+gold_liquor_recovery Add potassium alum to gold washings so its colloid flocculates suspended fine particles and recovers the fifth gold grain and 400 mB of reusable water.
+gold_smelting Melt and cast recovered gold grains into gold ingots in a Pyrolysis Furnace with no chemical change.
+gold_tail_recovery Combine calcium chloride brine, activated carbon, and alum at heat level 1 to recover the sixth gold ingot, water, and depleted gangue from gold tailings.
+tin_leaching Leach finely ground tin ore in hot sodium hydroxide to dissolve 5 tin units into tin leachate and leave 1 unit in tin tailings. Acidify the leachate in a Catalytic Reaction Pool next.
+tin_refining Acidify tin leachate with hydrochloric acid at heat 1 to precipitate 4 tin dioxide, tin mother liquor, and 250 mB sodium chloride solution. Reduce the oxide to ingots, electrolyze the brine, and carbonate the liquor for the fifth unit.
+tin_liquor_recovery Bubble carbon dioxide into tin mother liquor at heat 1 to lower alkalinity and recover the fifth tin dioxide along with 60 mB sodium carbonate solution for soda recovery.
+tin_reduction Reduce tin dioxide with carbon monoxide in a Pyrolysis Furnace to obtain tin ingots and carbon dioxide. Return the carbon dioxide to carbon gasification.
+tin_tail_recovery Reduce tin tailings with charcoal powder at heat 3 using a Supported Metal Catalyst (regenerable after 128 batches) to recover the sixth tin ingot, depleted gangue, and 140 mB carbon monoxide.
+lead_leaching Leach finely ground lead ore with nitric acid to dissolve 5 lead units into leachate and separate 1 unit into lead tailings. Precipitate the leachate with soda ash next.
+lead_refining Precipitate 4 lead carbonate from lead leachate with soda ash while the fifth unit remains in lead mother liquor. Reduce lead carbonate in a Pyrolysis Furnace and treat the liquor with potash.
+lead_liquor_recovery Precipitate the remaining lead from lead mother liquor with potassium carbonate to recover the fifth lead carbonate and 50 mB condensed water for reduction.
+lead_reduction Decompose and reduce lead carbonate with hydrogen in a Pyrolysis Furnace to yield lead ingots, carbon dioxide, and water. Recycle the gas to gasification and water to electrolysis.
+lead_tail_recovery Reduce lead tailings with carbon monoxide at heat 2 using a Supported Metal Catalyst (regenerable after 128 batches) to recover the sixth lead ingot, carbon dioxide, and depleted gangue for construction.
+copper_culture_leaching Optional Ecolera route that uses culture medium to cut sulfuric acid from 600 mB to 400 mB per batch and run faster. The leachate, tailings, and 6-ingot copper chain stay the same.
+iron_gas_reduction Optional Ecolera route at heat 2 that reduces iron(III) hydroxide directly with water gas, using both its carbon monoxide and hydrogen to save electrolysis power and time with the same iron yield.
+manganese_grinding Mill pyrolusite into 3 manganese dioxide concentrate for crafting alkaline manganese cells and mixed oxide catalysts, or roast it for manganese smelting.
+manganese_roasting Reduce manganese dioxide concentrate with carbon monoxide in a Pyrolysis Furnace to produce manganese(II) oxide for molten electrolysis. Pipe the byproduct carbon dioxide back to gasification.
+manganese_electrolysis Electrolyze manganese(II) oxide in molten flux to produce 2 manganese ingots, 100 mB oxygen, and 200 mB recovered flux (top up 100 mB per batch). Use manganese for wear-resistant steel and nickel manganese cobalt cathodes.
+manganese_steel Alloy iron ingots, manganese ingots, and charcoal powder at heat 3 into 4 manganese steel ingots for oil rigs, vehicle chassis and bearings, or upgrading into vanadium steel.
+perovskite_leaching Leach perovskite with hydrochloric acid to separate 2 titanium dioxide and 300 mB calcium chloride solution. Reduce titanium dioxide to titanium or craft polymerization catalysts, and evaporate the brine for calcium.
+calcium_electrolysis Electrolyze dry calcium chloride in a Molten Salt Electrolyzer because metallic calcium cannot deposit from water. Each batch yields calcium granules for titanium reduction, 120 mB chlorine, and 180 mB recovered flux.
+titanium_reduction Reduce titanium dioxide with calcium granules at heat 3 to produce titanium ingots and 2 quicklime. Use titanium for tunnel boring machines and engineering chestplates, and slake the quicklime into milk of lime.
+magnetite_roasting Roast vanadiferous titanomagnetite in oxygen to separate 2 iron(III) oxide, 1 vanadium pentoxide, and 2 titanium dioxide. Use vanadium pentoxide for vanadium steel and vanadium catalysts, and iron oxide for iron or etchant.
+vanadium_alloy Reduce vanadium pentoxide with aluminium at heat 3 and alloy the vanadium into manganese steel for 5 vanadium steel ingots and 1 alumina. Use vanadium steel for the reinforced tunnel borer and return alumina to the aluminium line.
+rare_earth_crushing Mill rare earth ore into 2 rare earth concentrate. Leach the concentrate for rare earth alloy production, or use it directly to craft zeolite catalysts.
+rare_earth_leaching Leach rare earth concentrate with hydrochloric acid to dissolve rare earths into rare earth slurry while leaving insoluble barite suspended. Send the slurry to a Filter next.
+rare_earth_filtration Filter rare earth slurry into barite concentrate and rare earth chloride solution. Grind barite for drilling mud or barium compounds, and send the solution to a Catalytic Reaction Pool.
+rare_earth_oxide Precipitate and calcine rare earth chloride solution with aqueous ammonia at heat 2 to produce 2 mixed rare earth oxides and 300 mB condensed water. Electrolyze the oxides in a Molten Salt Electrolyzer next.
+rare_earth_alloy Electrolyze mixed rare earth oxides in molten flux to produce 2 rare earth alloy, 150 mB oxygen, and 190 mB recovered flux. Craft rare earth magnets for oil prospectors, magnetic work boots, powered exoskeleton leggings, and electric drive conversion kits.
+argentite_concentration Wash argentite ore with water to separate byproduct barite concentrate and argentite slurry. Use barite for drilling mud and send the slurry to a Filter.
+silver_filtration Filter argentite slurry into 2 silver concentrate and return 420 mB water to washing. Roast the concentrate in a Pyrolysis Furnace to produce silver ingots.
+silver_roasting Roast silver concentrate in oxygen to recover 2 Machinera silver ingots and 100 mB sulfur dioxide. Macerate silver into dust for conductive paste and send sulfur dioxide to the sulfuric acid line.
+silver_paste Disperse Machinera silver dust in glycerol to produce 4 conductive silver paste for crafting detectors, gallium sensors, and traction batteries.
+zeolite_regeneration Burn off coke deposits on a spent Zeolite Catalyst with oxygen in a Pyrolysis Furnace, restoring full activity and releasing carbon dioxide. Pipes can extract spent catalysts from pools and return regenerated ones automatically.
+metal_regeneration Reduce the oxide layer on a spent Supported Metal Catalyst with hydrogen in a Pyrolysis Furnace, restoring full activity and producing condensed water without consuming fresh catalyst.
+polymer_regeneration Wash polymer residue out of a spent Polymerization Catalyst with ethyl acetate in an Agitated Dissolver, restoring full activity so it can return straight to the polymerization pool.
+coal_pyrolysis Pyrolyze coal without air to produce 2 Machinera coke, 600 mB coal tar, and 300 mB synthesis gas. Distill coal tar in a Vacuum Still for organic feedstocks and feed synthesis gas to methanol or diesel synthesis.
+tar_distillation Distill coal tar in a Vacuum Still into coal light oil for organic synthesis, heavy tar oil for lubricant refining, and coal tar pitch for paving binder or spinning pitch.
+light_oil_fractionation Fractionate coal light oil into benzene for styrene, phenol for phenolic resin, and cracked naphtha for separating butadiene, p-xylene, and mixed olefins.
+tar_oil_fractionation Fractionate heavy tar oil into lubricant distillate for hydrorefining, coal tar pitch for paving or carbon fiber, and residual phenol for phenolic resin.
+creosote_refining Refine byproduct creosote from a Machinera Coke Kiln in a Vacuum Still into phenol, heavy tar oil, and coal tar pitch for downstream chemical lines.
+coal_water_gas Gasify coal dust with steam in a Pyrolysis Furnace to produce 900 mB of synthesis gas (equal volumes of carbon monoxide and hydrogen) for large-scale methanol and synthetic diesel production.
+syngas_blending Blend equal volumes of carbon monoxide and hydrogen into 400 mB of standard synthesis gas so gas from gasification or char activation can feed methanol and synthetic diesel lines.
+shift_conversion Shift carbon monoxide with steam at heat 1 using a permanent Iron Catalyst to generate 180 mB hydrogen and 200 mB carbon dioxide. This cuts electrolysis power draw and supplies carbon dioxide for soda production.
+methanol_synthesis Synthesize methanol from synthesis gas and extra hydrogen at heat 2 and pressure 2 using a permanent Copper Catalyst. Methanol feeds formaldehyde, methanol-to-olefins, biodiesel, and clear acrylic monomers.
+synthetic_diesel Synthesize synthetic diesel and water from synthesis gas and hydrogen at heat 2 and pressure 2 using a permanent Iron Catalyst, with a 15% chance per batch to yield synthetic wax. Use synthetic diesel in vehicles or blend it into premium fuel, and hydrocrack wax for extra diesel.
+wax_cracking Hydrocrack synthetic wax with hydrogen at heat 3 and pressure 2 using a Zeolite Catalyst (regenerable with oxygen after 128 batches) to recover 180 mB of synthetic diesel.
+methanation Reduce carbon dioxide with hydrogen at heat 2 and pressure 2 using a permanent Iron Catalyst to produce methane and water for steam reforming or pyrolysis into carbon.
+methane_reforming Reform methane with steam at heat 3 and pressure 1 using a permanent Mixed Oxide Catalyst to produce 320 mB synthesis gas and 300 mB separate hydrogen. This converts biogas or natural gas into hydrogen-rich feedstock.
+methane_pyrolysis Crack methane without air in a Pyrolysis Furnace to obtain 1 charcoal powder and 700 mB hydrogen. Surplus methane turns into electrode carbon and hydrogen without carbon dioxide emissions.
+methanol_oxidation Partially oxidize methanol with oxygen at heat 2 using a permanent Mixed Oxide Catalyst to produce aqueous formaldehyde and water for phenolic and urea resin condensation.
+olefin_synthesis Convert methanol into mixed olefins and water at heat 2 and pressure 1 using a Zeolite Catalyst (regenerable after 128 batches). Distill the olefins to make plastics and solvents without crude oil.
+ecological_syngas Optional Ecolera route at heat 2 and pressure 1 using a permanent Iron Catalyst to convert Ecolera water gas and hydrogen directly into 620 mB synthetic diesel without gasification and at lower energy cost.
+natural_gas_feed Optional Ecolera route that separates Ecolera natural gas in a Vacuum Still into 800 mB methane, 100 mB ethane, and 50 mB propane for reforming and olefin dehydrogenation.
+oil_berry_press Press Machinera oil berries with water for 500 mB vegetable oil and 2 press cake, the highest-yield crop route. Turn vegetable oil into biodiesel, soap, or bio-lubricant, and process press cake into fertilizer or biogas.
+seed_oil_press Press pumpkin seeds with water for 300 mB vegetable oil and 1 press cake so farms can start oil processing without oil berries.
+sunflower_oil Press sunflowers with water for 300 mB vegetable oil and 1 press cake. Craft press cake with bone meal for fertilizer or process it in an Agitated Dissolver for fertilizer and biomass.
+starch_milling Mill potatoes in a Low-Speed Mill into starch. Hydrolyze starch with acid in an Agitated Dissolver to make sugar solution for ethanol.
+cellulose_separation Separate 2 cellulose and 300 mB biomass from Machinera bio chaff using sodium hydroxide. Hydrolyze cellulose for sugar or make cellulose acetate film, and send biomass to a Machinera Fermenter.
+starch_hydrolysis Hydrolyze starch with hydrochloric acid in an Agitated Dissolver into 400 mB sugar solution. Evaporate the solution in an Evaporative Crystallizer to collect glucose.
+cellulose_hydrolysis Hydrolyze cellulose with sulfuric acid into 420 mB sugar solution. Cellulose is harder to break down than starch, so each batch takes longer for slightly more sugar solution.
+glucose_crystals Concentrate sugar solution in an Evaporative Crystallizer to obtain 2 glucose crystals and 200 mB water. Ferment glucose in a Catalytic Reaction Pool to produce ethanol.
+ethanol_fermentation Ferment glucose in water to produce 240 mB Machinera ethanol and 200 mB carbon dioxide. Burn ethanol for power, or use it to make biodiesel, fuel ether, ethyl acetate, or ethylene.
+culture_ethanol Optional Ecolera route that adds culture medium to glucose fermentation, shortening batch time and raising ethanol output from 240 mB to 300 mB alongside 240 mB carbon dioxide.
+oil_hydrolysis Hydrolyze vegetable oil with water at heat 2 and pressure 2 into fatty acids and crude glycerol. Use fatty acids for ester lubricant base oil or sodium soap.
+saponification Saponify vegetable oil with sodium hydroxide at heat 1 to produce 4 sodium soap and 150 mB crude glycerol. Use soap for drilling mud, oil displacement agent, and solid lubricant, and distill the crude glycerol.
+soap_recovery Neutralize fatty acids with sodium hydroxide at ambient settings to make 3 sodium soap and 60 mB water, with no glycerol byproduct.
+biodiesel_ethanol Transesterify vegetable oil with ethanol and a small potassium hydroxide feed at heat 1 and pressure 1 to produce 360 mB biodiesel and 150 mB crude glycerol. Requires a Fluid Tank Expansion Upgrade for the three fluid inlets.
+biodiesel_methanol Transesterify vegetable oil with methanol and sodium hydroxide at heat 1 and pressure 1 for faster batches yielding 330 mB biodiesel and 150 mB crude glycerol. Requires a Fluid Tank Expansion Upgrade for the three fluid inlets.
+glycerol_distillation Distill crude glycerol under reduced pressure to obtain 80 mB pure glycerol and 50 mB water. Use glycerol for conductive silver paste or ester lubricant synthesis.
+ester_lubricant Esterify fatty acids with glycerol at heat 1 and pressure 1 using a permanent Solid Acid Catalyst to produce 260 mB synthetic ester oil and 80 mB water. Purify it with activated carbon next for petroleum-free lubricant.
+bio_lubricant Purify synthetic ester oil with activated carbon to obtain 220 mB lubricating oil without crude oil, then use it to make solid lubricant for bearings and hydraulic cylinders.
+oil_cake_recovery Process press cake with water in an Agitated Dissolver to recover 2 Machinera fertilizer and 250 mB biomass. Send the biomass to a Machinera Fermenter for biogas and extra fertilizer.
+grease_block Thicken lubricating oil with sodium soap into 4 solid lubricant blocks, required for crafting self-lubricating bearings and hydraulic cylinders.
+gas_cartridge Fill a Machinera steel casing with 1000 mB nitrogen to craft a gas injection cartridge. Insert it into a Pumpjack after decline to run gas recovery once per oil field.
+crude_distillation Distill 3000 mB crude oil in a Crude Distillation Tower into 750 mB naphtha, 1200 mB gas oil fraction, and 950 mB heavy oil. Assemble the multiblock tower with casing, column sections, and condensers first.
+vacuum_distillation Distill heavy oil under reduced pressure into 450 mB vacuum gas oil for hydrocracking, 250 mB lubricant distillate for refining, and 220 mB vacuum residue for paving binder.
+diesel_hydrotreatment Hydrotreat gas oil fraction with hydrogen at heat 2 and pressure 2 using a Supported Metal Catalyst (regenerable after 128 batches) to yield 560 mB diesel and 1 sulfur filter cake. Wash and filter the cake to recover sulfur dust.
+sulfur_recycling Filter recovered sulfur suspension to collect Machinera sulfur dust and return 200 mB water to washing. Use sulfur dust for rubber vulcanization or sulfuric acid production.
+sulfur_wash Disperse 2 sulfur filter cakes from diesel hydrotreating in water to make recovered sulfur suspension for filtration into sulfur dust.
+gas_oil_cracking Hydrocrack vacuum gas oil with hydrogen at heat 3 and pressure 2 using a Zeolite Catalyst (regenerable after 128 batches) into 260 mB diesel, 100 mB refinery gas, and 100 mB cracked naphtha. Requires a Fluid Tank Expansion Upgrade for the three fluid outlets.
+refinery_gas_separation Separate refinery gas in a Vacuum Still into 80 mB methane for reforming, 100 mB ethane for ethylene, and 90 mB propane for propylene.
+naphtha_cracking Steam-crack naphtha at heat 3 using a Zeolite Catalyst (regenerable after 128 batches) into 250 mB mixed olefins, 100 mB propane, and 40 mB refinery gas. Requires a Fluid Tank Expansion Upgrade for the three fluid outlets.
+lube_refining Hydrorefine and dewax lubricant distillate at heat 2 and pressure 1 using a Supported Metal Catalyst (regenerable after 128 batches) to produce 200 mB lubricating oil and 1 synthetic wax. Crack the wax into synthetic diesel.
+coal_pitch_processing Mix coal tar pitch with sand to make 3 paving binder so bases without an oil field can still build asphalt roads.
+residue_processing Mix vacuum residue with sand to produce 4 paving binder per batch, faster and higher yield than coal tar pitch.
+fuel_ether React isobutene with ethanol at heat 1 and pressure 2 using a permanent Solid Acid Catalyst to make 200 mB fuel additive for blending premium fuel.
+premium_refining Upgrade diesel with fuel additive at heat 2 and pressure 2 using a Supported Metal Catalyst (regenerable after 128 batches) into 520 mB premium fuel, the highest-energy fuel (224 FE/mB) for heavy vehicles and generators.
+premium_synthetic Upgrade coal-derived synthetic diesel with fuel additive at heat 2 and pressure 2 using a Supported Metal Catalyst (regenerable after 128 batches) into 500 mB premium fuel without needing crude oil.
+renewable_diesel Hydrodeoxygenate biodiesel with hydrogen at heat 2 and pressure 2 using a Supported Metal Catalyst (regenerable after 128 batches) into 440 mB premium fuel, 30 mB methane, and 40 mB water. Requires a Fluid Tank Expansion Upgrade for the three fluid outlets.
+olefin_separation Distill mixed olefins by chain length into 100 mB ethylene, 80 mB propylene, and 50 mB isobutene for polymers, solvents, fuel additives, and acrylic monomers.
+light_oil_separation Separate cracked naphtha in a Vacuum Still into 60 mB butadiene for synthetic rubber, 60 mB p-xylene for polyester, and 60 mB mixed olefins for monomer separation.
+ethanol_dehydration Dehydrate ethanol at heat 2 using a permanent Solid Acid Catalyst to produce 150 mB ethylene and 80 mB water for polyethylene and ethylene glycol lines from farm ethanol.
+ethene_hydration Hydrate ethylene with steam at heat 2 and pressure 2 using a permanent Solid Acid Catalyst to produce 160 mB Machinera ethanol from coal or petroleum lines.
+ethane_dehydrogenation Dehydrogenate ethane at heat 3 using a permanent Mixed Oxide Catalyst to yield 150 mB ethylene and 150 mB hydrogen. Use ethylene for polymers or alkylation and route hydrogen to refining.
+propane_dehydrogenation Dehydrogenate propane at heat 3 using a permanent Mixed Oxide Catalyst to yield 150 mB propylene and 150 mB hydrogen. Feed propylene to polypropylene or isopropanol production.
+ethyl_chloride React ethanol with hydrochloric acid at heat 1 using a permanent Solid Acid Catalyst to make 150 mB chloroethane and 100 mB water. Feed chloroethane to elimination to make ethylene and potassium chloride.
+alkene_elimination Eliminate chloroethane with potassium hydroxide in ethanol at heat 1 to produce 120 mB ethylene, 1 potassium chloride, and 60 mB recovered ethanol. Requires a Fluid Tank Expansion Upgrade for the three fluid inlets.
+ethanol_oxidation Partially oxidize ethanol with oxygen at heat 1 using a permanent Copper Catalyst to produce 170 mB acetaldehyde and 90 mB water. Oxidize acetaldehyde next to make acetic acid.
+aldehyde_oxidation Oxidize acetaldehyde with oxygen at heat 1 using a permanent Mixed Oxide Catalyst to produce 170 mB acetic acid for ethyl acetate solvent and cellulose acetate film.
+ethyl_acetate Esterify acetic acid with ethanol at heat 1 and pressure 1 using a permanent Solid Acid Catalyst to yield 280 mB ethyl acetate and 100 mB water. Use ethyl acetate to regenerate polymerization catalysts or blend industrial solvent.
+ester_hydrolysis Hydrolyze surplus ethyl acetate with water at heat 1 using a permanent Solid Acid Catalyst to convert it back into 130 mB acetic acid and 130 mB ethanol.
+propylene_hydration Hydrate propylene with steam at heat 2 and pressure 2 using a permanent Solid Acid Catalyst to produce 170 mB isopropanol. Oxidize isopropanol next to make acetone.
+isopropanol_oxidation Oxidize isopropanol with oxygen at heat 1 using a permanent Copper Catalyst to produce 150 mB acetone and 80 mB water. Blend acetone with ethyl acetate next for industrial solvent.
+solvent_blend Blend 150 mB acetone with 100 mB ethyl acetate at ambient settings to make 250 mB industrial solvent for resin impregnation, nickel-cobalt separation, iridium concentration, and lithium cell kits.
+benzene_alkylation Alkylate benzene with ethylene at heat 2 and pressure 2 using a Zeolite Catalyst (regenerable after 128 batches) to make 220 mB ethylbenzene for styrene production.
+styrene_synthesis Dehydrogenate ethylbenzene at heat 3 using a permanent Iron Catalyst to produce 190 mB styrene and 80 mB hydrogen. Polymerize styrene for rigid insulators and reuse the hydrogen.
+glycol_synthesis Oxidize and hydrate ethylene with oxygen and water at heat 2 and pressure 2 using a Supported Metal Catalyst (regenerable after 128 batches) to produce 300 mB ethylene glycol for polyester synthesis. Requires a Fluid Tank Expansion Upgrade for the three fluid inlets.
+xylene_oxidation Oxidize p-xylene with oxygen at heat 2 and pressure 2 using a permanent Mixed Oxide Catalyst to yield 3 terephthalic acid and 140 mB water for polyester resin synthesis.
+methacrylic_synthesis Selectively oxidize isobutene with oxygen at heat 2 and pressure 1 using a permanent Mixed Oxide Catalyst to produce 130 mB methacrylic acid and 80 mB water for esterification with methanol.
+methyl_methacrylate Esterify methacrylic acid with methanol at heat 1 and pressure 1 using a permanent Solid Acid Catalyst to make 180 mB methyl methacrylate and 60 mB water for clear acrylic resin.
+ethylene_polymerization Polymerize ethylene at heat 1 and pressure 2 using a Polymerization Catalyst (regenerable with ethyl acetate after 128 batches) into 3 polyethylene for corrosion-resistant linings and oil displacement agent.
+propylene_polymerization Polymerize propylene at heat 1 and pressure 2 using a Polymerization Catalyst (regenerable after 128 batches) into 3 polypropylene for molding electrical insulators.
+styrene_polymerization Polymerize styrene at heat 1 and pressure 1 using a Polymerization Catalyst (regenerable after 128 batches) into 2 polystyrene for molding rigid electrical insulators.
+acrylic_polymerization Polymerize methyl methacrylate at heat 1 and pressure 1 using a Polymerization Catalyst (regenerable after 128 batches) into 2 clear acrylic resin for pressing engineering helmet visors.
+butadiene_polymerization Polymerize butadiene at heat 1 and pressure 2 using a Polymerization Catalyst (regenerable after 128 batches) into 2 polybutadiene rubber ready for sulfur blending and crosslinking.
+pet_synthesis Condense terephthalic acid and ethylene glycol at heat 2 using a permanent Mixed Oxide Catalyst into 4 polyester resin and 120 mB water. Spin polyester in a Polymer Molding Press into reinforcement tape.
+phenolic_condensation Condense phenol and formaldehyde at heat 1 and pressure 1 using a permanent Solid Acid Catalyst into 3 phenolic resin and 80 mB water. Craft phenolic layup with fiber tape to laminate panels without solvent.
+urea_condensation Condense urea and formaldehyde at heat 1 using a permanent Solid Acid Catalyst into 3 urea resin and 100 mB water. Craft urea resin layup for higher-yield composite panel lamination.
+acetate_esterification Esterify cellulose with acetic acid at heat 1 using a permanent Solid Acid Catalyst to produce 3 cellulose acetate film and 60 mB water for crafting composite layups.
+rubber_blending Blend polybutadiene rubber, Machinera rubber, and sulfur dust at heat 1 into 4 rubber compound. Heat it in a Pyrolysis Furnace next to crosslink it into elastomer.
+rubber_crosslinking Heat rubber compound in a Pyrolysis Furnace to form sulfur crosslinks and produce abrasion-resistant synthetic elastomer, which molds into 3 elastomer seals.
+elastomer_molding Mold synthetic elastomer in a Polymer Molding Press into 3 elastomer seals for hydraulic cylinders, bearings, metering pipettes, and magnetic work boots.
+rubber_seal Mold 2 Machinera reinforced rubber directly into 1 elastomer seal in a Polymer Molding Press so early workshops can get started before building a synthetic rubber line.
+lining_molding Mold polyethylene into 2 corrosion-resistant linings in a Polymer Molding Press for crafting parallel reaction chambers and metering pipettes.
+insulator_molding Mold polypropylene into 3 electrical insulators in a Polymer Molding Press for diesel engines, traction batteries, assemblers, and engineering armor.
+rigid_insulator Mold polystyrene into 2 electrical insulators in a Polymer Molding Press so coal-tar benzene and styrene can also supply electrical parts.
+visor_forming Press clear acrylic resin into 2 clear visors in a Polymer Molding Press for crafting the smart engineering helmet.
+fiber_spinning Melt-spin and weave polyester resin into 2 reinforcement tape in a Polymer Molding Press for crafting urea and phenolic composite layups.
+resin_impregnation Impregnate urea resin layup with 100 mB industrial solvent in an Agitated Dissolver to make resin prepreg, which laminates into 3 fiber-reinforced panels.
+lamination Press and cure resin prepreg in a Polymer Molding Press into 3 fiber-reinforced panels for tunnel linings, traction batteries, engineering armor, and assemblers.
+phenolic_lamination Laminate phenolic layup directly into 2 fiber-reinforced panels in a Polymer Molding Press. Yield is lower than the prepreg route, but no industrial solvent is needed.
+granulated_fertilizer Granulate nitrogen, phosphate, and potash fertilizers with press cake, chalk, gypsum dust, and water at heat 1 to produce 7 compound fertilizer and 80 mB water, 3 more than workbench crafting. Requires an Item Tray Upgrade for the six solid inputs.
+culture_granulation Optional Ecolera route at heat 1 (requires an Item Tray Upgrade) that replaces water with culture medium in six-solid granulation, running faster and raising output from 7 to 8 compound fertilizer.
+alloy_sorting Co-process five ores and charcoal powder at heat 2 and pressure 1 using a Supported Metal Catalyst (regenerable after 128 batches) to output six concentrates plus titanium and gypsum slurries. Requires an Item Tray Upgrade and trades some byproducts for a compact combined line.
+titanium_filtration Filter titanium fines slurry from mixed ore separation to collect 2 titanium dioxide and 300 mB water. Use titanium dioxide for titanium reduction or polymerization catalysts.
+culture_rare_earth Optional Ecolera route that uses culture medium to cut hydrochloric acid in rare earth leaching from 600 mB to 400 mB in less time. The slurry and barite recovery stay unchanged.
+culture_ash_wash Optional Ecolera route that washes plant ash with 250 mB culture medium in place of 500 mB water to produce 600 mB ash suspension (100 mB more per batch) for higher potash recovery.
+oil_cake_digestion Optional Ecolera route that digests press cake directly with culture medium into 3 Machinera fertilizer and 480 mB biogas without separate biomass fermentation. Purify the biogas into methane and carbon dioxide.
+solvent_recovery Optional Ecolera route that uses culture medium during resin impregnation to produce resin prepreg while recovering 40 mB of the 100 mB industrial solvent.
+tailings_binding Optional Ecolera route at heat 1 that binds 3 depleted gangue, 1 paving binder, and 1 gravel with culture medium into 20 asphalt mix, using less paving binder than crafting.
+waste_heat_activation Optional Ecolera route that activates leached char with Ecolera water gas in a Pyrolysis Furnace to produce 1 activated carbon and 80 mB carbon monoxide with no external steam and lower power draw.
+spodumene_milling Mill 1 spodumene ore into 1 spodumene concentrate in a Low-Speed Mill. Both the lithium carbonate battery line and the metallic lithium route start from this concentrate.
+spodumene_activation Heat spodumene concentrate in a Pyrolysis Furnace to transform its crystal structure into activated spodumene so sulfuric acid can leach its lithium.
+lithium_leaching Leach activated spodumene with sulfuric acid to transfer lithium into 500 mB lithium leachate and leave aluminosilicate residue. Filter the leachate next and mill the residue into construction filler.
+lithium_filtration Filter lithium leachate to remove suspended gangue and obtain 400 mB purified lithium liquor and 1 depleted gangue. Precipitate lithium carbonate from the liquor with soda ash next.
+lithium_precipitation Precipitate 1 lithium carbonate and 300 mB sodium sulfate mother liquor from purified lithium liquor using soda ash. Reserve lithium carbonate for battery cathodes and cell kits, and crystallize the mother liquor for sodium sulfate.
+aluminosilicate_milling Mill aluminosilicate residue from lithium leaching into depleted gangue for asphalt mix or tunnel lining segments. No further lithium can be recovered from it.
+lithium_chlorination Convert lithium carbonate into lithium chloride solution and carbon dioxide with hydrochloric acid at heat 1 and pressure 1. Use this branch only when you need metallic lithium dust for Machinera, as it consumes cathode carbonate.
+lithium_crystallization Evaporate lithium chloride solution into hydrated lithium chloride and 200 mB water. Dry the hydrated crystals in a Pyrolysis Furnace before feeding a Molten Salt Electrolyzer.
+lithium_drying Dehydrate hydrated lithium chloride in a Pyrolysis Furnace into anhydrous lithium salt charge and 50 mB water. Only the dry charge can enter the Molten Salt Electrolyzer.
+lithium_electrolysis Electrolyze anhydrous lithium salt charge in molten flux to obtain 1 Machinera lithium dust, 100 mB chlorine, and 400 mB recovered flux (top up 100 mB per batch). Route chlorine to etchant regeneration or iodine recovery.
+sphalerite_milling Mill 1 sphalerite ore into 1 sphalerite concentrate to start zinc production for alkaline manganese cells.
+sphalerite_roasting Roast sphalerite concentrate with oxygen in a Pyrolysis Furnace into zinc calcine (zinc oxide) and 200 mB sulfur dioxide. Leach the calcine next and send sulfur dioxide to sulfuric acid production.
+zinc_leaching Leach zinc calcine with hydrochloric acid to obtain 700 mB zinc leachate and 1 depleted gangue. Send the leachate to a Filter and keep the gangue for construction.
+zinc_filtration Filter zinc leachate to remove fine solids and obtain 600 mB purified zinc liquor and 1 depleted gangue. Send the liquor to an Evaporative Crystallizer next.
+zinc_crystallization Evaporate purified zinc liquor to collect hydrated zinc salt and 350 mB water. Dehydrate the salt in a Pyrolysis Furnace before molten electrolysis.
+zinc_drying Dehydrate hydrated zinc salt in a Pyrolysis Furnace into anhydrous zinc salt charge and 50 mB water so dry salt feeds the Molten Salt Electrolyzer.
+zinc_electrolysis Electrolyze anhydrous zinc salt charge in molten flux to produce 4 zinc ingots, 200 mB chlorine, and 400 mB recovered flux. Craft zinc ingots with manganese dioxide concentrate into dry alkaline cell assemblies.
+manganese_cell_filling Fill a dry alkaline cell assembly with 100 mB potassium hydroxide solution in an Agitated Dissolver to seal 2 alkaline manganese cells for oil prospectors, multiblock assemblers, and Machinera single-use batteries.
+nickel_copper_milling Mill 1 nickel-copper sulfide ore into 1 dedicated concentrate. Processing one ore through the full chain yields 4 nickel ingots, 1 copper ingot, plus cobalt and platinum-group byproducts.
+nickel_copper_roasting Roast nickel-copper concentrate with oxygen in a Pyrolysis Furnace into calcine and 400 mB sulfur dioxide. Leach the calcine next and send sulfur dioxide to the acid line.
+nickel_copper_leaching Leach nickel-copper calcine with sulfuric acid to dissolve nickel, copper, and cobalt into 1000 mB leachate while concentrating platinum-group minerals into the filter cake. Process the leachate and cake on separate lines.
+mixed_copper_recovery Reduce copper selectively from nickel-copper-cobalt leachate with hydrogen at heat 2 and pressure 2 using a permanent Copper Catalyst to recover 1 copper ingot, 100 mB sulfuric acid, and 800 mB nickel-cobalt liquor.
+nickel_cobalt_separation Extract nickel-cobalt liquor with 100 mB industrial solvent at heat 1 and pressure 1 to split it into 600 mB nickel-rich liquor for nickel reduction and 200 mB cobalt mother liquor for cobalt precipitation.
+nickel_reduction Reduce nickel-rich liquor with hydrogen at heat 2 and pressure 2 using a permanent Iron Catalyst to recover 4 nickel ingots and 100 mB sulfuric acid. Use nickel for nickel manganese cobalt cathodes and return the acid to leaching.
+cobalt_precipitation Precipitate cobalt mother liquor with sodium hydroxide at heat 2 and pressure 2 for 1 guaranteed cobalt precipitate and 100 mB sodium sulfate mother liquor, plus a 12.5% chance of a second precipitate at default settings (raising pressure to 3 increases the bonus chance slightly). Calcine 8 precipitates at a time, and combine 3 liquor batches for sodium sulfate crystallization.
+pgm_recovery Wash platinum-group filter cake with water at heat 2 and pressure 2 for 1 guaranteed platinum-group residue and 1 depleted gangue, plus a 6.25% chance of a second residue at default settings (raising pressure to 3 increases the bonus chance slightly). Collect 32 residues to concentrate an iridium charge.
+cobalt_calcination Calcine 8 cobalt precipitates in a Pyrolysis Furnace into 1 cobalt oxide feed and 100 mB water for nickel manganese cobalt cathode production.
+iridium_concentration Concentrate 32 platinum-group residues with 200 mB industrial solvent at heat 2 and pressure 2 using a Supported Metal Catalyst (regenerable after 128 batches) into 1 iridium-bearing charge and 1 depleted gangue with no random roll.
+iridium_refining Electrolyze 1 iridium-bearing charge in molten flux to yield 1 guaranteed Machinera iridium shard and 400 mB recovered flux (top up 100 mB per batch). Use iridium shards for ternary lithium batteries or compress 9 into iridium ore.
+lfp_precursor React iron dust, lithium carbonate, and phosphoric acid at heat 1 and pressure 1 to produce 1 lithium iron phosphate precursor and 100 mB carbon dioxide. Sinter the precursor in a Pyrolysis Furnace next.
+lfp_sintering Sinter 1 lithium iron phosphate precursor in a Pyrolysis Furnace into 2 cathodes, the exact amount needed to assemble 1 Machinera lithium iron phosphate battery.
+nmc_precursor Combine nickel ingot, manganese ingot, cobalt oxide feed, and lithium carbonate in oxygen at heat 2 and pressure 2 to make 1 nickel manganese cobalt precursor and 100 mB carbon dioxide. Sinter it with oxygen next.
+nmc_sintering Sinter nickel manganese cobalt precursor with 100 mB oxygen in a Pyrolysis Furnace to obtain 2 cathodes for upgrading a Machinera lithium iron phosphate battery into a ternary lithium battery.
+lithium_cell_kit Prepare 4 lithium cell assembly kits from lithium carbonate, 4 battery separators, and 200 mB industrial solvent at heat 1 and pressure 1. Each Machinera lithium iron phosphate battery takes 1 kit, so one batch supplies 4 batteries.
+vanadium_oxidation Catalytically oxidize sulfur dioxide with oxygen at heat 2 and pressure 1 using a permanent Vanadium Catalyst to produce 200 mB Machinera sulfur trioxide faster and cheaper than a heated pool. Absorb sulfur trioxide in an ambient Machinera Chemical Reaction Pool for sulfuric acid.
+sulfate_crystallization Evaporate 300 mB sodium sulfate mother liquor to recover Machinera sodium sulfate dust and 200 mB water. Pool liquor from lithium precipitation, cobalt precipitation (3 batches per run), and Machinera neutralization here.
+ferric_etchant Dissolve iron(III) oxide (from red mud washing or titanomagnetite roasting) in hydrochloric acid at heat 1 to prepare 800 mB ferric chloride etchant for etching copper-clad boards in a Machinera Heated Chemical Reaction Pool.
+etchant_copper_recovery React 400 mB spent etchant with iron dust at heat 1 to displace 2 small piles of copper dust and leave 400 mB ferrous waste liquor. Compress 9 small piles into copper dust and chlorinate the liquor next.
+etchant_regeneration Oxidize 400 mB ferrous waste liquor with 100 mB chlorine at heat 1 and pressure 1 to regenerate 300 mB ferric chloride etchant and 100 mB saline wastewater. Top up the 100 mB shortfall with fresh etchant and neutralize the wastewater.
+wastewater_treatment Neutralize 100 mB saline wastewater (from etchant regeneration, steel pickling, or kelp iodine) with 50 mB sodium hydroxide to dispose of spent salts safely and recover 50 mB clean water.
+pulp_washing Filter 1000 mB paper pulp from Machinera pulping into 4 washed paper fibers and 600 mB water. Compress 4 washed fibers in a Machinera Compressor to produce 12 sheets of paper.
+pulp_char Carbonize 4 wood pulp residues in a Pyrolysis Furnace to recover 1 charcoal powder for carbon-bearing iron charges or carbon electrodes.
+biogas_purification Purify 250 mB Machinera biogas in a Vacuum Still into 180 mB methane for steam reforming and 70 mB carbon dioxide for soda production.
+syngas_separation Split 400 mB synthesis gas in a Vacuum Still into 200 mB carbon monoxide and 200 mB hydrogen with no volume loss. Route the carbon monoxide to water-gas shift when you need more hydrogen.
+crude_spinning_pitch Concentrate 600 mB coal tar directly into 1 spinnable pitch in a Pyrolysis Furnace for early carbon fiber before tar distillation is built. Extrude spinnable pitch into precursor fiber in a Machinera Metal Former.
+refined_spinning_pitch Convert 120 mB distilled coal tar pitch into 3 spinnable pitch in a Pyrolysis Furnace, far more efficient than using raw coal tar. Balance coal tar pitch allocation between carbon fiber and paving binder.
+pitch_carbonization Stabilize and carbonize pitch precursor fiber in a Pyrolysis Furnace into 1 Machinera raw carbon fiber. Weave 2 into carbon mesh for carbon plates, or craft composite layups.
