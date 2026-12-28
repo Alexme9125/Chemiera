@@ -134,6 +134,16 @@ final class Mining {
         return flags >>> 8 & 3;
     }
 
+    // Keep the operator's presets for reinsertion, but never apply an unsupported mode.
+    private int activeFlags() {
+        int saved = (int) node.aux[0] & 1023;
+        return switch (tier(node.itemId(1))) {
+            case 3 -> saved;
+            case 2 -> saved & (DEEP | SAMPLED | 192);
+            default -> saved & (DEEP | SAMPLED);
+        };
+    }
+
     int value(int i) {
         return switch (i) {
             case 18 -> status;
@@ -141,7 +151,7 @@ final class Mining {
             case 20 -> units;
             case 21 -> resource;
             case 22 -> reserve;
-            case 23 -> (int) node.aux[0] & 1023;
+            case 23 -> activeFlags();
             case 24 -> cooldown;
             case 25 -> rate;
             default -> 0;
@@ -150,7 +160,7 @@ final class Mining {
 
     boolean control(int button) {
         int card = tier(node.itemId(1));
-        int flags = value(23);
+        int flags = (int) node.aux[0] & 1023;
         switch (button) {
             case MODE -> flags ^= DEEP;
             case ZONE -> {
@@ -306,13 +316,13 @@ final class Mining {
     void tick(ServerLevel level) {
         int flags = value(23);
         int card = tier(node.itemId(1));
-        int gate = card == 3 ? gate(flags) : 0;
+        int gate = gate(flags);
         boolean signal = level.hasNeighborSignal(node.getBlockPos());
         int slot = gate == 3 ? externalTarget(level) : -1;
         rate = 0;
         if ((gate == 0 && signal)
                 || (gate == 1 && !signal)
-                || (gate(flags) == 3 && (signal || slot < 2 || node.getItem(slot).isEmpty()))) {
+                || (gate == 3 && (signal || slot < 2 || node.getItem(slot).isEmpty()))) {
             show(11, false);
             return;
         }

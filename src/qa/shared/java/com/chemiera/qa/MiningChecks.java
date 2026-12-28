@@ -70,6 +70,19 @@ final class MiningChecks {
             barrel.setItem(3, Chemiera.stack("dispatch_card", 1));
             MachineChecks.advance(mine, 50);
             require(node.feStored() == 200000, "standby barrel signal consumed power");
+            var dispatchCard = node.removeItem(1, 1);
+            MachineChecks.advance(mine, 1);
+            require(node.feStored() < 200000, "empty card slot still obeyed the barrel");
+            for (String card : new String[] {"mine_logic_card", "mine_supply_card"}) {
+                node.setItem(1, Chemiera.stack(card, 1));
+                long before = node.feStored();
+                MachineChecks.advance(mine, 1);
+                require(node.feStored() < before, "lower tier still obeyed the barrel: " + card);
+            }
+            node.setItem(1, dispatchCard);
+            long standby = node.feStored();
+            MachineChecks.advance(mine, 1);
+            require(node.feStored() == standby, "reinsertion lost the selected control mode");
             MineSignal.select(level, pos.above(), barrel);
             MachineChecks.advance(mine, 44);
             require(level.getBlockState(pos.below()).is(Blocks.COAL_ORE), "protected sample mined");
@@ -122,7 +135,7 @@ final class MiningChecks {
         construction(test);
         LoggerFactory.getLogger("ChemieraQA")
                 .info(
-                        "CHERA-QA PASS mining protected ore, barrel dispatch, real drops, unattended deep mine, trial, paid blueprint");
+                        "CHERA-QA PASS mining protected ore, barrel dispatch and card downgrades, real drops, unattended deep mine, trial, paid blueprint");
     }
 
     private static void construction(GameTestHelper test) {
