@@ -60,9 +60,9 @@ public final class ReactionWiki implements EraWikiProvider {
                 if ((tier != HeatTier.NONE) != heated) continue;
                 String label =
                         switch (tier) {
-                            case LOW -> zh ? "低热" : "Low";
-                            case MEDIUM -> zh ? "中热" : "Medium";
-                            case HIGH -> zh ? "高热" : "High";
+                            case LOW -> zh ? "低热" : "Low heat";
+                            case MEDIUM -> zh ? "中热" : "Medium heat";
+                            case HIGH -> zh ? "高热" : "High heat";
                             default -> zh ? "常温" : "Ambient";
                         };
                 // Different wood species have separate recipe IDs. Only identical displayed
@@ -134,9 +134,13 @@ public final class ReactionWiki implements EraWikiProvider {
                             "routes",
                             heated ? 7 : 6,
                             name,
-                            zh
-                                    ? "按每批用量列出机电纪元当前的反应池配方。功率包含加热耗电。"
-                                    : "Active Machinera pool recipes per batch. Power includes heating.",
+                            heated
+                                    ? (zh
+                                            ? "按每批用量列出机电纪元加热化学反应池当前生效的配方，表中功率已包含加热耗电。"
+                                            : "Active recipes in the Machinera Heated Chemical Reaction Pool per batch. Listed power includes heating.")
+                                    : (zh
+                                            ? "按每批用量列出机电纪元常温化学反应池当前生效的配方。"
+                                            : "Active recipes in the Machinera Chemical Reaction Pool per batch."),
                             machine,
                             List.copyOf(materials),
                             List.of(),

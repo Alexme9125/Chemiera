@@ -17,6 +17,7 @@ import com.wikiera.core.api.EraWikiProvider;
 import com.wikiera.core.model.WikiBlock;
 import com.wikiera.core.model.WikiEntry;
 import com.wikiera.core.model.WikiSection;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -152,7 +153,7 @@ public final class ChemieraWiki implements EraWikiProvider {
         return input + " → " + output;
     }
 
-    private static String materials(List<Part> parts, boolean liquid) {
+    private static String materials(List<Part> parts, boolean liquid, boolean zh) {
         return parts.stream()
                 .map(
                         p -> {
@@ -160,9 +161,39 @@ public final class ChemieraWiki implements EraWikiProvider {
                                     liquid
                                             ? fluid(p.id()) + " " + p.amount() + " mB"
                                             : item(p.id()) + " × " + p.amount();
-                            return quantity + (p.oddsLabel().isEmpty() ? "" : " " + p.oddsLabel());
+                            if (p.bonus() > 0) {
+                                String percent =
+                                        BigDecimal.valueOf(p.bonusChance(), 2)
+                                                        .stripTrailingZeros()
+                                                        .toPlainString()
+                                                + "%";
+                                return quantity
+                                        + (zh
+                                                ? "（另有 " + percent + " 概率多产 " + p.bonus() + "）"
+                                                : " (+"
+                                                        + p.bonus()
+                                                        + " at "
+                                                        + percent
+                                                        + " chance)");
+                            }
+                            if (p.chance() < 10000) {
+                                String percent =
+                                        BigDecimal.valueOf(p.chance(), 2)
+                                                        .stripTrailingZeros()
+                                                        .toPlainString()
+                                                + "%";
+                                return quantity
+                                        + (zh
+                                                ? "（" + percent + " 概率产出）"
+                                                : " (" + percent + " chance)");
+                            }
+                            return quantity;
                         })
                 .collect(Collectors.joining("\n"));
+    }
+
+    private static String seconds(int ticks) {
+        return BigDecimal.valueOf(ticks * 5L, 2).stripTrailingZeros().toPlainString();
     }
 
     private record Edition(WikiBuilder book, boolean zh, Map<String, String> titles) {
@@ -203,7 +234,7 @@ public final class ChemieraWiki implements EraWikiProvider {
                             order,
                             title + text("工艺", " processes"),
                             text(
-                                    "当前可查 " + rows.size() + " 道工艺。",
+                                    "当前世界可用 " + rows.size() + " 道工艺。",
                                     "Available processes in this world: " + rows.size() + "."),
                             icon,
                             List.of(title),
@@ -215,35 +246,55 @@ public final class ChemieraWiki implements EraWikiProvider {
                                             navigation))));
         }
 
+        String settings(Process p) {
+            if (p.heat() == 0 && p.pressure() == 0) {
+                return text(
+                        "常温常压（保持 A 档即可，调档无影响）", "Ambient (leave on Auto; tuning has no effect)");
+            }
+            String heat =
+                    p.heat() == 0
+                            ? text("常温（调温无影响）", "ambient heat (fixed)")
+                            : text("温度 " + p.heat() + " 档", "heat " + p.heat());
+            String pressure =
+                    p.pressure() == 0
+                            ? text("常压（调压无影响）", "ambient pressure (fixed)")
+                            : text("压力 " + p.pressure() + " 档", "pressure " + p.pressure());
+            if (zh) return heat + "，" + pressure + "（A 档按此运行）";
+            return Character.toUpperCase(heat.charAt(0))
+                    + heat.substring(1)
+                    + ", "
+                    + pressure
+                    + " (default on Auto)";
+        }
+
         void batch(List<Process> group, int number) {
             Process p = group.get(number);
             String machine = p.machine();
             String name = plain(MachineRules.title(machine).getString());
             var parts = new ArrayList<List<String>>();
             var layout = MachineLayout.of(machine);
+            parts.add(List.of(text("使用设备", "Machine"), name));
             if (!p.itemsIn().isEmpty())
-                parts.add(List.of(text("投入物品", "Items in"), materials(p.itemsIn(), false)));
+                parts.add(List.of(text("投入物品", "Items in"), materials(p.itemsIn(), false, zh)));
             if (!p.fluidsIn().isEmpty())
-                parts.add(List.of(text("输入流体", "Fluids in"), materials(p.fluidsIn(), true)));
+                parts.add(List.of(text("输入流体", "Fluids in"), materials(p.fluidsIn(), true, zh)));
             if (!p.itemsOut().isEmpty())
-                parts.add(List.of(text("产出物品", "Items out"), materials(p.itemsOut(), false)));
+                parts.add(List.of(text("产出物品", "Items out"), materials(p.itemsOut(), false, zh)));
             if (!p.fluidsOut().isEmpty())
-                parts.add(List.of(text("输出流体", "Fluids out"), materials(p.fluidsOut(), true)));
+                parts.add(List.of(text("输出流体", "Fluids out"), materials(p.fluidsOut(), true, zh)));
+            var rule = CatalystRule.find(p.catalyst());
             if (layout.catalyst()) {
-                parts.add(
-                        List.of(
-                                text("催化剂", "Catalyst"),
-                                p.catalyst().isEmpty()
-                                        ? text("无须催化剂", "None required")
-                                        : item(p.catalyst())));
+                String catalystText =
+                        p.catalyst().isEmpty()
+                                ? text("无须催化剂", "None required")
+                                : item(p.catalyst())
+                                        + (rule == null
+                                                ? text("（不损耗）", " (permanent)")
+                                                : text("（会失活，可再生）", " (wears out, regenerable)"));
+                parts.add(List.of(text("催化剂", "Catalyst"), catalystText));
             }
             if (layout.controls()) {
-                parts.add(
-                        List.of(
-                                text("推荐档位", "Settings"),
-                                text(
-                                        "温度 " + p.heat() + " 档，压力 " + p.pressure() + " 档",
-                                        "Heat " + p.heat() + ", pressure " + p.pressure())));
+                parts.add(List.of(text("推荐档位", "Settings"), settings(p)));
             }
             if (layout.expandable()) {
                 var upgrades = new ArrayList<String>();
@@ -253,12 +304,16 @@ public final class ChemieraWiki implements EraWikiProvider {
                 if (!upgrades.isEmpty())
                     parts.add(List.of(text("所需升级", "Upgrades"), String.join("\n", upgrades)));
             }
+            if (p.eco()) {
+                parts.add(List.of(text("可选联动", "Optional route"), text("环保纪元", "Ecolera")));
+            }
             String cost =
                     p.fe()
                             + " FE/t × "
                             + p.ticks()
-                            + text(" 刻", " ticks")
-                            + " = "
+                            + text(
+                                    " 刻（" + seconds(p.ticks()) + " 秒）= ",
+                                    " ticks (" + seconds(p.ticks()) + " s) = ")
                             + (long) p.fe() * p.ticks()
                             + " FE";
             parts.add(List.of(text("耗电", "Energy"), cost));
@@ -266,16 +321,23 @@ public final class ChemieraWiki implements EraWikiProvider {
             overview.add(
                     new WikiBlock.Table(
                             List.of(text("项目", "Parameter"), text("每批用量与条件", "Per batch")), parts));
-            var rule = CatalystRule.find(p.catalyst());
             if (rule != null) {
                 String life =
                         text(
-                                "按推荐档位可用 " + rule.batches() + " 批，失活后得到" + item(rule.spent()) + "。",
-                                "At the recommended settings the catalyst lasts "
+                                "按推荐档位可用 "
                                         + rule.batches()
-                                        + " batches and yields "
+                                        + " 批。活性低于一半后速度会逐渐下降（最低 "
+                                        + rule.minimumEfficiency()
+                                        + "%），失活后变为"
                                         + item(rule.spent())
-                                        + ".");
+                                        + "，可用物品管道抽出送去再生。",
+                                "Lasts "
+                                        + rule.batches()
+                                        + " batches at the recommended settings. Below half activity the batch slows down (down to "
+                                        + rule.minimumEfficiency()
+                                        + "%), and once spent it becomes "
+                                        + item(rule.spent())
+                                        + ", which pipes can extract for regeneration.");
                 var regen = rule.regenerationProcess();
                 if (regen != null && titles.containsKey(regen.id()))
                     life += " " + link(page(regen), text("再生工艺", "Regeneration"));
