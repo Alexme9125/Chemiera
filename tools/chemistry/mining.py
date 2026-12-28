@@ -123,7 +123,7 @@ silver_palladium_paste silver_palladium_paste:16 * palladium_ingot conductive_pa
         if first != "iridium":
             row(f"{first}_refining melt 260 256 00 - {first}_charge molten_flux:500 {first}_ingot molten_flux:400",
                 zh + "精炼", first.capitalize() + " refining",
-                f"精炼一份含{zh}炉料得到一锭{zh}，回收四百毫桶熔盐。",
+                f"精炼一份含{zh}炉料得到一锭{zh}，回收 400 mB 熔盐。",
                 f"Refine a charge into one {first} ingot and reclaim 400 mB of molten flux.")
     row("platinum_regeneration pyro 260 144 00 - spent_advanced_platinum_catalyst m.hydrogen:240 advanced_platinum_catalyst v.water:80",
         "铂催化剂再生", "Platinum catalyst regeneration",
@@ -131,7 +131,7 @@ silver_palladium_paste silver_palladium_paste:16 * palladium_ingot conductive_pa
         "Hydrogen reduces surface oxides and restores catalytic activity.")
     row("premium_platinum cat 120 144 22 advanced_platinum_catalyst - diesel:500,fuel_additive:60 - premium_fuel:520",
         "铂催化柴油改质", "Platinum-catalyzed diesel upgrading",
-        "铂催化剂加快柴油改质，常规工况下每支可用五百一十二批。燃油收率不变。",
+        "铂催化剂加快柴油改质，常规工况下每支可用 512 批。燃油收率不变。",
         "At normal settings the catalyst lasts 512 batches. It shortens the run without altering fuel yield.")
     for i, (mud, fuel) in enumerate(((32, 360), (16, 720)), start=1):
         row(f"trial_balance_{i} trial 400 192 00 - trial_log,drilling_mud:{mud},conductive_paste:16 biodiesel:{fuel} plant_blueprint,drilling_mud:{mud},conductive_paste:16 biodiesel:{fuel}",
@@ -151,13 +151,13 @@ WIKI.update({
         "贴在智能采矿机任一面，将勘探范围扩到本区块和四周八个区块，共 48×48 格。扩建时保留已探明的矿位，换矿物样品也无需重扫。",
         "Attach to any face of the smart miner to survey the surrounding eight chunks as well, covering 48 by 48 blocks. Expansion and sample changes preserve the survey map."),
     "excavation_unit": (
-        "每个紧邻主机的单元增加一路采掘，含主机最多四路。提速按比例增加功率。调度卡在储能不足十万 FE 时只开一路，贫矿的开采限额由整座矿床共享。",
+        "每个紧邻主机的单元增加一路采掘，含主机最多四路。提速按比例增加功率。调度卡在储能不足 100,000 FE 时只开一路，贫矿的开采限额由整座矿床共享。",
         "Each adjacent unit adds one lane, up to four including the host. Power scales with speed. The dispatch card keeps one lane active below 100,000 FE. All lanes share the lean field quota."),
     "mine_probe": (
         "在主世界手持使用，查看所在 128×128 格矿区的主矿物、每批产量与剩余富矿。右击智能采矿机，将机位的岩芯报告登记在本机，再装深钻机头并切到深钻。拆机、重装和重新加载都不会恢复矿床储量。",
         "Use in the Overworld to read the resource, batch yield and remaining rich reserve in this 128 by 128 sector. Use on the miner to register its core. Fit the deep head and switch to deep mode. Moving or reloading the machine cannot reset reserves."),
     "deep_drill": (
-        "贴在主机任一面。每批消耗一份加重钻井泥浆和 92,160 FE，单路耗时 960 刻。富矿耗尽后整片矿区每千刻最多出一批。贫煤矿仍产 12 份净煤，直接燃烧共得 192,000 FE。铂族矿浆和贫矿浆需从出液口接入选矿线。",
+        "贴在主机任一面。每批消耗一份加重钻井泥浆和 92,160 FE，单路耗时 960 刻。富矿耗尽后整片矿区每 1,000 刻最多出一批。贫煤矿仍产 12 份净煤，直接燃烧共得 192,000 FE。铂族矿浆和贫矿浆需从出液口接入选矿线。",
         "Attach beside the miner. Each run costs one weighted drilling mud and 92,160 FE over 960 ticks on one lane. Depleted fields share one run per 1,000 ticks. A lean coal field still yields 12 coal worth 192,000 FE when burned directly. Pipe platinum-group and lean pulps to processing."),
     "mine_logic_card": (
         "插入上排中槽。下排左、中和上排右槽依次放三种目标样品，留空则采全部。下排右槽始终保留同类矿石。样品不会消耗，粗矿、对应矿石和部分精炼成品均可作样品。",
@@ -166,7 +166,7 @@ WIKI.update({
         "继承筛选功能，低于库存下限时开始补货，补到上限后换下一项。可选 8 到 32、16 到 64 或 32 到 128。机顶箱子、木桶或漏斗存目标成品，下方存待处理矿石。机内与下方的原矿达到上限也会停采，避免精炼线堵塞。",
         "Keeps ore selection and restocks below the low mark until the high mark is reached. Select 8 to 32, 16 to 64 or 32 to 128. Use a chest, barrel or hopper above for finished stock and below for pending ore. Ore inside the miner and below it also has a high limit."),
     "mine_dispatch_card": (
-        "用钴氧化物样品可优先找镍铜硫化矿。可选有信号暂停、有信号启动、忽略信号或木桶控制。木桶控制时，机顶木桶前四格只放一张调度卡。按从零计数，0、1、2 格依次选择三个样品，3 格待机。手动移卡或用计算纪元脚本移卡均可，例如 devices.barrel_1.move(3, 0, 1)。红石仍可急停。",
+        "用钴氧化物样品可优先找镍铜硫化矿。可选有信号暂停、有信号启动和忽略信号，或切为木桶控制。木桶控制时，机顶木桶前四格只放一张调度卡。按从零计数，前 3 格（0 至 2 格）依次对应三个样品，第 3 格为待机。手动移卡或用计算纪元脚本移卡均可，例如 devices.barrel_1.move(3, 0, 1)。红石仍可急停。",
         "A cobalt oxide sample requests nickel-copper sulfide. Select stop high, run high, ignore signal or barrel control. In barrel mode put one Dispatch Card in the first four slots of a barrel on top. Slots 0, 1 and 2 select samples in order. Slot 3 holds the mine. Move the card by hand or with Computera, e.g. devices.barrel_1.move(3, 0, 1). Redstone can still stop work."),
     "trial_station": (
         "把试生产记录册与一组实物送入试验台。每组都要 16 份导电银浆，另交 32 份钻井泥浆和 360 mB 生物柴油，或 16 份泥浆和 720 mB 生物柴油。验收后全部样品可继续供给下游，记录册制成工程图。",
@@ -175,7 +175,7 @@ WIKI.update({
         "用 900 mB 植物油试排三批生产。制皂两批、乙醇法制油一批，再蒸馏全部甘油溶液。用肥皂制成钻井泥浆，用甘油和银粉制导电银浆。若车队要更多柴油，改为两批制油、一批制皂。",
         "Plan three batches from 900 mB of vegetable oil. Run two soap batches and one ethanol biodiesel batch, then distill all the glycerol solution. Convert soap to mud and use glycerol with silver dust for paste. Reverse the split to supply more biodiesel."),
     "plant_blueprint": (
-        "依次右击长方体对角的两台化工设备，登记最多 8×8×8 格内的 192 个设备、结构块、信号线、机电管道与绝缘线缆。手持使用查材料，在新址放好同型首台设备，带齐背包材料，右击施工，每格耗 400 FE。配方与工况可复用，需另接水电和供货关系。潜行对空使用两次清空图纸。",
+        "依次右击长方体对角的两台化工设备，登记最多 8×8×8 格内的 192 个方块，包括设备、结构块和信号线，以及机电管道与绝缘线缆。手持使用查材料，在新址放好同型首台设备，带齐背包材料，右击施工，每格耗 400 FE。配方与工况可复用，需另接水电和供货关系。潜行对空使用两次清空图纸。",
         "Use on two Chemiera machines at opposite corners to record up to 192 machines, structural blocks, signal lines, Machinera pipes and insulated cables within 8 by 8 by 8. Use in air for the bill. Place a matching first machine elsewhere and use the plan on it with materials in your inventory. Each new block costs 400 FE. Recipes and settings transfer. Reconnect utilities and supply links. Sneak-use in air twice to clear."),
     "pgm_concentrate": (
         "富矿浮选直接取得，贫矿要先攒四份尾矿再选。按订单优先分离铂、钯或铱，暂存含另两种金属的母液。第二步处理母液，三种炉料各得一份。铱炉料送入熔融电解池制铱碎片。",
@@ -269,6 +269,6 @@ WIKI.update({
     "gallium_tailings": ("集中处理十二份含镓碱浸渣，稳定回收一枚镓锭。", "Reprocess twelve residues to recover one gallium ingot."),
 })
 for metal,zh in (("platinum","铂"),("palladium","钯")):
-    WIKI[metal+"_charge"] = (f"将含{zh}炉料与熔融助熔剂送入熔融电解池，出锭后回收剩余助熔剂。",f"Feed the {metal} charge and molten flux into the molten salt electrolyzer. Collect the ingot and remaining flux.")
+    WIKI[metal+"_charge"] = (f"将含{zh}炉料与熔盐介质送入熔融电解池，出锭后回收剩余熔盐介质。",f"Feed the {metal} charge and molten flux into the molten salt electrolyzer. Collect the ingot and remaining flux.")
 for pair,zh in (("platinum_palladium","铂、钯"),("platinum_iridium","铂、铱"),("palladium_iridium","钯、铱")):
     WIKI[pair+"_liquor"] = (f"先行分离一种金属后，{zh}仍留在母液中。每 600 mB 母液配 180 mB 氢气分离出两种炉料。",f"The remaining liquor contains {pair.replace('_',' and ')}. Use 180 mB of hydrogen per 600 mB to separate the two charges.")

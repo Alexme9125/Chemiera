@@ -303,7 +303,7 @@ smart_assembler_laminate	smart_assembler	chera:resin_board@1,chera:transistor@2,
 electronic_workbench_integrated	electronic_workbench	chera:resin_board@1,chera:power_chip@1,chera:transistor_board@1,chera:solder@4		chera:integrated_board@1			40	8	0	0	electronics		装入元件后用电烙铁逐点焊接。留样后用纸导出图纸。	0
 soldering_machine_integrated	soldering_machine	chera:resin_board@1,chera:power_chip@1,chera:transistor_board@1,chera:solder@4		chera:integrated_board@1			60	32	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
 smart_assembler_integrated	smart_assembler	chera:resin_board@1,chera:power_chip@1,chera:transistor_board@1,chera:solder@4		chera:integrated_board@1			24	96	0	0	electronics		手持对应图纸右击机器后供料。焊接机只记住最后一张图纸，智能装配机可选用整套图纸。	0
-zone_silicon	catalytic_pool	mhera:silicon_dioxide_dust@4,chera:char_dust@8		chera:pure_silicon@2	chera:carbon_monoxide@800		280	180	0	0	electronics	SiO₂ + 2C → Si + 2CO	二氧化硅经碳热还原，再以区熔法分离杂质。游戏合并了精炼步骤。	0
+zone_silicon	catalytic_pool	mhera:silicon_dioxide_dust@4,chera:char_dust@8		chera:pure_silicon@2	chera:carbon_monoxide@800		280	180	0	0	electronics	SiO₂ + 2C → Si + 2CO	二氧化硅经碳热还原，再通过区熔法分离杂质，精炼步骤合并在同一工序中。	0
 recover_germanium	catalytic_pool	chera:zinc_calcine@1,chera:activated_carbon@1	mhera:hydrochloric_acid@600	chera:pure_germanium@1,chera:spent_tailings@1	chera:zinc_leachate@700		200	100	0	0	electronics		锌浸出时额外分离含锗残留物，合并还原提纯，锌浸出液继续送过滤机。	0
 purify_cleaner	catalytic_pool	chera:activated_carbon@1	mhera:distilled_water@800,mhera:ethanol@200		chera:electronic_cleaner@900		120	96	0	0	electronics		活性炭吸附杂质，精滤后的溶剂能提高分立器件的合格率。	0
 mix_resist	catalytic_pool	chera:phenolic@1	chera:ethanoate@250,chera:electronic_cleaner@150		chera:photoresist@400		160	120	0	0	electronics		酚醛树脂溶于溶剂，配成可在硅片表面成膜的光刻胶。	0
@@ -355,14 +355,14 @@ lean_bauxite_leaching	catalytic_pool		chera:lean_bauxite_pulp@1000,mhera:sodium_
 gallium_retreatment	catalytic_pool	chera:gallium_tailings@12,chera:flotation_agent@2	chera:industrial_solvent@300	chera:gallium_ingot@1,chera:spent_tailings@1			360	224	2	2	specialty		积攒十二份浸渣，合并萃取和精炼，回收一锭镓。	0
 pgm_first_platinum	catalytic_pool	chera:pgm_concentrate@1	mhera:hydrochloric_acid@240	chera:platinum_charge@1	chera:palladium_iridium_liquor@600		300	224	2	2	specialty		将浸出和选择性分离合为一批。先取含铂炉料，钯铱留在母液里供下一单使用。	0
 split_palladium_iridium	catalytic_pool		chera:palladium_iridium_liquor@600,mhera:hydrogen@180	chera:palladium_charge@1,chera:iridium_charge@1			280	208	2	1	specialty		回收母液中余下的两种金属，分别得到含钯炉料和含铱炉料。	0
-platinum_refining	molten_electrolyzer	chera:platinum_charge@1	chera:molten_flux@500	chera:platinum_ingot@1	chera:molten_flux@400		260	256	0	0	specialty		精炼一份含铂炉料得到一锭铂，回收四百毫桶熔盐。	0
+platinum_refining	molten_electrolyzer	chera:platinum_charge@1	chera:molten_flux@500	chera:platinum_ingot@1	chera:molten_flux@400		260	256	0	0	specialty		精炼一份含铂炉料得到一锭铂，回收 400 mB 熔盐。	0
 pgm_first_palladium	catalytic_pool	chera:pgm_concentrate@1	chera:industrial_solvent@240	chera:palladium_charge@1	chera:platinum_iridium_liquor@600		300	224	2	2	specialty		将浸出和选择性分离合为一批。先取含钯炉料，铂铱留在母液里供下一单使用。	0
 split_platinum_iridium	catalytic_pool		chera:platinum_iridium_liquor@600,mhera:hydrogen@180	chera:platinum_charge@1,chera:iridium_charge@1			280	208	2	1	specialty		回收母液中余下的两种金属，分别得到含铂炉料和含铱炉料。	0
-palladium_refining	molten_electrolyzer	chera:palladium_charge@1	chera:molten_flux@500	chera:palladium_ingot@1	chera:molten_flux@400		260	256	0	0	specialty		精炼一份含钯炉料得到一锭钯，回收四百毫桶熔盐。	0
+palladium_refining	molten_electrolyzer	chera:palladium_charge@1	chera:molten_flux@500	chera:palladium_ingot@1	chera:molten_flux@400		260	256	0	0	specialty		精炼一份含钯炉料得到一锭钯，回收 400 mB 熔盐。	0
 pgm_first_iridium	catalytic_pool	chera:pgm_concentrate@1	mhera:chlorine@240	chera:iridium_charge@1	chera:platinum_palladium_liquor@600		300	224	2	2	specialty		将浸出和选择性分离合为一批。先取含铱炉料，铂钯留在母液里供下一单使用。	0
 split_platinum_palladium	catalytic_pool		chera:platinum_palladium_liquor@600,mhera:hydrogen@180	chera:platinum_charge@1,chera:palladium_charge@1			280	208	2	1	specialty		回收母液中余下的两种金属，分别得到含铂炉料和含钯炉料。	0
 platinum_regeneration	pyrolyzer	chera:spent_advanced_platinum_catalyst@1	mhera:hydrogen@240	chera:advanced_platinum_catalyst@1	minecraft:water@80		260	144	0	0	specialty		用氢气还原失活催化剂表面的氧化物，恢复金属活性。	0
-premium_platinum	catalytic_pool		chera:diesel@500,chera:fuel_additive@60		chera:premium_fuel@520	chera:advanced_platinum_catalyst	120	144	2	2	specialty		铂催化剂加快柴油改质，常规工况下每支可用五百一十二批。燃油收率不变。	0
+premium_platinum	catalytic_pool		chera:diesel@500,chera:fuel_additive@60		chera:premium_fuel@520	chera:advanced_platinum_catalyst	120	144	2	2	specialty		铂催化剂加快柴油改质，常规工况下每支可用 512 批。燃油收率不变。	0
 trial_balance_1	trial_station	chera:trial_log@1,chera:drilling_mud@32,chera:conductive_paste@16	chera:biodiesel@360	chera:plant_blueprint@1,chera:drilling_mud@32,chera:conductive_paste@16	chera:biodiesel@360		400	192	0	0	specialty		核验 32 份钻井泥浆、16 份银浆与 360 mB 生物柴油。回收全部样品，记录册转为可重复使用的工程图。	0
 trial_balance_2	trial_station	chera:trial_log@1,chera:drilling_mud@16,chera:conductive_paste@16	chera:biodiesel@720	chera:plant_blueprint@1,chera:drilling_mud@16,chera:conductive_paste@16	chera:biodiesel@720		400	192	0	0	specialty		核验 16 份钻井泥浆、16 份银浆与 720 mB 生物柴油。回收全部样品，记录册转为可重复使用的工程图。	0
 water_gas_quick	vacuum_still		ecera:water_gas@1000		chera:syngas@600		120	96	0	0	coal		水煤气经快速净化和配比调整后得到合成气。每桶用时 120 刻，损失 400 mB。	1
