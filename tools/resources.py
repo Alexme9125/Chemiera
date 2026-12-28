@@ -2,6 +2,8 @@
 import csv, json, sys, shutil
 from pathlib import Path
 from art import COMPONENTS, artwork, machine_faces
+from linked_wiki import host_jar
+import material_art
 import world
 import legacy
 import industrial
@@ -44,6 +46,8 @@ def generate(version,out):
     def tag(ns,kind,name,values):
         write('data/'+ns+'/tags/'+kind+('s' if forge else '')+'/'+name,dict(replace=False,values=values))
     entries=rows('entries') + legacy.entries(rows)
+    textures = out / 'assets/chera/textures'
+    containers = material_art.generate(textures, entries, rows('fluid-art'), host_jar(version))
     for e in list(entries):
         if e['kind']=='catalyst' and e['id'].startswith('advanced_'):
             entries.append(dict(id='spent_'+e['id'],kind='spent',zh='失活的'+e['zh'],en='Spent '+e['en']))
@@ -53,7 +57,13 @@ def generate(version,out):
     def model(k,block=False):
         if k in items:raise ValueError(k)
         items.append(k)
-        asset('models/item/'+k,{'parent':'chera:block/'+k} if block else {'parent':'minecraft:item/generated','textures':{'layer0':'chera:item/'+k}})
+        if block:
+            data = {'parent':'chera:block/'+k}
+        elif k in containers:
+            data = containers[k]
+        else:
+            data = {'parent':'minecraft:item/generated','textures':{'layer0':'chera:item/'+k}}
+        asset('models/item/'+k, data)
         if modern:asset('items/'+k,{'model':{'type':'minecraft:model','model':'chera:item/'+k}})
     for e in entries:
         k,a,b,kind=e['id'],e['zh'],e['en'],e['kind']
@@ -154,7 +164,7 @@ def generate(version,out):
         zh.setdefault(key,process['note'])
         en.setdefault(key,process['id'].replace('_',' ').capitalize())
     asset('lang/zh_cn',zh);asset('lang/en_us',en)
-    artwork(out/'assets/chera/textures',entries)
+    artwork(textures, (e for e in entries if e['kind'] != 'fluid' and e['id'] not in material_art.INGOTS))
     for k in items:
         assert (out/f'assets/chera/models/item/{k}.json').exists(),k
         if 'chera:'+k not in blocks:assert (out/f'assets/chera/textures/item/{k}.png').exists(),k

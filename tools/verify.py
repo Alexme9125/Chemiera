@@ -25,17 +25,28 @@ def check(ok, message):
 
 def artwork(paths, update=False):
     lines = ["# 化工纪元素材来源", "", "路径以成品 JAR 为准。纹理由本项目的像素绘制程序生成，工程机械的模型和部件动画在 Java 中定义。", "",
+             "金属锭、桶口和单元视窗沿用[机电纪元的像素图案](https://github.com/Alexme9125/Machinera/tree/v4.2.0/assets/mhera/textures/items)，由化工纪元重新配色。桶身引用原版空桶，单元外壳引用机电纪元的通用流体单元。", "",
              "| resource_path | status | author | license | source | date |",
              "| --- | --- | --- | --- | --- | --- |"]
     from art import COMPONENTS, machine_faces
+    from material_art import INGOTS, SURFACES
+    containers = {r['id'] + suffix for r in table('fluid-art') for suffix in ('_bucket', '_cell')}
+    sheets = {f'assets/chera/textures/block/{style}_{state}.png'
+              for style in SURFACES for state in ('still', 'flow')}
     machines = {r["id"] for r in table("entries") if r["kind"]=="machine"} - {"pumpjack"}
     updated = {tex for key in (machines | COMPONENTS) for state in (False,True)
                for tex in machine_faces(key, state).values()}
-    for path in sorted(paths):
+    for path in sorted(paths | {p+'.mcmeta' for p in sheets}):
         key = Path(path).stem
         date = "2026-12-28" if "/block/" in path and (key in updated or key.startswith("pump_")) else "2026-12-27"
         tool = "vehicles" if path.endswith("entity/earthworks.png") else "art"
-        lines.append(f"| {path} | new | Chemiera contributors | CC BY-SA 4.0 | tools/{tool}.py | {date} |")
+        author = "Chemiera contributors"
+        if key in containers or key in INGOTS:
+            author = "Machinera & Chemiera contributors"
+            tool, date = "material_art", "2026-12-29"
+        elif path.removesuffix('.mcmeta') in sheets:
+            tool, date = "material_art", "2026-12-29"
+        lines.append(f"| {path} | new | {author} | CC BY-SA 4.0 | tools/{tool}.py | {date} |")
     lines.extend(["", "## 项目标识", "",
                   "路径以仓库根目录为准。模组列表使用 JAR 根目录下的 `logo.png`。", "",
                   "| resource_path | status | author | license | source | date |",
@@ -151,6 +162,58 @@ def verify_machine_art(files, jar):
                         check(len(frames) > 1, 'Static working texture '+name)
                     else:
                         check(img.size == (16,16), name)
+
+
+def verify_material_art(read):
+    """Check the generated tree and the actual JARs, including hidden compatibility fluids."""
+    from legacy import entries
+    base = 'assets/chera/'
+    rows = table('entries') + entries(table)
+    fluids = {r['id'] for r in rows if r['kind'] == 'fluid'}
+    art = {r['id']: r for r in table('fluid-art')}
+    check(art.keys() == fluids, 'Fluid appearance inventory mismatch')
+    for style in {r['texture'] for r in art.values()}:
+        for state, width in [('still', 16), ('flow', 32)]:
+            path = f'{base}textures/block/{style}_{state}.png'
+            meta = json.loads(read(path + '.mcmeta'))['animation']
+            check(meta['frametime'] > 0 and 'frames' not in meta, path)
+            with Image.open(BytesIO(read(path))) as sheet:
+                check(sheet.size == (width, width*32), path)
+                frames = {sheet.crop((0, y, width, y+width)).tobytes()
+                          for y in range(0, sheet.height, width)}
+                check(len(frames) == 32, 'Repeated animation frame in ' + path)
+
+    def icon(item):
+        with Image.open(BytesIO(read(base + 'textures/item/' + item + '.png'))) as image:
+            check(image.size == (16, 16), item)
+            return image.convert('RGBA')
+
+    # Leave all metal and glass outside the fill area to the original base model.
+    mouth = {(x, y) for y, left in enumerate((4, 3, 5), 3) for x in range(left, 16-left)}
+    window = {(x, y) for x in range(6, 10) for y in range(3, 13)}
+    for key, row in art.items():
+        for suffix, shell, mask in (('_bucket', 'minecraft:item/bucket', mouth),
+                                    ('_cell', 'mhera:items/cell/fluid_cell', window)):
+            item = key + suffix
+            model = json.loads(read(base + 'models/item/' + item + '.json'))
+            check(model['textures'] == {'layer0': shell, 'layer1': 'chera:item/' + item}, item)
+            if suffix == '_bucket' and row['texture'] == 'gas':
+                check(model['display']['gui']['rotation'] == [0, 0, 180], item)
+            else:
+                check('display' not in model, item)
+            pixels = list(icon(item).getdata())
+            check({(i % 16, i // 16) for i, c in enumerate(pixels) if c[3]} == mask, item)
+            check(len(set(pixels)) >= 5, 'Unshaded contents: ' + item)
+
+    ingots = {r['id'] for r in rows if r['id'].endswith('_ingot')}
+    ingots.update(('manganese_steel', 'vanadium_steel', 'rare_earth_alloy'))
+    patterns = set()
+    for key in ingots:
+        pixels = list(icon(key).getdata())
+        ramp = sorted(set(pixels), key=lambda c: sum(c[:3]))
+        check(len(ramp) == 8 and ramp[0][3] == 0, 'Expected seven metal tones: ' + key)
+        patterns.add(tuple(ramp.index(c) for c in pixels))
+    check(len(patterns) == 1, 'Inconsistent ingot shapes or shading')
 
 
 def validate(loader, v):
@@ -278,6 +341,7 @@ def validate(loader, v):
             check(zh.get(key)==row["note"] and en.get(key),key)
         articles, linked = verify_wiki(files, jar)
         verify_machine_art(files, jar)
+        verify_material_art(jar.read)
         adv=sum(n.startswith("data/chera/advancement"+s+"/") for n in files)
         check(adv>=41, "Missing advancements")
         print(path.name,len(models),"items,",len(images),"textures,",len(zh),"translations,",
@@ -294,6 +358,7 @@ def main():
         roots=[ROOT/"src/neoforge/1.21.1/build/generated/chera", ROOT/"src/common/src/main/resources"]
         paths={file.relative_to(root).as_posix() for root in roots for file in (root/"assets").rglob("*.png")}
         check(len(paths)>300, "Generate 1.21.1 resources first")
+        verify_material_art(lambda path: (roots[0] / path).read_bytes())
         artwork(paths,args.update)
         print("Registered",len(paths),"textures")
         return

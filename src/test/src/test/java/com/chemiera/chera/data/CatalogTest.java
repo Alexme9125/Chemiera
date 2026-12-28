@@ -8,6 +8,20 @@ import org.junit.jupiter.api.Test;
 
 final class CatalogTest {
     @Test
+    void everyFluidHasTwoAtlasPathsAndATint() {
+        for (var e : Catalog.entries()) {
+            if (!e.kind().equals("fluid")) continue;
+            var art = Catalog.fluidArt(e.id());
+            assertTrue(art.still().matches("block/[a-z_]+_still"), e.id());
+            assertEquals(art.still().replace("_still", "_flow"), art.flowing(), e.id());
+            assertEquals(255, art.tint() >>> 24, e.id());
+        }
+        assertEquals("block/gas_still", Catalog.fluidArt("nitrogen").still());
+        assertEquals("block/fluid_still", Catalog.fluidArt("liquid_air").still());
+        assertEquals(0xff403334, Catalog.fluidArt("crude_oil").tint());
+    }
+
+    @Test
     void everyProcessFitsAndAllContentResolves() {
         var lines = new HashSet<String>();
         for (var row : Catalog.processes()) {

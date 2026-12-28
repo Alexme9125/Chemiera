@@ -1,5 +1,6 @@
 package com.chemiera.chera;
 
+import com.chemiera.chera.data.Catalog;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.neoforged.bus.api.IEventBus;
@@ -12,12 +13,13 @@ final class FluidClient {
                 RegisterFluidModelsEvent.class,
                 event -> {
                     for (var m : Chemiera.MEDIA) {
+                        var art = Catalog.fluidArt(m.name);
                         var model =
                                 new FluidModel.Unbaked(
-                                        new Material(Chemiera.id("block/fluid_still")),
-                                        new Material(Chemiera.id("block/fluid_flow")),
+                                        new Material(Chemiera.id(art.still())),
+                                        new Material(Chemiera.id(art.flowing())),
                                         null,
-                                        (FluidTintSource) state -> Content.color(m.name));
+                                        (FluidTintSource) state -> art.tint());
                         event.register(model, m.still.get(), m.flow.get());
                     }
                 });

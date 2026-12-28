@@ -49,7 +49,7 @@ public final class Chemiera extends Bindings {
                                     new ChFluidType(
                                             FluidType.Properties.create()
                                                     .descriptionId("fluid_type.chera." + name),
-                                            Content.color(name)));
+                                            Catalog.fluidArt(name)));
             still = FLUIDS.register(path, () -> new ForgeFlowingFluid.Source(props()));
             flow = FLUIDS.register("flowing_" + path, () -> new ForgeFlowingFluid.Flowing(props()));
             bucket =

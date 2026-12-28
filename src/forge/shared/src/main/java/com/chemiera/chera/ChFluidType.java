@@ -1,16 +1,17 @@
 package com.chemiera.chera;
 
+import com.chemiera.chera.data.Catalog.FluidArt;
 import java.util.function.Consumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidType;
 
 final class ChFluidType extends FluidType {
-    private final int tint;
+    private final FluidArt art;
 
-    ChFluidType(Properties p, int tint) {
+    ChFluidType(Properties p, FluidArt art) {
         super(p);
-        this.tint = tint;
+        this.art = art;
     }
 
     @Override
@@ -18,15 +19,15 @@ final class ChFluidType extends FluidType {
         consumer.accept(
                 new IClientFluidTypeExtensions() {
                     public ResourceLocation getStillTexture() {
-                        return Chemiera.id("block/fluid_still");
+                        return Chemiera.id(art.still());
                     }
 
                     public ResourceLocation getFlowingTexture() {
-                        return Chemiera.id("block/fluid_flow");
+                        return Chemiera.id(art.flowing());
                     }
 
                     public int getTintColor() {
-                        return tint;
+                        return art.tint();
                     }
                 });
     }
