@@ -33,17 +33,17 @@
 
 ## 下载与安装
 
-按 Minecraft 版本和加载器下载一份[机电纪元 4.1.0](https://github.com/Alexme9125/Machinera/releases/tag/v4.1.0)和下表中对应的化工纪元 JAR，一起放入游戏实例的 `mods/` 目录。多人游戏时，客户端和服务端请使用同一组文件。
+按 Minecraft 版本和加载器下载一份[机电纪元 4.2.0](https://github.com/Alexme9125/Machinera/releases/tag/v4.2.0)和下表中对应的化工纪元 JAR，一起放入游戏实例的 `mods/` 目录。多人游戏时，客户端和服务端请使用同一组文件。
 
 | Minecraft | 加载器 | Java | 构建产物 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | [chera-forge-1.19.2-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-forge-1.19.2-4.1.0.jar) |
-| 1.20.1 | Forge 47.4.28 | 17 | [chera-forge-1.20.1-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-forge-1.20.1-4.1.0.jar) |
-| 1.21.1 | NeoForge 21.1.265 | 21 | [chera-neoforge-1.21.1-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-neoforge-1.21.1-4.1.0.jar) |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | [chera-neoforge-26.1.2-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-neoforge-26.1.2-4.1.0.jar) |
-| 26.2 | NeoForge 26.2.0.95 | 25 | [chera-neoforge-26.2-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-neoforge-26.2-4.1.0.jar) |
+| 1.19.2 | Forge 43.5.0 | 17 | [chera-forge-1.19.2-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-forge-1.19.2-4.2.0.jar) |
+| 1.20.1 | Forge 47.4.28 | 17 | [chera-forge-1.20.1-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-forge-1.20.1-4.2.0.jar) |
+| 1.21.1 | NeoForge 21.1.265 | 21 | [chera-neoforge-1.21.1-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-neoforge-1.21.1-4.2.0.jar) |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | [chera-neoforge-26.1.2-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-neoforge-26.1.2-4.2.0.jar) |
+| 26.2 | NeoForge 26.2.0.95 | 25 | [chera-neoforge-26.2-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-neoforge-26.2-4.2.0.jar) |
 
-[4.1.0 更新说明](https://github.com/Alexme9125/Chemiera/releases/tag/v4.1.0) · [SHA-256 校验文件](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/SHA256SUMS.txt)
+[4.2.0 更新说明](https://github.com/Alexme9125/Chemiera/releases/tag/v4.2.0) · [SHA-256 校验文件](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/SHA256SUMS.txt)
 
 已有工厂的高炉、反应池和电池生产线可能需要改线。机电纪元早期构建包缺少重新选择配方的按钮时，请按[老工厂开机说明](docs/LINKAGE.md)处理。新矿脉在新生成的区块里出现，旧区块也能勘探石油。
 
@@ -81,8 +81,8 @@
 
 五个目标平台共用 Gradle 9.2.1。请准备 JDK 17、21 和 25，另需 Python 3.9 或更高版本及 Pillow。Windows 下请使用 `gradlew.bat`。
 
-1. 将机电纪元 4.1.0 的五个发行 JAR 放入仓库根目录的 `.mhera-libs/`。
-2. 在[百科纪元 4.1.0 源码](https://github.com/Alexme9125/Wikiera/tree/v4.1.0)中执行 `./gradlew :common:jar`，将 `src/common/build/libs/common-4.1.0.jar` 复制到化工纪元的 `.mhera-libs/` 并命名为 `wikiera-common-4.1.0.jar`。这个库仅用于编译。
+1. 将机电纪元 4.2.0 的五个发行 JAR 放入仓库根目录的 `.mhera-libs/`。
+2. 在[百科纪元 4.2.0 源码](https://github.com/Alexme9125/Wikiera/tree/v4.2.0)中执行 `./gradlew :common:jar`，将 `src/common/build/libs/common-4.2.0.jar` 复制到化工纪元的 `.mhera-libs/` 并命名为 `wikiera-common-4.2.0.jar`。这个库仅用于编译。
 3. 在化工纪元根目录执行以下命令。成品和校验文件输出到 `dist/`，不含其他模组。
 
 ```sh

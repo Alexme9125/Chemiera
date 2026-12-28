@@ -85,7 +85,7 @@ dependencies {
 }
 
 apply from: rootProject.file('gradle/optional-mods.gradle')
-dependencies { compileOnly files(new File(mheraLibsDir, 'wikiera-common-4.1.0.jar')) }
+dependencies { compileOnly files(new File(mheraLibsDir, 'wikiera-common-4.2.0.jar')) }
 
 
 def verifyMheraJar = tasks.register('verifyMheraJar') {

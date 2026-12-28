@@ -58,7 +58,7 @@ def probe = sourceSets.create('cheraClientProbe') {
     def probeClasspath = objects.fileCollection()
     if (survival) {
         [Ecolera:'ecera',Monetera:'mnera',Transitera:'trera',Cultivera:'cvera'].each { projectName, mod ->
-            def companion = rootProject.file("../${projectName}/src/neoforge/${v}/build/libs/${mod}-neoforge-${v}-4.1.0.jar".toString())
+            def companion = rootProject.file("../${projectName}/src/neoforge/${v}/build/libs/${mod}-neoforge-${v}-4.2.0.jar".toString())
             if (!companion.isFile()) throw new GradleException("Missing survival client companion ${companion}")
             probeClasspath.from(companion)
         }
@@ -69,7 +69,7 @@ def probe = sourceSets.create('cheraClientProbe') {
         def target = old ? 'forge' : 'neoforge'
         def libs = old ? 'devlibs' : 'libs'
         def jar = rootProject.file(providers.gradleProperty('chera.wiki').getOrElse(
-            "../WikiEra/src/${target}/${v}/build/${libs}/wikiera-${target}-${v}-4.1.0.jar".toString()))
+            "../WikiEra/src/${target}/${v}/build/${libs}/wikiera-${target}-${v}-4.2.0.jar".toString()))
         if (!jar.isFile()) throw new GradleException("Supply -Pchera.wiki with the matching Wikiera development jar: $jar")
         compileClasspath += files(jar)
         runtimeClasspath += files(jar)

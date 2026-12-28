@@ -33,17 +33,17 @@ These screenshots are from a NeoForge 1.21.1 test world. Click an image to open 
 
 ## Download and install
 
-Choose [Machinera 4.1.0](https://github.com/Alexme9125/Machinera/releases/tag/v4.1.0) and the Chemiera JAR below for the same Minecraft version and loader. Put both files in your instance's `mods/` directory. In multiplayer, use the same files on the server and all clients.
+Choose [Machinera 4.2.0](https://github.com/Alexme9125/Machinera/releases/tag/v4.2.0) and the Chemiera JAR below for the same Minecraft version and loader. Put both files in your instance's `mods/` directory. In multiplayer, use the same files on the server and all clients.
 
 | Minecraft | Loader | Java | Artifact |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | [chera-forge-1.19.2-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-forge-1.19.2-4.1.0.jar) |
-| 1.20.1 | Forge 47.4.28 | 17 | [chera-forge-1.20.1-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-forge-1.20.1-4.1.0.jar) |
-| 1.21.1 | NeoForge 21.1.265 | 21 | [chera-neoforge-1.21.1-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-neoforge-1.21.1-4.1.0.jar) |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | [chera-neoforge-26.1.2-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-neoforge-26.1.2-4.1.0.jar) |
-| 26.2 | NeoForge 26.2.0.95 | 25 | [chera-neoforge-26.2-4.1.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/chera-neoforge-26.2-4.1.0.jar) |
+| 1.19.2 | Forge 43.5.0 | 17 | [chera-forge-1.19.2-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-forge-1.19.2-4.2.0.jar) |
+| 1.20.1 | Forge 47.4.28 | 17 | [chera-forge-1.20.1-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-forge-1.20.1-4.2.0.jar) |
+| 1.21.1 | NeoForge 21.1.265 | 21 | [chera-neoforge-1.21.1-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-neoforge-1.21.1-4.2.0.jar) |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | [chera-neoforge-26.1.2-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-neoforge-26.1.2-4.2.0.jar) |
+| 26.2 | NeoForge 26.2.0.95 | 25 | [chera-neoforge-26.2-4.2.0.jar](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/chera-neoforge-26.2-4.2.0.jar) |
 
-[4.1.0 release notes](https://github.com/Alexme9125/Chemiera/releases/tag/v4.1.0) · [SHA-256 checksums](https://github.com/Alexme9125/Chemiera/releases/download/v4.1.0/SHA256SUMS.txt)
+[4.2.0 release notes](https://github.com/Alexme9125/Chemiera/releases/tag/v4.2.0) · [SHA-256 checksums](https://github.com/Alexme9125/Chemiera/releases/download/v4.2.0/SHA256SUMS.txt)
 
 Check the blast furnaces, reaction pools and battery lines in existing factories. On older Machinera builds that lack a recipe selection button, see [restarting a factory](docs/LINKAGE.md). New ores generate in new chunks, and you can prospect for oil in existing chunks.
 
@@ -81,8 +81,8 @@ When reporting an issue, include your Minecraft, loader and mod versions, steps 
 
 All five targets use the Gradle 9.2.1 wrapper. Install JDKs 17, 21 and 25, along with Python 3.9 or later and Pillow. Use `gradlew.bat` on Windows.
 
-1. Place the five Machinera 4.1.0 release JARs in `.mhera-libs/` at the repository root.
-2. Run `./gradlew :common:jar` in a checkout of [Wikiera 4.1.0](https://github.com/Alexme9125/Wikiera/tree/v4.1.0). Copy `src/common/build/libs/common-4.1.0.jar` into Chemiera's `.mhera-libs/` and rename it to `wikiera-common-4.1.0.jar`. This library is only needed at compile time.
+1. Place the five Machinera 4.2.0 release JARs in `.mhera-libs/` at the repository root.
+2. Run `./gradlew :common:jar` in a checkout of [Wikiera 4.2.0](https://github.com/Alexme9125/Wikiera/tree/v4.2.0). Copy `src/common/build/libs/common-4.2.0.jar` into Chemiera's `.mhera-libs/` and rename it to `wikiera-common-4.2.0.jar`. This library is only needed at compile time.
 3. Run the commands below in the Chemiera repository. The JARs and checksums go to `dist/`. Other mods are distributed separately.
 
 ```sh
