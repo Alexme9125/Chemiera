@@ -88,7 +88,7 @@ for key, (zh, en, src, dst) in BOARDS.items():
             "Use the drawing on the machine before supplying parts. Only a smart assembler retains multiple drawings.")
 
 row("zone_silicon", "cat", 280, 180, "m.silicon_dioxide_dust:4,char_dust:8", "pure_silicon:2",
-    "硅还原与区熔", "Silicon reduction and refining", "二氧化硅经碳热还原，再以区熔法分离杂质。游戏合并了精炼步骤。",
+    "硅还原与区熔", "Silicon reduction and refining", "二氧化硅经碳热还原，再通过区熔法分离杂质，精炼步骤合并在同一工序中。",
     "Reduce silica with carbon and refine the silicon by zone melting.", waste="carbon_monoxide:800", equation="SiO2 + 2C → Si + 2CO")
 row("recover_germanium", "cat", 200, 100, "zinc_calcine,activated_carbon", "pure_germanium,spent_tailings",
     "锌焙砂伴生锗回收", "Germanium from zinc calcine", "锌浸出时额外分离含锗残留物，合并还原提纯，锌浸出液继续送过滤机。",
@@ -195,13 +195,13 @@ LANG.update({"gui.chera.fab."+k:v for k,v in {
     "grades":("洁净度达到 60、80、95 时，每片分别合格 2、3、4 枚","Purity 60 / 80 / 95 yields 2 / 3 / 4 dies"),
 }.items()})
 WIKI.update({
-    "electronic_workbench": ("原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板、两个碳膜电阻、两个纸介电容和四份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。","Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing."),
+    "electronic_workbench": ("原有两种高级电路板摆法现在产出待焊板。接通电源，放入待焊板，再配 2 个碳膜电阻、2 个纸介电容与 4 份焊锡丝。手持电烙铁右击工作台，每种材料焊一次。成品可取走，同台再做这款板只需右击一次。选中已保存的配方，手持纸右击导出图纸。","Both advanced circuit layouts give an unfinished board. Supply power, a board, two resistors, two capacitors and four solder wires. Use the iron once per ingredient group. Take the finished board. Future copies take one click. Select a saved recipe and use paper to export its drawing."),
     "soldering_machine": ("用锗或硅晶体管制成控制板。持图纸右击焊接机，机器连续消耗元件与焊锡。换图纸时只保留新款式。","Build a controller with either germanium or silicon transistors. Use a drawing on the machine to run that board continuously. A new drawing replaces the old one."),
     "smart_assembler": ("依次导入多张图纸，车间控制器可在允许的款式中换产。使用调度卡时先手选配方。","Import multiple drawings. Select a recipe before registering it on a dispatch card. The controller may switch between permitted recipes."),
     "crystal_slicer": ("锌焙砂可伴生回收锗。另一条路线从二氧化硅粉制取高纯硅。提纯后的两种材料都可在此长晶切片，验证过的电路设计也在这里制成掩模。","Recover germanium from zinc calcine or refine silicon from silica dust. Grow and slice either crystal here. This machine also makes photomasks from validated designs."),
     "discrete_fabricator": ("晶片配铜板和蒸馏水即可开工，无需洁净室。改用电子级清洗液后，每片硅晶圆产六对器件，每片锗晶片产三对。","Supply a wafer, copper plate and distilled water. No cleanroom is needed. Cleaner yields six pairs from silicon or three from germanium."),
-    "cleanroom_controller": ("将控制器置于厂房西北底角，向东、南、上三条棱用洁净室壁板标出外尺寸。长宽各 5 至 17 格，高 4 至 10 格。其余表面用壁板或玻璃封闭，在侧墙装铁门，屋顶内侧至少装一个层流过滤单元。可用计量阀、信号线和配电柜穿墙。过滤单元越多，净化越快。洁净度达到 60、80、95 后，每片分别产 2、3、4 枚裸片。单门开启会降低洁净度。沿出门方向隔一格再设一道铁门，封好通道两侧，轮流开门即可维持气闸。","Put the controller at the northwest floor corner. Run panel edges east, south and up. Outside dimensions are 5 to 17 blocks per side and 4 to 10 high. Seal with panels or glass. Install an iron door and at least one filter inside the roof perimeter. Cables, valves and switchboards can cross the wall. Add filters for faster cleaning. Purity 60, 80 and 95 yield two, three and four dies. For an airlock place another iron door two blocks outside, seal both sides and open one door at a time."),
-    "lithographer": ("将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆、对应掩模、光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。","Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input."),
+    "cleanroom_controller": ("将控制器置于厂房西北底角，沿东、南和上方三条棱用洁净室壁板标出外尺寸。长宽各 5 至 17 格，高 4 至 10 格。其余表面用壁板或玻璃封闭，在侧墙装铁门，屋顶内侧至少装一个层流过滤单元。可用计量阀、信号线和配电柜穿墙。过滤单元越多，净化越快。洁净度达到 60、80 和 95 后，每片分别产 2、3 和 4 枚裸片。单门开启会降低洁净度。沿出门方向隔一格再设一道铁门，封好通道两侧，轮流开门即可维持气闸。","Put the controller at the northwest floor corner. Run panel edges east, south and up. Outside dimensions are 5 to 17 blocks per side and 4 to 10 high. Seal with panels or glass. Install an iron door and at least one filter inside the roof perimeter. Cables, valves and switchboards can cross the wall. Add filters for faster cleaning. Purity 60, 80 and 95 yield two, three and four dies. For an airlock place another iron door two blocks outside, seal both sides and open one door at a time."),
+    "lithographer": ("将光刻机和晶圆加工机放在洁净室内部。供给硅晶圆和对应掩模，并通入光刻胶与清洗液。掩模随图形晶圆输出，可以循环使用。","Install this machine and a wafer processor inside a cleanroom. Supply a silicon wafer, matching mask, resist and cleaner. Send the returned mask back to the input."),
     "wafer_processor": ("供给图形晶圆、电子级清洗液和三氯化铁蚀刻液。开工时锁定本批合格裸片数。净化不足时生产暂停，恢复后接着加工。废蚀刻液可回收铜。","Feed a patterned wafer, cleaner and ferric etchant. The machine reserves its advertised die count at startup and pauses if purity drops. Recover copper from spent etchant."),
     "chip_packager": ("封装机可放在洁净室外。用聚乙烯和导电银浆封装裸片。改用银钯浆，每枚只需一份，封装用时缩短至 36 刻。","Place the packager outside the cleanroom. Bond each die with polyethylene and silver paste. One silver-palladium paste reduces bonding time to 36 ticks."),
     "consumer_assembler": ("手机、手提电脑和显卡分别需要不同的芯片组合。安装经贸纪元后，可向已签约村庄的电子店供应订单商品。","Assemble phones, laptops and graphics cards with different chip sets. With Monetera, supply these goods to electronics stores in contracted villages."),
@@ -209,7 +209,7 @@ WIKI.update({
     "resin_board": ("用酚醛层材、蚀刻板和铜板制作。集成电路必须使用树脂基板，分立元件也能用它批量装配控制板。","Combine phenolic layup, etched board and copper plate. This substrate is required for integrated boards and improves the yield of transistor control boards."),
     "pending_board": ("两种红石摆法和固态 UU 配方都需要最后焊接。液态 UU 物质仍可按已有图样复制普通和高级电路板。","Both redstone layouts and the solid UU recipe require soldering. Existing templates still allow liquid UU replication of basic and advanced circuits."),
     "replication_module": ("在加固石材上安装逻辑芯片与存储芯片。每台复制机使用两块运算模块。","Mount logic and memory chips on reinforced stone. Each replicator uses two modules."),
-    "powered_plate": ("电源管理芯片控制高级合金板供电，用于制作量子护甲。","A power management chip regulates this alloy plate for a quantum bodyarmor."),
+    "powered_plate": ("电源管理芯片控制高级合金板供电，用于制作量子胸甲。","A power management chip regulates this alloy plate for a Quantum Chestplate."),
 })
 for key in ("carbon_resistor","paper_capacitor","solder","soldering_iron","transistor_board"):
     WIKI[key] = WIKI["electronic_workbench"]
@@ -228,7 +228,7 @@ for key, (a,b,*_) in BOARDS.items():
 for key, (a,b,bench,target) in CHIPS.items():
     WIKI[key+"_prototype"] = WIKI[key+"_design"] = (
         f"在电子工作台手焊{a}原型板。手持原型板右击正在工作的{bench}，再把验证样板和掩模基片送入长晶切片机。验证样板可重复使用。",
-        f"Hand-solder the {b} prototype. Use it on a running {target}, then load the validated design and a mask blank into the crystal slicer. The design is reusable.")
+        f"Hand-solder the {b.lower()} prototype. Use it on a running {target}, then load the validated design and a mask blank into the crystal slicer. The design is reusable.")
     WIKI[key+"_mask"]=WIKI[key+"_pattern"]=WIKI["lithographer"]
     WIKI[key+"_die"]=WIKI["chip_packager"]
     WIKI["dedicated_processor" if key=="processor" else key+"_chip"] = WIKI[key+"_design"]

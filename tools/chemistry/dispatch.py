@@ -38,8 +38,8 @@ water_gas_recovery still 200 96 00 - - e.water_gas:1000 - syngas:800 | | 延长�
 
 
 TITLES = {
-    "water_gas_quick": ("水煤气快速调质", "Rapid Water Gas Conditioning"),
-    "water_gas_recovery": ("水煤气高回收率调质", "High-Recovery Water Gas Conditioning"),
+    "water_gas_quick": ("水煤气快速调质", "Rapid water gas conditioning"),
+    "water_gas_recovery": ("水煤气高回收率调质", "High-recovery water gas conditioning"),
 }
 
 NOTES = {
@@ -67,8 +67,8 @@ WIKI = {
         "独立使用时按设定流量泵送液体，红石信号可关阀。贴在受控机器旁并接入信号线，出口接回流管。阀门只送本批缺少的液体。换产时，已供液的阀门和机器会退回下一批用不到的余液，等出口清空再开工。待用的其他阀门保留库存。",
         "A standalone valve pumps liquid at the set rate. Redstone closes it. Wire a valve beside the managed machine and connect its outlet to a return tank. The valve delivers only the missing dose. When changing recipes, the machine and active valves return obsolete fluids before the next batch. Idle valves keep their stock."),
     "power_cabinet": (
-        "上下两面接入电源，东西南北四面各接一条支路。逐路设定优先级和功率上限，总输出上限为 4096 FE/t。接入信号线后，控制器可按储电量、订单和公共负荷切换优先支路。各路上限始终有效。",
-        "Supply power from above or below. Connect four horizontal branches and set each priority and cap. Total output is limited to 4096 FE/t. A wired controller can prioritize a branch based on stored energy, production orders or public demand. Caps always apply."),
+        "上下两面接入电源，东西南北四面各接一条支路。逐路设定优先级和功率上限，总输出上限为 4,096 FE/t。接入信号线后，控制器可按储电量、订单和公共负荷切换优先支路。各路上限始终有效。",
+        "Supply power from above or below. Connect four horizontal branches and set each priority and cap. Total output is limited to 4,096 FE/t. A wired controller can prioritize a branch based on stored energy, production orders or public demand. Caps always apply."),
     "service_station": (
         "输入电力和水，选择工业、灌溉或公共服务。工业供水能加快相邻化工设备，灌溉能促进附近作物生长。与经贸纪元合作枢纽相邻时，合同按实际交付的水电结算。每刻最多交付 512 FE 和 20 mB，库存不足时基础服务不受影响。",
         "Supply power and water. Industrial service speeds adjacent chemical machines and irrigation helps nearby crops. Place the station beside a Monetera cooperation hub to deliver contracted utilities. Only accepted supplies are billed, up to 512 FE and 20 mB per tick. Basic services remain available during shortages."),
@@ -83,7 +83,7 @@ def _text(key, zh, en):
 for _key, _zh, _en in (
     ("manual", "电子工作台须手焊，请改用自动焊接机或智能装配机", "Solder this bench manually. Automate a soldering machine or smart assembler."),
     ("managed", "等待车间指令", "Awaiting orders"),
-    ("permissions", "点击查看下一条许可工艺。在机器上选方，再刷一次调度卡即可移除", "Click to cycle allowed recipes. Select one on the machine and bind again to remove it."),
+    ("permissions", "点击查看下一条许可工艺。在机器上选定配方，再刷一次调度卡即可移除", "Click to cycle allowed recipes. Select one on the machine and bind again to remove it."),
     ("products", "空闲且未绑定客户时点击，切换所有许可工艺都能稳定产出的产品", "While idle with no customer, click to cycle guaranteed products common to all approved recipes."),
     ("single", "请单独手持一张调度卡", "Hold a single dispatch card"),
     ("first", "已记录控制器。右击设备登记工艺，或右击供货方控制器", "Controller selected. Use the card on a machine or a supplier."),

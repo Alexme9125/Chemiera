@@ -100,10 +100,21 @@ class Articles:
         return {s['id']: s['blocks'] for s in doc['sections']}
 
     def output(self, write):
+        def straighten(obj):
+            if isinstance(obj, str):
+                return obj.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')
+            if isinstance(obj, list):
+                return [straighten(x) for x in obj]
+            if isinstance(obj, dict):
+                return {k: straighten(v) for k, v in obj.items()}
+            return obj
+
         for path, (doc, topic) in self.entries.items():
             overview = next(s for s in doc['sections'] if s['id'] == 'overview')
             title = TOPICS[topic][1+self.index]
             overview['blocks'].append(paragraph(self.t('化工纪元联动 · ', 'Chemiera · ') + link(topic, title)))
+            if self.lang == 'en_us':
+                doc = straighten(doc)
             # Never compete with the host for the same resource location. Forge 1.19.2
             # and NeoForge pick different winners in their combined mod resource packs.
             write(path.replace(BOOK, 'assets/chera/era_wiki/linked/mhera/'), doc)
