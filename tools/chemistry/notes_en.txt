@@ -134,7 +134,7 @@ methane_reforming Hot steam produces a hydrogen-rich gas. Separate excess hydrog
 methane_pyrolysis Heating methane without oxygen deposits carbon for electrodes.
 methanol_oxidation Partial oxidation converts an alcohol to an aldehyde. The aqueous formaldehyde feeds polycondensation.
 olefin_synthesis Zeolites convert methanol to a mix of small olefins. The equation shows only the ethylene branch.
-ecological_syngas Use Ecolera water gas directly instead of gasifying carbon and blending the gases separately.
+ecological_syngas Use Ecolera water gas directly without gasifying carbon and blending the gases separately.
 natural_gas_feed Separate methane and smaller amounts of ethane and propane from Ecolera natural gas.
 oil_berry_press Crush and separate oil berries with water. The press cake can return to the fields.
 seed_oil_press Pumpkin seeds supply vegetable oil on farms without oil berries.
@@ -250,13 +250,13 @@ nickel_cobalt_separation Nickel and cobalt distribute differently between the tw
 nickel_reduction The equation shows the nickel reaction. Collect four ingots per batch and return the recovered acid to leaching.
 cobalt_precipitation Every batch gives one precipitate, with a 12.5% chance of a second at standard settings. Calcine eight at a time.
 pgm_recovery Each cake yields at least one platinum group residue. The standard chance of a second is 6.25%. Use the depleted gangue for roads.
-cobalt_calcination The equation models cobalt hydroxide decomposition. Eight precipitates supply one cobalt oxide feed for NMC cathodes.
+cobalt_calcination The equation models cobalt hydroxide decomposition. Eight precipitates supply one cobalt oxide feed for nickel manganese cobalt cathodes.
 iridium_concentration Concentrate 32 residues into one iridium-bearing charge. Save leftovers for the next batch. This step has no random yield.
 iridium_refining One dedicated charge always yields one Machinera iridium shard and 400 mB of recovered flux. Ordinary slag cannot substitute.
 lfp_precursor Iron dust, lithium carbonate and phosphoric acid supply iron, lithium and phosphorus. Sinter the precursor before assembly.
 lfp_sintering One precursor yields two lithium iron phosphate cathodes, enough for one battery.
 nmc_precursor Nickel, manganese and cobalt supply the transition metals. The recipe combines refining and blending. Batch quantities do not specify a crystal composition.
-nmc_sintering Sinter the precursor with oxygen to make two NMC cathodes for upgrading one lithium iron phosphate battery.
+nmc_sintering Sinter the precursor with oxygen to make two nickel manganese cobalt cathodes for upgrading one lithium iron phosphate battery.
 lithium_cell_kit Each kit represents electrolyte processing and separator assembly. One batch supplies four lithium iron phosphate batteries.
 vanadium_oxidation A vanadium catalyst speeds up oxidation without changing equilibrium. Send sulfur trioxide to an ambient Machinera pool.
 sulfate_crystallization Combine sulfate liquor from neutralization, lithium or cobalt recovery. Three cobalt batches supply one crystallizer run.

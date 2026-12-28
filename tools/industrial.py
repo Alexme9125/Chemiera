@@ -4,7 +4,7 @@ import legacy
 # Keys are also consumed by the migration panel in paired Machinera builds.
 ROUTES = {
     'rubber': ('先将橡胶与硫粉制成硫化胶坯，再用白炭黑补强。','Vulcanize rubber, then reinforce the blanks with silica.'),
-    'building': ('泡沫副产贫化尾渣，可制作路料或盾构管片。','Use the spent tailings for asphalt or tunnel linings.'),
+    'building': ('泡沫副产贫化尾渣，可制作沥青混合料或盾构管片。','Use the spent tailings for asphalt or tunnel linings.'),
     'isotope': ('改用机电纪元的专用反应堆面板。','Use the dedicated Machinera reactor panel.'),
     'cooling': ('冷却绳状熔岩不再回收硫粉。','Cooling lava no longer yields sulfur.'),
     'biogas': ('发酵机处理生物质，煤炭改用热解炉。','Ferment biomass or send coal to a pyrolysis furnace.'),
@@ -21,7 +21,7 @@ ROUTES = {
     'ferment': ('发酵需为二氧化碳留出独立出口。','Reserve a second tank for carbon dioxide.'),
     'copper': ('慢速研磨两份粉碎铜矿，再用硫酸浸取。','Mill two crushed copper ores, then leach with sulfuric acid.'),
     'etching': ('覆铜基板与三氯化铁蚀刻液配合使用，废液可回收铜。','Etch copper-clad boards with ferric etchant. Recover copper from spent liquor.'),
-    'battery': ('先装配未注液电池组，再到普通池注液。','Assemble a dry pack and fill it in the standard pool.'),
+    'battery': ('先装配未注液电池组，再到普通化学反应池注液。','Assemble a dry pack and fill it in the standard pool.'),
     'phosphate': ('过磷酸钙用于配肥，石膏浆送过滤机。','Blend superphosphate into fertilizer and filter the gypsum slurry.'),
     'gypsum': ('过滤石膏悬浊液，并回收二氧化碳。','Filter gypsum slurry and collect carbon dioxide.'),
     'crystal': ('硫酸钠母液送蒸发结晶炉。','Crystallize the sodium sulfate liquor.'),

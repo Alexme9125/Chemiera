@@ -60,7 +60,7 @@ def guide(i, text):
                     '§<link;chera:ambient_reactions#overview;Ambient reactions>  §<link;chera:heated_reactions#overview;Heated reactions>')),
         dict(type='bullets', items=[link(key, row[1+i]) for key, row in TOPICS.items()]),
         dict(type='callout', style='tip', title=t('旧工厂停机时', 'Restarting an existing line'),
-             text=t('先查看机器提示。原料适用时，机器会按新配方重新开批。需要更换设备时，先取回罐槽中的原料再改线。高炉已消耗的气体不会退回。',
+             text=t('先查看机器提示。原料适用时，机器会按新配方重新开始加工。需要更换设备时，先取回储罐和物品槽里的原料，再调整产线。高炉已消耗的气体不会退回。',
                     'Check the machine message. A compatible batch restarts with the new recipe. If the process moved, retrieve the contents of the tanks and slots before rerouting. Gas already consumed by a blast furnace is spent.'))]
     sections = [dict(id='overview', title=t('按产线查找', 'Production lines'), blocks=overview)]
     for key, (_, zh, en, item) in TOPICS.items():
@@ -124,7 +124,7 @@ def furnaces(book):
     tips = page['operation'][-1]['items']
     page['operation'][:] = [
         paragraph(steel), recipe('chera:carbon_iron_charge', t('含碳铁料', 'Carbon-bearing iron charge')),
-        recipe('mhera:steel_ingot', t('炼钢与钢料回收', 'Steel production and recycling')),
+        recipe('mhera:steel_ingot', t('炼钢与钢材回收', 'Steel production and recycling')),
         paragraph(reduction), recipe('chera:reduced_iron', t('氢气还原', 'Hydrogen reduction')),
         dict(type='bullets', items=[tips[2],
              t('气体可用管道、流体单元或桶送入。容器排空后会移到返还槽。高炉不能安装超频升级。', 'Supply gas through pipes, cells or buckets. Empty containers move to the return slot. The furnace does not accept overclockers.'),
@@ -132,9 +132,13 @@ def furnaces(book):
     b = book.page('steel_ingot', 'steel', t('高炉冶炼含碳炉料得到钢锭。钢锭可轧成钢板或用于制造钢质部件。', 'Smelt carbon-bearing charges in a blast furnace for steel ingots, then roll plates or craft steel parts.'))['overview']
     b[0] = paragraph(steel + t('部分合成配方也接受精炼铁。', ' Some recipes also accept refined iron.'))
     b[1]['rows'][0][1] = t('§<link;mhera:blast_furnace#operation;含碳炉料与气体用量>', '§<link;mhera:blast_furnace#operation;Charges and gas consumption>')
+    b.append(recipe('mhera:steel_ingot', t('钢锭配方与用途', 'Steel ingot recipes and uses')))
+    b.append(recipe('mhera:steel_block', t('钢块合成配方', 'Steel block recipe')))
     b = book.page('iron_plate', 'steel')['overview']
     b[0] = paragraph(t('一份铁矿石或粗铁可粉碎成两份粉碎铁矿石，再经水洗和热能离心回收铁粉与小撮金粉。铁锭可轧成板，也可配炭炼钢。', 'Macerate one iron ore or raw iron into two crushed ores. Washing and centrifuging recover iron dust and tiny piles of gold dust. Roll ingots into plates or add charcoal powder for steel.'))
     b[1]['rows'][4] = [t('高炉炼钢', 'Steelmaking'), t('含碳铁料或含碳铁粉炉料，加压缩空气或氧气', 'Carbon-bearing iron or iron powder charge with compressed air or oxygen'), t('钢锭和矿渣各 1 份', '1 steel ingot and 1 slag')]
+    b.append(recipe('mhera:iron_plate', t('铁板配方与用途', 'Iron plate recipes and uses')))
+    b.append(recipe('mhera:iron_casing', t('铁质外壳配方与用途', 'Iron casing recipes and uses')))
     b = book.page('air_cell', 'steel', t('通用流体单元经压缩机充气后可为高炉供气。', 'Compress air into a universal fluid cell to supply a blast furnace.'))['overview']
     b[0] = paragraph(t('将空通用流体单元放入压缩机即可得到压缩空气单元。高炉处理一份含碳铁料或含碳铁粉炉料需要 4 枚压缩空气单元，耗时 4,000 刻，空单元会退回。', 'Fill empty universal cells in the compressor. One carbon-bearing iron or iron powder charge needs four compressed air cells and 4,000 ticks in the blast furnace. Empty cells are returned.'))
     next(x for x in b if x['type'] == 'table')['rows'][2][1] = t('供高炉冶炼含碳炉料，或为压缩气体喷气背包充气', 'Steelmaking from carbon-bearing charges or filling a compressed gas jetpack')
@@ -166,11 +170,18 @@ def pools(book):
     for page in (ambient, heated):
         page['overview'].insert(1, page['recipes'][0])
         del page['recipes'][0]
+    if 'ecosystem_synergies' in ambient:
+        for block in ambient['ecosystem_synergies']:
+            if block.get('type') == 'table':
+                for row in block['rows']:
+                    row[:] = [cell.replace('加热池', '加热化学反应池') for cell in row]
+            elif block.get('type') == 'paragraph':
+                block['text'] = block['text'].replace('加热池', '加热化学反应池')
     b = book.page('item_tray_upgrade', 'materials')['overview']
-    b[0] = paragraph(t('在反应池的专属升级槽装入一枚物体托盘升级，物品输入和输出就会各从四格扩展到六格。制作时需要铁质储物箱一只、铁板五张、活塞两个和电路板一块。', 'One item tray upgrade expands the input and output inventories from four to six slots each. Craft it with an iron storage box, five iron plates, two pistons and a circuit.'))
+    b[0] = paragraph(t('在反应池的专属升级槽装入 1 枚物体托盘升级，物品输入和输出就会各从 4 格扩展到 6 格。制作时需要 1 个铁质储物箱、5 块铁板，另加 2 个活塞和 1 块电路板。', 'One item tray upgrade expands the input and output inventories from four to six slots each. Craft it with an iron storage box, five iron plates, two pistons and a circuit.'))
     b[1]['rows'][2] = [t('用途', 'Use'), t('多种固体同时投料或分装多种产物', 'Multiple solid ingredients or products')]
     b = book.page('fluid_tank_expansion_upgrade', 'chemistry')['overview']
-    b[0] = paragraph(t('反应池安装一枚流体罐扩展升级后，输入罐和输出罐各增加一个，每罐容纳 8,000 mB。取下升级前，先排空第三组罐。', 'One tank expansion adds one input and one output tank to a reaction pool. Each holds 8,000 mB. Empty the third pair before removing the upgrade.'))
+    b[0] = paragraph(t('反应池安装 1 枚流体罐扩展升级后，输入罐和输出罐各增加一个，每罐容纳 8,000 mB。取下升级前，先排空第三组储罐。', 'One tank expansion adds one input and one output tank to a reaction pool. Each holds 8,000 mB. Empty the third pair before removing the upgrade.'))
 
 
 def ores(book):
@@ -186,7 +197,8 @@ def ores(book):
     rows[0][1:] = [t('研磨锂辉石，活化后浸取、过滤，用纯碱沉淀碳酸锂，再制盐电解', 'Mill and activate spodumene. Leach, filter and precipitate lithium carbonate with soda ash, then make and electrolyze the salt.'), t('锂燃料棒', 'Lithium fuel rods')]
     rows[1][1:] = [t('水洗粉碎铅矿石，或洗涤脱硫滤饼后过滤', 'Wash crushed lead ore or wash and filter desulfurization cake'), t('制硫酸、硫化胶坯与湿法火药', 'Sulfuric acid, vulcanized blanks and wet gunpowder')]
     b.append(recipe('mhera:lithium_dust', t('制取锂粉', 'Lithium dust')))
-    b = book.page('slag', 'ores', t('高炉炼钢会留下矿渣。回收金属需要分开处理各矿种的母液和尾矿。', 'Steelmaking leaves slag. Recover metals separately from each ore’s liquor and tailings.'))['overview']
+    b.append(recipe('mhera:sulfur_dust', t('硫粉配方与用途', 'Sulfur dust recipes and uses')))
+    b = book.page('slag', 'ores', t('高炉炼钢会留下矿渣。回收金属需要分开处理各矿种的母液和尾矿。', "Steelmaking leaves slag. Recover metals separately from each ore's liquor and tailings."))['overview']
     b[0] = paragraph(t('每炼出一枚钢锭，高炉就会产出一份矿渣。安装环保纪元后，可以用培养液和氧气处理矿渣。贫化尾渣可用于沥青混合料和盾构管片。固体加热机产出的灰烬仍可制肥。', 'The blast furnace produces one slag per steel ingot. With Ecolera, treat slag with culture medium and oxygen. Spent tailings go into asphalt mix and tunnel linings. Ash from the solid heat generator still makes fertilizer.'))
     b[1]['rows'][:2] = []
     b = book.page('stone_dust', 'ores', t('石粉和黏土粉用于制取建筑泡沫，二氧化硅粉可用于制造模式存储水晶。', 'Use stone and clay dust for construction foam, and silicon dioxide dust for crystal memory.'))['overview']
@@ -208,8 +220,8 @@ def equipment(book):
     if book.has('lead_acid_battery'):
         book.page('lead_acid_battery', 'cells')['overview'][0] = paragraph(t('把电池隔板放在工作台中央，左右各放一枚高级充电电池，四角放铅板。上方放双层绝缘金质导线，下方放橡胶。成品初始电量为零，建议先用完原电池的电量。', 'Place a separator between two advanced rechargeable batteries, with lead plates in the four corners. Put a double-insulated gold cable above the separator and rubber below it. Use up the batteries first as the finished pack starts empty.'))
     for name, zh, en in [
-        ('single_use_battery', '在搅拌溶解仓用 100 mB 氢氧化钾溶液灌注一组未注液锰碱电芯，得到两枚锰碱电芯。每枚配红石和绝缘铜质导线可做五枚一次性电池。', 'Fill a dry alkaline assembly with 100 mB of potassium hydroxide in the agitated dissolver for two cells. One cell, redstone and an insulated copper cable make five single-use batteries.'),
-        ('lithium_iron_phosphate_battery', '每枚电池需要两片磷酸铁锂正极和一套锂电芯辅料。碳酸锂分两批加工，一批制正极前驱体，另一批制四套辅料。', 'Each battery needs two lithium iron phosphate cathodes and one cell kit. Reserve one batch of lithium carbonate for the cathode precursor and another for four kits.'),
+        ('single_use_battery', '在搅拌溶解仓用 100 mB 氢氧化钾溶液灌注 1 个未注液锰碱电芯组，得到 2 枚锰碱电芯。每枚配红石和绝缘铜质导线可做 5 枚一次性电池。', 'Fill a dry alkaline assembly with 100 mB of potassium hydroxide in the agitated dissolver for two cells. One cell, redstone and an insulated copper cable make five single-use batteries.'),
+        ('lithium_iron_phosphate_battery', '每枚电池需要 2 片磷酸铁锂正极和 1 套锂电芯辅料包。碳酸锂分两批加工，一批制正极前驱体，另一批制 4 套辅料包。', 'Each battery needs two lithium iron phosphate cathodes and one cell kit. Reserve one batch of lithium carbonate for the cathode precursor and another for four kits.'),
         ('ternary_lithium_battery', '将三元混合前驱体送入热解炉，通氧烧结成两片镍锰钴正极。组装时，两片正极分别放在磷酸铁锂电池两侧。', 'Fire the mixed precursor with oxygen in the pyrolysis furnace for two nickel manganese cobalt cathodes. Place one on either side of a lithium iron phosphate battery.')]:
         if book.has(name):
             book.page(name, 'cells')['overview'].insert(0, paragraph(t(zh, en)))
@@ -235,18 +247,22 @@ def chemistry(book):
         b = book.page('sodium_silicate_solution', 'materials')['overview']
         b[0] = paragraph(t('四份二氧化硅粉与 250 mB 氢氧化钠溶液在低热下制得 500 mB 硅酸钠溶液。每 1,000 mB 硅酸钠溶液加 200 mB 硫酸，常温下产出八份白炭黑与 300 mB 硫酸钠母液。', 'React four silicon dioxide dust with 250 mB of sodium hydroxide at low heat for 500 mB of sodium silicate. Combine 1,000 mB of silicate with 200 mB of sulfuric acid at ambient temperature for eight precipitated silica and 300 mB of sodium sulfate liquor.'))
         b[1] = paragraph(t('四份硫化胶坯加一份白炭黑，低热反应得到四份强化橡胶。母液送§<link;chera:process_sulfate_crystallization#overview;蒸发结晶炉>回收硫酸钠粉。', 'Combine four vulcanized blanks and one precipitated silica at low heat for four reinforced rubber. §<link;chera:process_sulfate_crystallization#overview;Crystallize the liquor> for sodium sulfate dust.'))
-        book.page('gypsum', 'chemistry')['overview'][0] = paragraph(t('制过磷酸钙时会副产石膏悬浊液。也可在普通化学反应池投入一块方解石，注入硫酸和水各 200 mB，得到 300 mB 悬浊液和 200 mB 二氧化碳。每§<link;chera:process_gypsum_filtration#overview;过滤> 150 mB 悬浊液得到一份石膏粉。', 'Superphosphate production leaves gypsum slurry. A standard pool also converts one calcite and 200 mB each of sulfuric acid and water into 300 mB of slurry and 200 mB of carbon dioxide. §<link;chera:process_gypsum_filtration#overview;Filter> each 150 mB of slurry for one gypsum dust.'))
+        gypsum = book.page('gypsum', 'chemistry')['overview']
+        gypsum[0] = paragraph(t('制过磷酸钙时会副产石膏悬浊液。也可在普通化学反应池投入一块方解石，注入硫酸和水各 200 mB，得到 300 mB 悬浊液和 200 mB 二氧化碳。每§<link;chera:process_gypsum_filtration#overview;过滤> 150 mB 悬浊液得到一份石膏粉。', 'Superphosphate production leaves gypsum slurry. A standard pool also converts one calcite and 200 mB each of sulfuric acid and water into 300 mB of slurry and 200 mB of carbon dioxide. §<link;chera:process_gypsum_filtration#overview;Filter> each 150 mB of slurry for one gypsum dust.'))
+        gypsum.append(recipe('mhera:gypsum_dust', t('石膏粉配方与用途', 'Gypsum dust recipes and uses')))
+        gypsum.append(recipe('mhera:gypsum_block', t('石膏块合成配方', 'Gypsum block recipe')))
+        gypsum.append(recipe('mhera:gypsum_board', t('纸面石膏板合成配方', 'Gypsum board recipe')))
     b = book.page('construction_foam', 'chemistry')['overview']
     b[2 if b[2]['type'] == 'paragraph' else 0] = paragraph(t('流体/固体装罐机用一份泡沫粉富集 1,000 mB 水，得到等量泡沫。普通化学反应池用石粉、黏土粉和沙子各两份，配 1,000 mB 水生产等量泡沫，另产一份贫化尾渣。', 'Enrich 1,000 mB of water with one foam powder in the canner. A standard pool takes two each of stone dust, clay dust and sand with the same water and produces 1,000 mB of foam and one spent tailings.'))
     b = book.page('iodine_tablet', 'chemistry')['overview']
     if b[2]['type'] != 'paragraph':
         b.insert(2, {})
-    b[2] = paragraph(t('普通化学反应池每份海带浸膏消耗 100 mB 硫酸和 100 mB 氯气，得到四份碘。为每批 100 mB 含盐废水留出一只输出罐。', 'In a standard pool, one kelp extract takes 100 mB each of sulfuric acid and chlorine to yield four iodine. Reserve an outlet for 100 mB of saline wastewater.'))
+    b[2] = paragraph(t('普通化学反应池每份海带浸膏消耗 100 mB 硫酸和 100 mB 氯气，得到四份碘。为每批 100 mB 含盐废水留出一个输出罐。', 'In a standard pool, one kelp extract takes 100 mB each of sulfuric acid and chlorine to yield four iodine. Reserve an outlet for 100 mB of saline wastewater.'))
     b = book.page('pahoehoe_lava', 'chemistry', t('绳状熔岩可用于供热，也可与蒸馏水反应制取过热蒸汽和黑曜石。', 'Pahoehoe lava provides heat or reacts with distilled water to make superheated steam and obsidian.'))['overview']
     next(x for x in b if x['type'] == 'table')['rows'][1][1] = t('绳状熔岩和蒸馏水各 400 mB，产出 3,600 mB 过热蒸汽和一块黑曜石。耗时 100 刻，功率 32 FE/t。', '400 mB each of lava and distilled water yield 3,600 mB of superheated steam and one obsidian in 100 ticks at 32 FE/t.')
     b = book.page('heavy_water', 'chemistry')['overview']
     if not book.has('sulfuric_acid'):
-        b[0] = paragraph(t('早期机电纪元没有反应堆减速剂面板。请在常温反应表中查找红石与钢质外壳参与的兼容工艺。',
+        b[0] = paragraph(t('早期版本的机电纪元没有反应堆减速剂面板。请在常温反应表中查找红石与钢质外壳参与的兼容工艺。',
                            'Early hosts lack a moderator panel. Look up the compatibility recipe using redstone and a steel casing in the ambient list.'))
         return
     b[0] = paragraph(t('向运行中的§<link;mhera:nuclear_reactor#overview;核反应堆>供应水作减速剂，收集反应堆排出的重水。加热化学反应池的硫粉富集工艺已停用。', 'Supply water as moderator to a running §<link;mhera:nuclear_reactor#overview;nuclear reactor> and collect the heavy water it produces. Sulfur enrichment in the heated pool is unavailable.'))
@@ -256,6 +272,7 @@ def organics(book):
     t = book.t
     b = book.page('fertilizer', 'farm')['overview']
     b[1]['rows'][2][1] = t('一份骨粉配一份草木灰得三份肥料，配一份油粕得两份。作物架养分不高于 100 时可施用，每份补充 100 点养分。', 'Combine one bone meal with one plant ash for three fertilizer or one press cake for two. Apply at 100 nutrients or less to restore 100 points.')
+    b.insert(3, recipe('mhera:plant_ball', t('植物球合成配方', 'Plantball recipe')))
     b = book.page('scrap', 'farm', t('废料可制作废料盒，也能为三种 UU 物质生成机提供增幅。', 'Craft scrap boxes or use scrap to amplify any of the three matter generators.'))['overview']
     del b[1]['rows'][2]
     if book.has('ethanol'):

@@ -37,6 +37,48 @@ ROUTE_GROUPS = {
 }
 
 
+EXTRA_RELATED = {
+    "casing": ("machine_operation", "route_oil"),
+    "tower_segment": ("machine_operation", "route_oil"),
+    "condenser": ("machine_operation", "route_oil"),
+    "reaction_chamber": ("machine_operation",),
+    "electrode_block": ("machine_operation", "route_aluminium"),
+    "refractory_brick": ("machine_operation", "route_aluminium"),
+    "filter_mesh": ("route_food", "machine_operation"),
+    "steel_mold": ("route_materials",),
+    "asphalt": ("route_construction",),
+    "drilling_mud": ("route_oil",),
+    "displacement_agent": ("route_oil", "oil_recovery"),
+    "nitrogen_fertilizer": ("route_food",),
+    "phosphate_fertilizer": ("route_food",),
+    "potash_fertilizer": ("route_food",),
+    "carbon_support": ("machine_operation", "process_index"),
+    "copper_catalyst": ("machine_operation", "process_index"),
+    "acid_catalyst": ("machine_operation", "process_index"),
+    "oxide_catalyst": ("machine_operation", "process_index"),
+    "vanadium_catalyst": ("machine_operation", "process_index"),
+    "advanced_zeolite_catalyst": ("machine_operation", "process_index"),
+    "advanced_metal_catalyst": ("machine_operation", "process_index"),
+    "advanced_polymer_catalyst": ("machine_operation", "process_index"),
+    "detector": ("route_construction", "route_oil"),
+    "optical_crystal": ("route_construction", "route_oil"),
+    "sensor": ("route_construction", "route_oil", "field_equipment"),
+    "magnet": ("route_construction", "field_equipment"),
+    "hydraulic_cylinder": ("route_construction", "route_oil"),
+    "bearing": ("route_construction", "route_oil"),
+    "chassis": ("route_construction",),
+    "diesel_engine": ("route_construction",),
+    "resin_fabric": ("route_materials",),
+    "phenolic_sheet": ("route_materials",),
+    "carbon_dust_charge": ("route_steel", "machinera_changes"),
+    "carbon_crushed_charge": ("route_steel", "machinera_changes"),
+    "copper_clad_board": ("machinera_changes",),
+    "battery_separator": ("route_cells", "machinera_changes"),
+    "dry_battery_pack": ("route_cells", "machinera_changes"),
+    "dry_manganese_pack": ("route_cells", "machinera_changes"),
+}
+
+
 def lines(name):
     return [line.split("|") for line in (DATA / name).read_text(encoding="utf8").splitlines() if line.strip()]
 
@@ -131,8 +173,8 @@ def generate(out, names, zh, en, write):
         article = articles["engineering_" + slot]
         summaries["quantum_engineering_" + slot] = summaries["engineering_" + slot]
         articles["quantum_engineering_" + slot] = (
-            "将同一部位的量子装备和工程装备与绝缘件、纤维增强复合板、合金一起合成。" + article[0],
-            "Combine the matching quantum and engineering pieces with insulators, composite panels and alloy. " + article[1])
+            "用同一部位的量子装备和工程装备，配合绝缘件、纤维增强复合板和高级合金合成。" + article[0],
+            "Combine the matching quantum and engineering pieces with insulators, composite panels and advanced alloy. " + article[1])
     by_part = {}
     for route, (items, _, _) in routes.items():
         for item in items:
@@ -193,6 +235,18 @@ def generate(out, names, zh, en, write):
             if kind == "fluid":
                 bindings.extend(["chera:" + path + "_cell", "chera:" + path])
             related = [route_link(k) for k in by_part.get(path, [])]
+            extra_labels = {
+                "machine_operation": tr("机器操作与扩建", "Operating machines"),
+                "process_index": tr("工艺总目", "Process index"),
+                "machinera_changes": tr("机电纪元配方变动", "Machinera changes"),
+                "field_equipment": tr("现场工具与工程套装", "Field equipment"),
+                "oil_recovery": tr("驱油措施", "Oil recovery"),
+            }
+            for target in EXTRA_RELATED.get(path, ()):
+                entry_link = (route_link(target[6:]) if target.startswith("route_")
+                              else link(target, extra_labels[target]))
+                if entry_link not in related:
+                    related.append(entry_link)
             blocks = []
             summary = summaries[path][i]
             if path in articles:
@@ -259,13 +313,13 @@ def intro(create, tr, show, route_link, group_link):
            tags=("反应原理", "批次配方", "反应方程式", "chemistry", "reactions"))
 
     create("machine_operation", "routes", 3, tr("机器操作与扩建", "Operating machines"),
-           tr("自动选方、调整温压、安装升级件和扩建设备。", "Select batches, set operating conditions and expand equipment."),
+           tr("自动匹配工艺、调整温度和压力、安装升级件与扩建设备。", "Select batches, set operating conditions and expand equipment."),
            "assembler", [
                section("overview", tr("选择工艺与停机", "Selecting a process"),
                        paragraph(tr("机器会自动匹配原料，也可在界面中选定工艺。开机前为每种产物预留出口，包括可能出现的副产物。取消正在加工的批次须先暂停，已用的电量不退还。",
                                     "Machines match the feed automatically. You can also select a process on the machine screen. Leave room for all products, including chance outputs. Pause before cancelling a batch. Energy already spent is lost.")),
-                       paragraph(tr("催化反应池的温度和压力设为 A 时采用配方推荐档位。手动调整从下一批生效，可能影响功率、用时和产物。以合成氨为例，温度和压力会改变氨气产量以及需要回流的余气量。",
-                                    "Set heat and pressure to A on a catalytic pool to use the recommended settings. Manual changes apply to the next batch and can affect power, duration and yield. In ammonia synthesis they also change how much gas returns to the inlets."))),
+                       paragraph(tr("催化反应池的温度和压力设为自动档（A）时采用配方推荐档位。手动调整从下一批生效，可能影响功率、用时和产物。以合成氨为例，温度和压力会改变氨气产量以及需要回流的余气量。",
+                                    "Set heat and pressure to A (automatic) on a catalytic pool to use the recommended settings. Manual changes apply to the next batch and can affect power, duration and yield. In ammonia synthesis they also change how much gas returns to the inlets."))),
                section("upgrades", tr("催化反应池", "Catalytic reaction pool"),
                        table(tr(["部位", "配置与用途"], ["Part", "Configuration"]),
                              tr([["物品槽", "每侧 4 格，装入物体托盘升级后增至 6 格。"],
@@ -274,14 +328,14 @@ def intro(create, tr, show, route_link, group_link):
                                 [["Items", "Four slots per side, or six with an item tray."],
                                  ["Fluids", "Two tanks per side, or three with a tank expansion. Each holds 8,000 mB."],
                                  ["Catalyst", "Use the separate slot. Ordinary catalysts are reusable. Remove spent catalysts from this slot."]])),
-                       paragraph(tr("分子筛、负载型金属和聚合催化剂默认可用 128 批，活性降低后加工时间会延长。具体寿命和再生方法见相应工艺。",
+                       paragraph(tr("分子筛、负载型金属和聚合三类催化剂默认可用 128 批，活性降低后加工时间会延长。具体寿命和再生方法见相应工艺。",
                                     "Zeolite, supported metal and polymerization catalysts last 128 batches by default. Processing slows as activity falls. See the individual process for catalyst life and regeneration."))),
                section("structure", tr("多方块结构", "Multiblock structures"),
                        paragraph(tr("将部件带在身上，对控制器使用§<item;chera:assembler>即可搭建。潜行使用可检查缺件。下列三种设备单机也能工作，扩建后加工速度提高，消耗的材料和每批总用电量不变。",
                                     "Carry the parts and use a §<item;chera:assembler> on the controller. Sneak while using it to find missing parts. These three machines also work alone. Expanding them speeds up processing without changing the materials or energy per batch.")),
                        table(tr(["设备", "扩建方法"], ["Machine", "Expansion"]),
                              tr([["催化反应池", "控制器左右及正上方各放 1 个工业耐压外壳，左右外壳上各放 1 个并联反应室。"],
-                                 ["熔融电解池", "外壳位置与催化池相同，将两侧的反应室换成电极组。"],
+                                 ["熔融电解池", "外壳位置与催化反应池相同，将两侧的并联反应室换成电极组。"],
                                  ["减压蒸馏器", "上方依次叠放 2 节精馏塔节和 1 个冷凝器。"]],
                                 [["Catalytic pool", "Fit casings above the controller and on either side. Place a reaction chamber above each side casing."],
                                  ["Molten salt cell", "Use the same three casings but put electrode banks on the side casings."],
@@ -310,7 +364,7 @@ def intro(create, tr, show, route_link, group_link):
 
 def oil_field(tr):
     return [section("drilling", tr("勘探与完井", "Survey and drill"),
-                    paragraph(tr("在主世界使用石油勘探仪寻找油田。同一片 128 × 128 格区域的井共享储量和采速。移走井架不会重置油田。",
+                    paragraph(tr("在主世界使用石油勘探仪寻找油田。同一片 128 × 128 格区域的井共享储量和开采速率。移走井架不会重置油田。",
                                  "Use an oil prospector in the Overworld. Wells in the same 128 × 128 block field share its reserve and flow limit. Moving a rig does not reset the field.")),
                     table(tr(["工序", "材料与操作"], ["Step", "Materials and operation"]),
                           tr([["搭建井架", "对控制器使用多方块装配器。井架需要 18 个工业耐压外壳和 3 节精馏塔节。"],
@@ -337,5 +391,5 @@ def driving(tr):
                               ("lower", "降铲或收臂", "Lower blade or retract arm"),
                               ("mode", "切换作业模式", "Switch modes"),
                               ("hold", "打开车载货仓", "Open the cargo hold"))]),
-                    paragraph(tr("铺路前在货仓备好沥青混合料，盾构衬砌需备好管片。停车后用空桶或通用流体单元取回余油，油箱清空后即可使用纯电动力改装套件。改装后由货仓中的电池供电。",
+                    paragraph(tr("铺路前在货仓备好沥青混合料，掘进并铺设隧道衬砌前需备好盾构管片。停车后用空桶或通用流体单元取回余油，油箱清空后即可使用纯电动力改装套件。改装后由货仓中的电池供电。",
                                  "Carry asphalt mix for paving and lining segments for tunnel walls. Park and drain the fuel with empty buckets or universal cells. Apply an electric drive kit to the empty vehicle and put charged batteries in the hold.")))]

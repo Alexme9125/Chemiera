@@ -28,7 +28,7 @@ mirabilite_dehydration|芒硝脱水|Mirabilite dehydration
 chalk_dissolution|碳酸钙酸溶|Chalk dissolution
 brine_drying|氯化钙结晶|Calcium chloride crystals
 carbonate_softening|碳酸钠除钙|Calcium removal
-potash_recovery|钾碱回收碳酸钾|Potash recovery
+potash_recovery|氢氧化钾回收碳酸钾|Potash recovery
 apatite_milling|磷灰石研磨|Apatite milling
 apatite_washing|磷灰石洗选|Apatite washing
 phosphate_filtration|磷矿浆过滤|Phosphate filtration
@@ -41,8 +41,8 @@ gypsum_exchange|复分解制石膏|Gypsum precipitation
 barite_conversion|重晶石转化|Barite conversion
 barium_calcination|碳酸钡煅烧|Barium carbonate calcination
 barium_hydration|氧化钡水合|Barium oxide hydration
-barium_sulfate_precipitation|钡碱除硫酸根|Sulfate removal
-barium_neutralization|钡碱中和|Barium neutralization
+barium_sulfate_precipitation|氢氧化钡除硫酸根|Sulfate removal
+barium_neutralization|氢氧化钡中和|Barium neutralization
 silicate_gelation|硅酸钠制硅胶|Silica gel formation
 soda_glass|纯碱熔制玻璃|Soda glass
 air_liquefaction|空气液化|Air liquefaction
@@ -60,7 +60,7 @@ calcium_nitrate|硝酸钙制取|Calcium nitrate
 ammonia_stripping|氨水回收氨气|Ammonia stripping
 flux_preparation|熔盐配制|Molten flux preparation
 bauxite_leaching|铝土矿碱浸|Bauxite leaching
-gallium_separation|铝土矿过滤与分镓|Gallium recovery
+gallium_separation|铝土矿过滤与回收镓|Gallium recovery
 aluminate_precipitation|氢氧化铝析出|Aluminium precipitation
 alumina_calcination|氢氧化铝煅烧|Alumina calcination
 aluminium_electrolysis|熔盐电解制铝|Aluminium electrolysis
@@ -166,8 +166,8 @@ gas_oil_cracking|减压馏分加氢裂化|Gas oil hydrocracking
 refinery_gas_separation|炼厂气分离|Refinery gas separation
 naphtha_cracking|石脑油蒸汽裂解|Naphtha cracking
 lube_refining|润滑油加氢精制|Lubricant refining
-coal_pitch_processing|煤沥青制路料|Coal pitch binder
-residue_processing|渣油制路料|Residue binder
+coal_pitch_processing|煤沥青制沥青结合料|Coal pitch binder
+residue_processing|渣油制沥青结合料|Residue binder
 fuel_ether|燃料添加剂合成|Fuel ether synthesis
 premium_refining|柴油调和|Diesel blending
 premium_synthetic|合成柴油调和|Synthetic diesel blending
@@ -253,10 +253,10 @@ pgm_recovery|铂族滤饼洗选|Platinum group recovery
 cobalt_calcination|含钴沉淀焙烧|Cobalt calcination
 iridium_concentration|铱富集|Iridium concentration
 iridium_refining|铱精炼|Iridium refining
-lfp_precursor|磷酸铁锂前驱体制备|LFP precursor
-lfp_sintering|磷酸铁锂正极烧结|LFP cathode sintering
-nmc_precursor|三元前驱体制备|NMC precursor
-nmc_sintering|三元正极烧结|NMC cathode sintering
+lfp_precursor|磷酸铁锂前驱体制备|Lithium iron phosphate precursor
+lfp_sintering|磷酸铁锂正极烧结|Lithium iron phosphate sintering
+nmc_precursor|三元混合前驱体制备|Nickel manganese cobalt precursor
+nmc_sintering|镍锰钴正极烧结|Nickel manganese cobalt sintering
 lithium_cell_kit|锂电芯辅料配制|Lithium cell kits
 vanadium_oxidation|钒催化氧化二氧化硫|Sulfur dioxide oxidation
 sulfate_crystallization|硫酸钠结晶|Sodium sulfate crystals
