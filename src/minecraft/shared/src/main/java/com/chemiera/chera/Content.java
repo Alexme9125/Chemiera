@@ -54,16 +54,4 @@ final class Content {
             default -> new Item(p);
         };
     }
-
-    static int color(String name) {
-        return switch (name) {
-            case "crude_oil", "coal_tar", "heavy_oil" -> 0xff403334;
-            case "diesel", "vegetable_oil" -> 0xffefbc43;
-            case "premium_fuel", "biodiesel" -> 0xffcf962f;
-            case "nitrogen", "liquid_air" -> 0xff93d8ec;
-            case "carbon_dioxide", "ammonia" -> 0xffe8edf4;
-            case "nitric_acid" -> 0xfff6eb97;
-            default -> 0xff505050 | ((name.hashCode() * 0x45d9f3b) & 0x00afafaf);
-        };
-    }
 }

@@ -12,6 +12,9 @@ public final class Catalog {
     /** Local registry path, content family and localized names. */
     public record Entry(String id, String kind, String zh, String en) {}
 
+    /** Atlas paths and the opaque tint shared with the bucket and cell artwork. */
+    public record FluidArt(String still, String flowing, int tint) {}
+
     /**
      * A single lane. A chance-only yield can be zero. A bonus is a separately rolled increment on a
      * guaranteed stack, never a second lane with the same item.
@@ -168,6 +171,19 @@ public final class Catalog {
 
     private static final Map<String, Entry> ENTRIES = loadEntries();
     private static final List<Entry> ALL = List.copyOf(ENTRIES.values());
+    private static final Map<String, FluidArt> FLUID_ART =
+            load(
+                    "fluid-art",
+                    r ->
+                            new FluidArt(
+                                    "block/" + r[1] + "_still",
+                                    "block/" + r[1] + "_flow",
+                                    0xff000000 | Integer.parseInt(r[2], 16)));
+
+    /** Appearance of a registered fluid, including retained compatibility IDs. */
+    public static FluidArt fluidArt(String id) {
+        return Objects.requireNonNull(FLUID_ART.get(id), id);
+    }
 
     /** Unmodified bundled rows in declaration order. */
     public static List<Process> builtins() {

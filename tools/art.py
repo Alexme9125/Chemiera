@@ -14,12 +14,6 @@ def tint(col,n):
     rgb=bytes.fromhex(col[1:])
     return '#'+''.join('%02x'%max(0,min(255,v+n)) for v in rgb)
 
-def medium(k):
-    fixed=dict(crude_oil='#403334',coal_tar='#403334',heavy_oil='#403334',diesel='#efbc43',vegetable_oil='#efbc43',premium_fuel='#cf962f',biodiesel='#cf962f',nitrogen='#93d8ec',liquid_air='#93d8ec',carbon_dioxide='#e8edf4',ammonia='#e8edf4',nitric_acid='#f6eb97')
-    h=0
-    for c in k: h=(h*31+ord(c))&0xffffffff
-    return fixed.get(k,'#%06x'%(0x505050|((h*0x45d9f3b)&0xafafaf)))
-
 def mat(k):
     for word,col in [('cobalt','#506fd2'),('pgm','#bcc0cd'),('lithium','#c6a2e6'),('spodumene','#c6a2e6'),('sphalerite','#de9b41'),('nickel','#8fb9a4'),('zinc','#adc5d2'),('copper','#d67e49'),('iron','#b07a68'),('titanium','#8bb1c5'),('gallium','#b7cae6'),('vanadium','#70959b'),('alumin','#b8d2d7'),('gold','#f6be4f'),('tin_','#b6c3cb'),('lead','#86799d'),('rare_earth','#79bd83'),('silver','#c1cce3'),('manganese','#656b89'),('carbon','#44505a'),('char_','#594942'),('ash','#a3978a'),('fertilizer','#82b452'),('calcium','#c4c5b2'),('lime','#dad1af'),('rubber','#425565'),('barium','#bbdace'),('potassium','#b4afdc'),('phosphate','#80c8b1'),('sodium','#c6d0da'),('sulf','#d4b956'),('ammonium','#c5dfe0'),('nitrogen','#83bbd7')]:
         if word in k:return col
@@ -620,7 +614,7 @@ def pump_art(root):
         save(im, root, 'block/pump_panel' + ('_active' if active else ''))
 
 
-def sprite(name,kind,idx):
+def sprite(name,kind):
     im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im)
     rng=Random(name)
     a=mat(name)
@@ -628,19 +622,6 @@ def sprite(name,kind,idx):
     r=d.rectangle;P=d.polygon;L=d.line;E=d.ellipse
     def metal(box,col=STEEL):
         x,y,u,v=box;r((x-1,y-1,u+1,v+1),INK);bevel(d,box,col)
-    if kind in ['bucket','cell']:
-        col=medium(name.rsplit('_',1)[0])
-        if kind=='bucket':
-            P([(1,4),(14,4),(12,14),(3,14)],fill='#95a5b4',outline=INK)
-            r((4,7,11,13),'#526579');r((5,8,10,12),col)
-            L((3,7,4,12),fill=LIGHT);E((1,1,14,7),STEEL,outline=INK)
-            E((3,2,12,5),col);L((5,3,8,3),fill=tint(col,45))
-            L((6,10,9,10),fill=LIGHT if idx%2 else INK)
-        else:
-            metal((5,2,10,13),'#617682');r((5,5,10,11),col)
-            L((6,5,6,10),fill=tint(col,53));metal((4,2,11,3),STEEL);metal((4,12,11,13),STEEL)
-            r((8,1,10,1),BRASS)
-        return im
     if kind=='armor':
         a=BRASS if name.startswith('quantum') else SEA
         if name.endswith('helmet'):
@@ -807,7 +788,7 @@ def sprite(name,kind,idx):
                 E((x-1,y-1,x+1,y+1),a if kind=='catalyst' else '#5d514c',outline=INK)
         if kind=='spent':L((2,12,13,3),fill='#cc6a51',width=2)
         elif name.startswith('advanced'):L((3,3,12,3),fill=BRASS)
-    elif name.endswith(('_ingot','_steel','_alloy','_brick')) or name in ('soap','synthetic_wax'):
+    elif name.endswith('_brick') or name in ('soap','synthetic_wax'):
         P([(1,9),(6,4),(13,4),(15,9),(10,13),(2,13)],dark,INK)
         P([(2,8),(7,4),(13,4),(9,8)],light);P([(2,9),(9,9),(9,12),(3,12)],a)
         L((10,9,13,6),tint(a,22));L((5,6,7,4),LIGHT)
@@ -864,13 +845,4 @@ def artwork(root,entries):
             machine_art(root, k, emitted)
         elif kind in ('block','ore'):
             save(rock(k),root,'block/'+k)
-        elif kind=='fluid':
-            for suffix in ('bucket','cell'):save(sprite(k+'_'+suffix,suffix,0),root,'item/'+k+'_'+suffix)
-        else:save(sprite(k,kind,0),root,'item/'+k)
-    for k in ('fluid_flow','fluid_still'):
-        im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im);rng=Random(k)
-        noise(d,(0,0,15,15),'#e2e2e2',rng,8)
-        for _ in range(12):
-            x,y=rng.randrange(16),rng.randrange(16)
-            d.line((x,y,x+(2 if k=='fluid_flow' else 5),y+1),fill='#f4f4f4')
-        save(im,root,'block/'+k)
+        else:save(sprite(k,kind),root,'item/'+k)

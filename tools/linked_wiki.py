@@ -325,11 +325,19 @@ def electronics(book):
             book.page(key,'electronics')['overview'].append(paragraph(t(zh,en)+' §<item;chera:'+part+'>'))
 
 
-def generate(version, write):
+def host_jar(version):
+    """Use the same Machinera build for article bindings and item templates."""
+    if 'CHERA_WIKI_HOST' in os.environ:
+        return Path(os.environ['CHERA_WIKI_HOST'])
     loader = 'forge' if version in ('1.19.2', '1.20.1') else 'neoforge'
-    default = ROOT / '.mhera-libs' / f'mhera-{loader}-{version}-4.1.0.jar'
+    release = next(line.split('=')[1] for line in (ROOT / 'gradle.properties').read_text().splitlines()
+                   if line.startswith('mhera_version='))
+    return ROOT / '.mhera-libs' / f'mhera-{loader}-{version}-{release}.jar'
+
+
+def generate(version, write):
     text = topics()
-    with ZipFile(os.environ.get('CHERA_WIKI_HOST', default)) as host:
+    with ZipFile(host_jar(version)) as host:
         for i, lang in enumerate(('zh_cn', 'en_us')):
             book = Articles(host, lang, i)
             article = guide(i, text)

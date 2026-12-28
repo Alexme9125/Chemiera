@@ -1,5 +1,6 @@
 package com.chemiera.chera;
 
+import com.chemiera.chera.data.Catalog;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.extensions.common.*;
@@ -10,18 +11,19 @@ final class FluidClient {
                 RegisterClientExtensionsEvent.class,
                 event -> {
                     for (var m : Chemiera.MEDIA) {
+                        var art = Catalog.fluidArt(m.name);
                         event.registerFluidType(
                                 new IClientFluidTypeExtensions() {
                                     public ResourceLocation getStillTexture() {
-                                        return Chemiera.id("block/fluid_still");
+                                        return Chemiera.id(art.still());
                                     }
 
                                     public ResourceLocation getFlowingTexture() {
-                                        return Chemiera.id("block/fluid_flow");
+                                        return Chemiera.id(art.flowing());
                                     }
 
                                     public int getTintColor() {
-                                        return Content.color(m.name);
+                                        return art.tint();
                                     }
                                 },
                                 m.type.get());
