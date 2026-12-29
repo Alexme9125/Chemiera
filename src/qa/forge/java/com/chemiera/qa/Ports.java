@@ -11,6 +11,10 @@ import net.minecraftforge.common.util.FakePlayer;
 final class Ports {
     private Ports() {}
 
+    static void silkTouch(ServerLevel level, net.minecraft.world.item.ItemStack tool) {
+        tool.enchant(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH, 1);
+    }
+
     static ServerPlayer operator(ServerLevel level) {
         return new FakePlayer(level, new GameProfile(UUID.randomUUID(), "ChemDriver"));
     }

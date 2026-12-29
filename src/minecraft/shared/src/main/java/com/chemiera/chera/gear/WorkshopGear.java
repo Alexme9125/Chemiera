@@ -156,11 +156,7 @@ public abstract class WorkshopGear extends GearData {
                     String id = Chemiera.itemId(new ItemStack(block));
                     if (id.endsWith("_ore")
                             || id.startsWith("chera:")
-                                    && com.chemiera.chera.data.Catalog.entry(id.substring(6))
-                                            != null
-                                    && com.chemiera.chera.data.Catalog.entry(id.substring(6))
-                                            .kind()
-                                            .equals("ore")) {
+                                    && com.chemiera.chera.data.Catalog.isOre(id.substring(6))) {
                         Gear.say(
                                 p,
                                 Component.translatable(

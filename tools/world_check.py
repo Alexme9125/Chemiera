@@ -13,7 +13,7 @@ from pathlib import Path
 import struct
 import zlib
 
-from world import VEINS
+from world import HOSTED, VEINS
 
 
 class Nbt:
@@ -163,6 +163,8 @@ class Report:
         self.complete = 0
         self.partial = 0
         self.totals = Counter(dict.fromkeys((*VEINS, "mirabilite"), 0))
+        self.hosts = Counter()
+        self.deep = Counter(dict.fromkeys(sorted(HOSTED), 0))
         self.columns = Counter()
         self.terrain = Counter()
         self.sites = {}
@@ -183,13 +185,18 @@ class Report:
             keys = {}
             for key, block in enumerate(blocks.palette):
                 name = block["Name"]
-                if name.startswith("chera:") and name[6:] in self.totals:
+                if name.startswith("chera:") and name[6:].removeprefix("deepslate_") in self.totals:
                     keys[key] = name[6:]
             if not keys:
                 continue
             for index in blocks.matches(keys):
                 name = blocks.at(index)["Name"][6:]
-                self.totals[name] += 1
+                mineral = name.removeprefix("deepslate_")
+                self.totals[mineral] += 1
+                if mineral in HOSTED:
+                    self.hosts["stone" if mineral == name else "deepslate"] += 1
+                    if mineral != name:
+                        self.deep[mineral] += 1
                 x, y, z = index & 15, index >> 8, (index >> 4) & 15
                 pos = [16*chunk["xPos"]+x, 16*sy+y, 16*chunk["zPos"]+z]
                 self.sites.setdefault(name, pos)
@@ -225,6 +232,10 @@ class Report:
         issues = []
         if not self.complete:
             issues.append("No full chunks")
+        if not self.hosts["stone"]:
+            issues.append("Missing stone-hosted minerals")
+        if 0 in self.deep.values():
+            issues.append("Missing deep ores: " + ", ".join(k for k, n in self.deep.items() if not n))
         if 0 in self.totals.values():
             issues.append("Missing minerals: " + ", ".join(k for k, n in self.totals.items() if not n))
         if self.totals["titanomagnetite"] >= self.totals["pyrolusite"]:
@@ -234,6 +245,7 @@ class Report:
         if not (self.terrain["river"] and self.terrain["inland"]):
             issues.append("Need both river and inland water samples")
         return {"full_chunks": self.complete, "ignored_partial_chunks": self.partial,
+                "ore_hosts": dict(self.hosts), "deep_ores": dict(self.deep),
                 "totals": dict(self.totals), "per_chunk": {
                     k: round(n/self.complete, 4) for k, n in self.totals.items()
                 } if self.complete else {}, "mirabilite_biomes": dict(self.terrain),

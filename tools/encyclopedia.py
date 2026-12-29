@@ -249,6 +249,8 @@ def generate(out, names, zh, en, write):
             category = {"machine": "machines", "ore": "ore", "tool": "gear", "vehicle": "vehicles",
                         "armor": "gear"}.get(kind, "materials")
             bindings = [icon(path)]
+            if kind == "ore" and "deepslate_" + path in names:
+                bindings.append(icon("deepslate_" + path))
             if kind == "fluid":
                 bindings.extend(["chera:" + path + "_cell", "chera:" + path])
             related = [route_link(k) for k in by_part.get(path, [])]
@@ -274,6 +276,10 @@ def generate(out, names, zh, en, write):
                     related.append(link("machine_operation", tr("机器操作与扩建", "Operating machines")))
                 if path == "pumpjack":
                     blocks.append(paragraph(link("oil_recovery", tr("驱油材料与恢复比例", "Oil recovery"))))
+            if kind == "ore" and "deepslate_" + path in names:
+                blocks.append(paragraph(tr(
+                    "深板岩中的矿石用精准采集开采时保留深层外观。普通开采得到的矿石可以和浅层矿石堆叠，两种矿石的用途相同。",
+                    "Silk Touch preserves the deepslate variant. Regular mining yields the same stackable ore as in stone. Both variants have the same uses.")))
             if kind != "ore":
                 blocks.append({"type": "recipe", "item": icon(path),
                                "title": tr("配方与用途", "Recipes and uses")})

@@ -20,11 +20,13 @@ final class Content {
 
     static Block make(Entry e, BlockBehaviour.Properties p) {
         return switch (e.kind()) {
-            case "ore" ->
-                    new Block(
-                            p.strength(e.id().equals("mirabilite") ? 1.4f : 3f, 5f)
-                                    .sound(SoundType.STONE)
-                                    .requiresCorrectToolForDrops());
+            case "ore" -> {
+                boolean deep = e.id().startsWith("deepslate_");
+                yield new Block(
+                        p.strength(deep ? 4.5f : e.id().equals("mirabilite") ? 1.4f : 3f, 5f)
+                                .sound(deep ? SoundType.DEEPSLATE : SoundType.STONE)
+                                .requiresCorrectToolForDrops());
+            }
             case "machine" ->
                     new ProcessBlock(
                             e.id(),

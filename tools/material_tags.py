@@ -191,6 +191,8 @@ def generate(version, entries, tag, name):
         group("chip_fabrication/"+ending, zh, en, [part+"_"+ending for part in chips])
     group("mask_stock","制版材料","Mask substrate",["mask_blank"])
     group("ore_samples", "矿物样本", "Mineral samples", kind_ids("ore"))
+    for ore, zh, en in (("realgar", "雄黄", "Realgar"), ("cinnabar", "朱砂", "Cinnabar")):
+        group("ores/" + ore, zh, en, [ore, "deepslate_" + ore])
     group("machines", "化工设备", "Chemical machinery", kind_ids("machine"))
     group("field_equipment", "油田设备", "Oilfield equipment", ["drilling_rig", "pumpjack"])
     group("structures", "多方块结构件", "Multiblock components",

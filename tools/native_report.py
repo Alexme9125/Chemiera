@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ("forge/1.19.2", "forge/1.20.1", "neoforge/1.21.1", "neoforge/26.1.2", "neoforge/26.2")
-REQUIRED = {"mixin_selection", "extensions", "survival_power", "survival_batch", "integration", "machine_ports", "first_fertilizer", "catalysis", "recovery", "linkage",
+REQUIRED = {"mixin_selection", "extensions", "survival_power", "survival_batch", "integration", "machine_ports", "ore_hosts", "ore_drops", "first_fertilizer", "catalysis", "recovery", "linkage",
             "copper", "assembly", "oilfield", "earthworks", "earthworks_range"}
 MARKER = re.compile(r"Chemiera native GameTest directory: (.+)$", re.MULTILINE)
 CASE = re.compile(r"CHERA-QA PASS (\w+) (.+)$", re.MULTILINE)

@@ -4,12 +4,14 @@
 
 金属锭、桶口和单元视窗沿用[机电纪元的像素图案](https://github.com/Alexme9125/Machinera/tree/v4.2.0/assets/mhera/textures/items)，由化工纪元重新配色。桶身引用原版空桶，单元外壳引用机电纪元的通用流体单元。
 
+矿石模型直接引用游戏资源包的石头、深板岩侧面和顶面纹理。每种矿石的两种基底共用一张原创矿物透明贴图。
+
 | resource_path | status | author | license | source | date |
 | --- | --- | --- | --- | --- | --- |
-| assets/chera/textures/block/apatite_ore.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
-| assets/chera/textures/block/argentite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/apatite_ore.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
+| assets/chera/textures/block/argentite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/asphalt.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
-| assets/chera/textures/block/bauxite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/bauxite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/casing.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/casing_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/catalytic_pool_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
@@ -24,7 +26,7 @@
 | assets/chera/textures/block/chip_packager_side.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/chip_packager_side_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/chip_packager_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
-| assets/chera/textures/block/cinnabar.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/cinnabar.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/clean_filter.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/clean_filter_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/clean_panel.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
@@ -142,12 +144,12 @@
 | assets/chera/textures/block/molten_electrolyzer_side.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/molten_electrolyzer_side_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/molten_electrolyzer_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
-| assets/chera/textures/block/nickel_copper_sulfide.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/nickel_copper_sulfide.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/oil_flow.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/material_art.py | 2026-12-29 |
 | assets/chera/textures/block/oil_flow.png.mcmeta | new | Chemiera contributors | CC BY-SA 4.0 | tools/material_art.py | 2026-12-29 |
 | assets/chera/textures/block/oil_still.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/material_art.py | 2026-12-29 |
 | assets/chera/textures/block/oil_still.png.mcmeta | new | Chemiera contributors | CC BY-SA 4.0 | tools/material_art.py | 2026-12-29 |
-| assets/chera/textures/block/perovskite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/perovskite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/polymer_press_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/polymer_press_back.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/polymer_press_front.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
@@ -166,17 +168,17 @@
 | assets/chera/textures/block/pump_piston.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/pump_rail.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/pump_yellow.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
-| assets/chera/textures/block/pyrolusite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/pyrolusite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/pyrolyzer_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/pyrolyzer_back.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/pyrolyzer_front.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/pyrolyzer_side.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/pyrolyzer_side_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/pyrolyzer_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
-| assets/chera/textures/block/rare_earth_ore.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/rare_earth_ore.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/reaction_chamber.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/reaction_chamber_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
-| assets/chera/textures/block/realgar.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/realgar.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/service_station_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/service_station_back.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/service_station_front.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
@@ -214,11 +216,11 @@
 | assets/chera/textures/block/soldering_machine_side.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/soldering_machine_side_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/soldering_machine_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
-| assets/chera/textures/block/sphalerite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
-| assets/chera/textures/block/spodumene.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/sphalerite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
+| assets/chera/textures/block/spodumene.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/survey_array.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/survey_array_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
-| assets/chera/textures/block/titanomagnetite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-27 |
+| assets/chera/textures/block/titanomagnetite.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-29 |
 | assets/chera/textures/block/tower_segment.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/tower_segment_top.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |
 | assets/chera/textures/block/trial_station_active.png | new | Chemiera contributors | CC BY-SA 4.0 | tools/art.py | 2026-12-28 |

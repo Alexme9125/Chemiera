@@ -60,10 +60,15 @@ record ViewRecipe(
     /** A bucket or registered named cell holds 1000 mB when full. */
     record Vessel(String shell, String filled) {}
 
-    record Ingredient(Part part, boolean fluid, String role) {
+    record Ingredient(Part part, boolean fluid, String role, String alternative) {
+        Ingredient(Part part, boolean fluid, String role) {
+            this(part, fluid, role, null);
+        }
+
         boolean matches(String key) {
             String id = part.id();
             return id.equals(key)
+                    || (alternative != null && alternative.equals(key))
                     || fluid
                             && ((id + "_bucket").equals(key)
                                     || id.equals(CellFamily.fluidForNamedCell(key)));
@@ -101,9 +106,18 @@ record ViewRecipe(
         return new Ingredient(new Part(name, count, 10000), false, role);
     }
 
-    private static List<Ingredient> ingredients(List<Part> items, List<Part> fluids) {
+    private static List<Ingredient> ingredients(Catalog.Process process, boolean input) {
+        var items = input ? process.itemsIn() : process.itemsOut();
+        var fluids = input ? process.fluidsIn() : process.fluidsOut();
         var parts = new ArrayList<Ingredient>();
-        items.forEach(part -> parts.add(new Ingredient(part, false, "")));
+        items.forEach(
+                part ->
+                        parts.add(
+                                new Ingredient(
+                                        part,
+                                        false,
+                                        "",
+                                        input ? process.alternative(part) : null)));
         fluids.forEach(part -> parts.add(new Ingredient(part, true, "")));
         return List.copyOf(parts);
     }
@@ -124,9 +138,9 @@ record ViewRecipe(
                     new ViewRecipe(
                             p.id(),
                             p.machine(),
-                            ingredients(p.itemsIn(), p.fluidsIn()),
+                            ingredients(p, true),
                             List.copyOf(upgrades),
-                            ingredients(p.itemsOut(), p.fluidsOut()),
+                            ingredients(p, false),
                             p.ticks(),
                             p.fe(),
                             p.heat(),

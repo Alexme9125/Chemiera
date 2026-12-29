@@ -8,6 +8,37 @@ import org.junit.jupiter.api.Test;
 
 final class CatalogTest {
     @Test
+    void deepslateInputsMatchOnlyTheSameMineralAndNeverTwoLanes() {
+        var mill = Catalog.builtin("spodumene_milling");
+        var stone = mill.itemsIn().get(0);
+        var deep = new Catalog.Part("chera:deepslate_spodumene", 1, 10000);
+        assertTrue(mill.accepts(stone, deep.id()));
+        assertTrue(mill.accepts(stone, stone.id()));
+        assertFalse(mill.accepts(stone, "chera:deepslate_sphalerite"));
+        assertFalse(mill.accepts(stone, "other:deepslate_spodumene"));
+        var pair =
+                new Catalog.Process(
+                        "two_hosts",
+                        "catalytic_pool",
+                        List.of(stone, deep),
+                        List.of(),
+                        mill.itemsOut(),
+                        List.of(),
+                        "",
+                        1,
+                        1,
+                        0,
+                        0,
+                        "mineral",
+                        "",
+                        "",
+                        false);
+        assertNull(pair.alternative(stone));
+        assertFalse(pair.accepts(stone, deep.id()));
+        assertTrue(pair.accepts(deep, deep.id()));
+    }
+
+    @Test
     void everyFluidHasTwoAtlasPathsAndATint() {
         for (var e : Catalog.entries()) {
             if (!e.kind().equals("fluid")) continue;

@@ -41,11 +41,13 @@ def rock(path):
     im=Image.new('RGBA',(16,16))
     rng=Random(path)
     d=ImageDraw.Draw(im)
-    base={'asphalt':'#38424a','limestone':'#bbb69e','mirabilite':'#92aeb2','tunnel_segment':'#8d9395'}.get(path,'#686973' if path in ('perovskite','titanomagnetite','argentite') else '#807e79')
-    noise(d,(0,0,15,15),base,rng,12)
-    for _ in range(24):
-        x,y=rng.randrange(16),rng.randrange(16)
-        d.rectangle((x,y,x+rng.randrange(1,4),y+rng.randrange(0,2)),tint(base,rng.randrange(-20,20)))
+    # Hosted minerals are transparent overlays. Their model supplies the resource pack's rock.
+    base={'asphalt':'#38424a','limestone':'#bbb69e','mirabilite':'#92aeb2','tunnel_segment':'#8d9395'}.get(path)
+    if base:
+        noise(d,(0,0,15,15),base,rng,12)
+        for _ in range(24):
+            x,y=rng.randrange(16),rng.randrange(16)
+            d.rectangle((x,y,x+rng.randrange(1,4),y+rng.randrange(0,2)),tint(base,rng.randrange(-20,20)))
     if path=='asphalt':return im
     if path=='tunnel_segment':
         d.rectangle((0,0,15,15),outline='#59616b')
@@ -844,5 +846,6 @@ def artwork(root,entries):
         elif kind=='machine' or k in COMPONENTS:
             machine_art(root, k, emitted)
         elif kind in ('block','ore'):
-            save(rock(k),root,'block/'+k)
+            if not k.startswith('deepslate_'):
+                save(rock(k),root,'block/'+k)
         else:save(sprite(k,kind),root,'item/'+k)

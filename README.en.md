@@ -47,6 +47,10 @@ Choose [Machinera 4.2.0](https://github.com/Alexme9125/Machinera/releases/tag/v4
 
 Check the blast furnaces, reaction pools and battery lines in existing factories. On older Machinera builds that lack a recipe selection button, see [restarting a factory](docs/LINKAGE.md). New ores generate in new chunks, and you can prospect for oil in existing chunks.
 
+## Mining
+
+All twelve ores have deepslate variants. Ordinary drops stack with the same ore mined from stone. Silk Touch preserves the deepslate block. Both forms work in the same recipes.
+
 ## Getting started
 
 1. Craft a pyrolysis furnace. Put an iron plate in each corner, a circuit at the top center and a furnace at the bottom center. Place a basic machine casing between two pieces of glass in the middle row.

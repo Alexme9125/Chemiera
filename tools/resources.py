@@ -30,6 +30,37 @@ def pump(stroke, active):
     shapes[0]['faces']['north']={'texture':'#panel','uv':[0,0,16,4]}
     return {'parent':'minecraft:block/block','textures':dict(tex,particle=tex['yellow']),'elements':shapes}
 
+def ore_model(key):
+    # Two coincident, culled layers, like the sides of a grass block. Keep all six
+    # faces aligned with the adjacent rock, including the ends of upright deepslate.
+    ore = key.removeprefix("deepslate_")
+    side = "minecraft:block/stone" if key == ore else "minecraft:block/deepslate"
+    end = side if key == ore else "minecraft:block/deepslate_top"
+
+    def layer(horizontal, vertical):
+        return {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+            face: {"cullface": face, "texture": vertical if face in ("up", "down") else horizontal}
+            for face in ("up", "down", "north", "south", "west", "east")}}
+
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+            "textures": {"particle": side, "side": side, "end": end, "mineral": "chera:block/" + ore},
+            "elements": [layer("#side", "#end"), layer("#mineral", "#mineral")]}
+
+
+def block_loot(key, forge):
+    # Let mined stacks combine in the player's inventory. Silk Touch keeps the host rock.
+    entry = {"type": "minecraft:item", "name": "chera:" + key}
+    if key.startswith("deepslate_"):
+        silk = {"enchantment" if forge else "enchantments": "minecraft:silk_touch", "levels": {"min": 1}}
+        predicate = ({"enchantments": [silk]} if forge else
+                     {"predicates": {"minecraft:enchantments": [silk]}})
+        entry["conditions"] = [{"condition": "minecraft:match_tool", "predicate": predicate}]
+        entry = {"type": "minecraft:alternatives", "children": [
+            entry, {"type": "minecraft:item", "name": "chera:" + key.removeprefix("deepslate_")}]}
+    return {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [entry],
+            "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
+
+
 def generate(version,out):
     if (out/'.chemiera-output').exists():
         for k in ('data','assets'):
@@ -84,6 +115,9 @@ def generate(version,out):
                         asset('models/block/'+k+ending,pump(stroke,active))
                         for i,face in enumerate(('north','east','south','west')):
                             vs[f'facing={face},stroke={stroke},active={str(active).lower()}']={'model':path+ending,'y':90*i}
+            elif kind == 'ore' and k.removeprefix('deepslate_') in world.HOSTED:
+                asset('models/block/'+k, ore_model(k))
+                vs['']={'model':path}
             elif kind=='machine' or k in COMPONENTS:
                 for active in ((False,True) if kind=='machine' else (False,)):
                     suffix='_running' if active else ''
@@ -100,7 +134,7 @@ def generate(version,out):
                 vs['']={'model':path}
             asset('blockstates/'+k,{'variants':vs})
             lt='loot_tables' if forge else 'loot_table'
-            write('data/chera/'+lt+'/blocks/'+k,{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'chera:'+k}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
+            write('data/chera/'+lt+'/blocks/'+k, block_loot(k, forge))
         else:
             name('item.chera.'+k,a,b);model(k)
     ns='forge' if forge else 'c'
@@ -123,6 +157,8 @@ def generate(version,out):
     name('gui.chera.unavailable','原工艺不可用，请重新选方','Process unavailable. Select a recipe.')
     for r in rows('crafting'):
         def ingredient(v):
+            if v in ('chera:cinnabar', 'chera:realgar'):
+                v = '#chera:ores/' + v[6:]
             v = legacy.ingredient(v)
             if modern:return v
             return {'tag':v[1:]} if v.startswith('#') else {'item':v}
@@ -150,7 +186,7 @@ def generate(version,out):
     # Both viewers use the conventional block and item tag translation keys.
     for item in entries:
         k=item['id']
-        if item['kind']=='ore':
+        if item['kind']=='ore' and not k.startswith('deepslate_'):
             ref={'rare_earth_ore':'rare_earth','apatite_ore':'apatite'}.get(k,k)
             path='stones.limestone' if k=='limestone' else 'ores.'+ref
             for category in ('block.','item.',''):

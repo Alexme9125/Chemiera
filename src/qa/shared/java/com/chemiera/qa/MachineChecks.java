@@ -30,6 +30,7 @@ public final class MachineChecks {
         for (int i = 0; i < 5 && !level.getBlockState(origin).isAir(); i++) origin = origin.above();
         require(level.getBlockState(origin).isAir(), "QA pad position must be empty");
         try {
+            ores(level, origin);
             ports(level, origin);
             reload(level, origin);
             containers(level, origin);
@@ -55,6 +56,50 @@ public final class MachineChecks {
         require(ticker != null, "missing server ticker");
         for (int i = 0; i < ticks; i++)
             ticker.tick(ports.level(), node.getBlockPos(), node.getBlockState(), node);
+    }
+
+    private static void ores(ServerLevel level, BlockPos origin) {
+        var player = Ports.operator(level);
+        var pick =
+                new net.minecraft.world.item.ItemStack(
+                        net.minecraft.world.item.Items.DIAMOND_PICKAXE);
+        var silk = pick.copy();
+        Ports.silkTouch(level, silk);
+        int count = 0;
+        for (var entry : Catalog.entries()) {
+            if (!entry.id().startsWith("deepslate_")) continue;
+            String base = entry.id().substring("deepslate_".length());
+            var state = Chemiera.block(entry.id()).defaultBlockState();
+            for (var tool : java.util.List.of(pick, silk)) {
+                var drops =
+                        net.minecraft.world.level.block.Block.getDrops(
+                                state, level, origin, null, player, tool);
+                require(
+                        drops.size() == 1
+                                && drops.get(0).getCount() == 1
+                                && drops.get(0).is(Chemiera.item(tool == silk ? entry.id() : base)),
+                        "mining drops for " + entry.id());
+            }
+            count++;
+        }
+        require(count == 12, "missing ore pairs");
+        var ports = place(level, origin, "slow_mill");
+        var node = ports.node();
+        var batch = Catalog.process("spodumene_milling");
+        var stack = Chemiera.stack("deepslate_spodumene", 1);
+        require(node.canPlaceItem(0, stack), "deep ore insertion");
+        node.setItem(0, stack);
+        node.receive(batch.fe() * batch.ticks());
+        advance(ports, batch.ticks());
+        require(
+                node.getItem(0).isEmpty()
+                        && node.getItem(6).is(Chemiera.item("spodumene_concentrate"))
+                        && node.getItem(6).getCount() == 1
+                        && node.feStored() == 0,
+                "deep ore milling balance");
+        node.clearContent();
+        LoggerFactory.getLogger("ChemieraQA")
+                .info("CHERA-QA PASS ore_drops 12 regular and Silk Touch pairs, direct milling");
     }
 
     private static void ports(ServerLevel level, BlockPos origin) {

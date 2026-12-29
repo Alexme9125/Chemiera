@@ -65,6 +65,34 @@ final class ClientTour {
         server.execute(() -> task.accept(server.getPlayerList().getPlayer(id)));
     }
 
+    private static void ores(ServerPlayer p) {
+        var level = p.serverLevel();
+        p.setGameMode(GameType.SURVIVAL);
+        level.setDayTime(6000);
+        for (int x = 90; x <= 110; x++)
+            for (int z = 98; z <= 108; z++)
+                level.setBlock(new BlockPos(x, 202, z), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
+        var deep =
+                Catalog.entries().stream()
+                        .map(Catalog.Entry::id)
+                        .filter(id -> id.startsWith("deepslate_"))
+                        .toList();
+        if (deep.size() != 12) throw new AssertionError("Expected 12 deep ores");
+        for (int row = 0; row < 6; row++) {
+            boolean dark = row >= 3;
+            for (int col = -1; col <= 12; col++) {
+                var block = dark ? Blocks.DEEPSLATE : Blocks.STONE;
+                if (col >= 0 && col < 12 && (row == 1 || row == 4)) {
+                    var id = deep.get(col);
+                    block = Chemiera.block(dark ? id : id.substring("deepslate_".length()));
+                }
+                level.setBlock(
+                        new BlockPos(106 - col, 208 - row, 107), block.defaultBlockState(), 3);
+            }
+        }
+        p.connection.teleport(101, 203, 100, 0, -10);
+    }
+
     private static void placeDemo(ServerPlayer p) {
         var level = p.serverLevel();
         var center = new BlockPos(100, 202, 100);
@@ -287,9 +315,22 @@ final class ClientTour {
             }
             case 3 -> {
                 if (game.player != null && screen == null && game.player.tickCount > 40) {
-                    run(game, ClientTour::placeDemo);
-                    step++;
+                    run(game, ClientTour::ores);
+                    game.options.hideGui = true;
+                    step = 30;
                 }
+            }
+            case 30 -> {
+                if (game.player.getY() > 202
+                        && game.level
+                                .getBlockState(new BlockPos(107, 204, 107))
+                                .is(Blocks.DEEPSLATE)) step++;
+            }
+            case 31 -> {
+                capture(game, "ores");
+                game.options.hideGui = false;
+                run(game, ClientTour::placeDemo);
+                step = 4;
             }
             case 4 -> {
                 checkBook();
