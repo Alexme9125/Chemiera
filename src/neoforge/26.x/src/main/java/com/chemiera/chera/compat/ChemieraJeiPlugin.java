@@ -21,6 +21,8 @@ public final class ChemieraJeiPlugin extends JeiLive {
         var part = ingredient.part();
         if (ingredient.fluid()) slot.add(Chemiera.fluid(part.id()), part.amount());
         else slot.add(Chemiera.stack(part.id(), part.amount()));
+        if (ingredient.alternative() != null)
+            slot.add(Chemiera.stack(ingredient.alternative(), part.amount()));
     }
 
     @Override

@@ -32,9 +32,10 @@ public final class WorldChecks {
                 throw new AssertionError("Missing geological block " + entry.id());
             }
             ids.put(block, entry.id());
-            totals.put(entry.id(), 0);
+            if (!entry.id().startsWith("deepslate_")) totals.put(entry.id(), 0);
         }
-        if (ids.size() != 14) throw new AssertionError("Geological registry mismatch " + totals);
+        if (ids.size() != 26 || totals.size() != 14)
+            throw new AssertionError("Geological registry mismatch " + totals);
         var pos = new BlockPos.MutableBlockPos();
         var probe = level.getChunk(6, 6);
         boolean terrain = false;
@@ -55,6 +56,8 @@ public final class WorldChecks {
             LOG.info("CHERA-QA SKIP worldgen flat or empty fixture, verify a normal QA world");
             return;
         }
+        int shallow = 0;
+        var deep = new TreeMap<String, Integer>();
         int river = 0;
         int inland = 0;
         int exposed = 0;
@@ -67,6 +70,12 @@ public final class WorldChecks {
                             pos.set((cx << 4) + dx, y, (cz << 4) + dz);
                             String id = ids.get(chunk.getBlockState(pos).getBlock());
                             if (id == null) continue;
+                            if (id.startsWith("deepslate_")) {
+                                id = id.substring("deepslate_".length());
+                                deep.merge(id, 1, Integer::sum);
+                            } else if (!id.equals("mirabilite") && !id.equals("limestone")) {
+                                shallow++;
+                            }
                             totals.put(id, totals.get(id) + 1);
                             if (!id.equals("mirabilite")) continue;
                             var biome = level.getBiome(pos);
@@ -89,6 +98,9 @@ public final class WorldChecks {
                 river,
                 inland,
                 exposed);
+        if (deep.size() != 12 || shallow == 0)
+            throw new AssertionError("Incomplete deep ore sample " + deep);
+        LOG.info("CHERA-QA PASS ore_hosts stone={} deepslate={}", shallow, deep);
         if (totals.get("limestone") == 0
                 || totals.get("bauxite") == 0
                 || totals.get("spodumene") == 0

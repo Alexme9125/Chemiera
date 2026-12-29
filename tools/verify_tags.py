@@ -127,6 +127,10 @@ def inspect(loader, path, baseline=False, index=None):
     # The shared ore families must not expose washed fines or products of high-yield recovery.
     ore_ids = items["chera:ore_samples"]
     check(items[common + ":ores"] == ore_ids - {"chera:mirabilite", "chera:limestone"}, "Changed ore eligibility")
+    stone = items[common + ":ores_in_ground/stone"]
+    deep = items[common + ":ores_in_ground/deepslate"]
+    check(len(stone) == 12 and deep == {k.replace("chera:", "chera:deepslate_") for k in stone}
+          and stone | deep == items[common + ":ores"], "Ore host tags do not match")
     for name in items:
         if name.startswith(common + ":ores/"):
             check(items[name] <= ore_ids, name + ": manufactured products in an ore tag")

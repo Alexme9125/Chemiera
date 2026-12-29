@@ -26,9 +26,11 @@ def check(ok, message):
 def artwork(paths, update=False):
     lines = ["# 化工纪元素材来源", "", "路径以成品 JAR 为准。纹理由本项目的像素绘制程序生成，工程机械的模型和部件动画在 Java 中定义。", "",
              "金属锭、桶口和单元视窗沿用[机电纪元的像素图案](https://github.com/Alexme9125/Machinera/tree/v4.2.0/assets/mhera/textures/items)，由化工纪元重新配色。桶身引用原版空桶，单元外壳引用机电纪元的通用流体单元。", "",
+             "矿石模型直接引用游戏资源包的石头、深板岩侧面和顶面纹理。每种矿石的两种基底共用一张原创矿物透明贴图。", "",
              "| resource_path | status | author | license | source | date |",
              "| --- | --- | --- | --- | --- | --- |"]
     from art import COMPONENTS, machine_faces
+    from world import HOSTED
     from material_art import INGOTS, SURFACES
     containers = {r['id'] + suffix for r in table('fluid-art') for suffix in ('_bucket', '_cell')}
     sheets = {f'assets/chera/textures/block/{style}_{state}.png'
@@ -41,6 +43,8 @@ def artwork(paths, update=False):
         date = "2026-12-28" if "/block/" in path and (key in updated or key.startswith("pump_")) else "2026-12-27"
         tool = "vehicles" if path.endswith("entity/earthworks.png") else "art"
         author = "Chemiera contributors"
+        if key in HOSTED:
+            date = "2026-12-29"
         if key in containers or key in INGOTS:
             author = "Machinera & Chemiera contributors"
             tool, date = "material_art", "2026-12-29"
@@ -137,6 +141,35 @@ def verify_wiki(files, jar):
                 check(sections and (not section or section in sections), f'{lang} {key} -> {anchor}')
     check(editions[0] == editions[1], 'Wikiera article or section mismatch')
     return sum(k.startswith('chera:') for k in editions[0]), sum(k.startswith('mhera:') for k in editions[0])
+
+
+def verify_ores(read):
+    """Require the exact game rock on each face and one transparent mineral layer per pair."""
+    ores = {r["id"] for r in table("entries") if r["kind"] == "ore"}
+    pairs = {k.removeprefix("deepslate_") for k in ores if k.startswith("deepslate_")}
+    check(len(pairs) == 12 and pairs <= ores, "Missing paired geological blocks")
+    root = "assets/chera/"
+    for ore in sorted(pairs):
+        with Image.open(BytesIO(read(root + "textures/block/" + ore + ".png"))) as layer:
+            check(layer.size == (16, 16) and set(layer.getchannel("A").getdata()) == {0, 255},
+                  "Opaque host or missing mineral pixels: " + ore)
+        feature = json.loads(read("data/chera/worldgen/configured_feature/" + ore + ".json"))
+        target = {t["target"]["tag"]: t["state"]["Name"] for t in feature["config"]["targets"]}
+        for rock, key in (("stone", ore), ("deepslate", "deepslate_" + ore)):
+            check(target["minecraft:" + rock + "_ore_replaceables"] == "chera:" + key, key)
+            model = json.loads(read(root + "models/block/" + key + ".json"))
+            check(model["render_type"] == "minecraft:cutout", key)
+            base, mineral = model["elements"]
+            for face in ("down", "up", "north", "south", "east", "west"):
+                suffix = "_top" if rock == "deepslate" and face in ("down", "up") else ""
+                for part, expected in ((base, "minecraft:block/" + rock + suffix),
+                                       (mineral, "chera:block/" + ore)):
+                    ref = part["faces"][face]
+                    check(ref["cullface"] == face and model["textures"][ref["texture"][1:]] == expected
+                          and "tintindex" not in ref, key + " " + face)
+        for lang in ("zh_cn", "en_us"):
+            doc = json.loads(read(root + "era_wiki/entries/" + lang + "/" + ore + ".json"))
+            check("chera:deepslate_" + ore in doc["item_bindings"], "Unbound " + ore)
 
 
 def verify_machine_art(files, jar):
@@ -286,7 +319,7 @@ def validate(loader, v):
             if kind in ("block","ore","machine"):
                 check(a+"blockstates/"+key+".json" in files,key)
                 check("data/chera/loot_table"+s+"/blocks/"+key+".json" in files,key)
-            if kind=="ore":
+            if kind=="ore" and not key.startswith("deepslate_"):
                 check("data/chera/worldgen/placed_feature/"+key+".json" in files,key)
         for key in models:
             check(a+"models/item/"+key+".json" in files and "item.chera."+key in zh,key)
@@ -340,6 +373,7 @@ def validate(loader, v):
             key="guide.chera.note."+row["id"]
             check(zh.get(key)==row["note"] and en.get(key),key)
         articles, linked = verify_wiki(files, jar)
+        verify_ores(jar.read)
         verify_machine_art(files, jar)
         verify_material_art(jar.read)
         adv=sum(n.startswith("data/chera/advancement"+s+"/") for n in files)
@@ -358,6 +392,7 @@ def main():
         roots=[ROOT/"src/neoforge/1.21.1/build/generated/chera", ROOT/"src/common/src/main/resources"]
         paths={file.relative_to(root).as_posix() for root in roots for file in (root/"assets").rglob("*.png")}
         check(len(paths)>300, "Generate 1.21.1 resources first")
+        verify_ores(lambda path: (roots[0] / path).read_bytes())
         verify_material_art(lambda path: (roots[0] / path).read_bytes())
         artwork(paths,args.update)
         print("Registered",len(paths),"textures")

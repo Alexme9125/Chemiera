@@ -498,7 +498,7 @@ public final class ProcessNode extends MachineHost
             return id.equals("mhera:mining_pipe") || id.equals("chera:drilling_mud");
         if (name.equals("pumpjack")) return FieldRules.acceptsItem(id);
         for (var p : recipes) {
-            if (permitted(p)) for (var part : p.itemsIn()) if (part.id().equals(id)) return true;
+            if (permitted(p)) for (var part : p.itemsIn()) if (p.accepts(part, id)) return true;
         }
         return false;
     }
@@ -728,7 +728,7 @@ public final class ProcessNode extends MachineHost
         for (Part need : p.itemsIn()) {
             int due = need.amount();
             for (int i = 0; i < layout.inputItems(tray()) && due > 0; i++) {
-                if (itemId(i).equals(need.id())) due -= getItem(i).getCount();
+                if (p.accepts(need, itemId(i))) due -= getItem(i).getCount();
             }
             if (due > 0) return false;
         }
@@ -899,7 +899,7 @@ public final class ProcessNode extends MachineHost
         for (var part : job.itemsIn()) {
             int due = part.amount();
             for (int i = 0; i < layout.inputItems(tray()) && due > 0; ++i) {
-                if (part.id().equals(itemId(i))) {
+                if (job.accepts(part, itemId(i))) {
                     int n = Math.min(due, getItem(i).getCount());
                     getItem(i).shrink(n);
                     due -= n;

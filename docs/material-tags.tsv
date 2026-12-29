@@ -279,11 +279,11 @@
 物品	chera:ammonium_bicarbonate	碳酸氢铵	chera:fertilizer_ingredients chera:hydrogen_carbonates		
 物品	chera:ammonium_phosphate	磷酸氢二铵	chera:fertilizer_ingredients		
 物品	chera:ammonium_sulfate	硫酸铵	chera:fertilizer_ingredients chera:sulfates		
-物品	chera:apatite_ore	磷灰石矿石	chera:ore_samples	forge:ores forge:ores/apatite	c:ores c:ores/apatite
+物品	chera:apatite_ore	磷灰石矿石	chera:ore_samples	forge:ores forge:ores/apatite forge:ores_in_ground/stone	c:ores c:ores/apatite c:ores_in_ground/stone
 物品	chera:apatite_powder	磷灰石粉	chera:mineral_powders	forge:dusts forge:dusts/apatite	c:dusts c:dusts/apatite
 物品	chera:aqueous_ammonia_bucket	氨水桶	chera:buckets chera:containers/aqueous_ammonia	forge:buckets	c:buckets
 物品	chera:aqueous_ammonia_cell	氨水单元	chera:containers/aqueous_ammonia chera:fluid_cells		
-物品	chera:argentite	辉银矿	chera:ore_samples	forge:ores forge:ores/argentite	c:ores c:ores/argentite
+物品	chera:argentite	辉银矿	chera:ore_samples	forge:ores forge:ores/argentite forge:ores_in_ground/stone	c:ores c:ores/argentite c:ores_in_ground/stone
 物品	chera:ash_slurry_bucket	草木灰浸出浆桶	chera:buckets chera:containers/ash_slurry	forge:buckets	c:buckets
 物品	chera:ash_slurry_cell	草木灰浸出浆单元	chera:containers/ash_slurry chera:fluid_cells		
 物品	chera:asphalt	沥青路面	chera:civil_engineering chera:paving_materials		
@@ -298,7 +298,7 @@
 物品	chera:barium_oxide	氧化钡	chera:oxides		
 物品	chera:barium_sulfate	沉淀硫酸钡	chera:sulfates		
 物品	chera:battery_separator	电池隔板	chera:battery_parts		
-物品	chera:bauxite	铝土矿	chera:ore_samples	forge:ores forge:ores/bauxite	c:ores c:ores/bauxite
+物品	chera:bauxite	铝土矿	chera:ore_samples	forge:ores forge:ores/bauxite forge:ores_in_ground/stone	c:ores c:ores/bauxite c:ores_in_ground/stone
 物品	chera:bearing	自润滑轴承	chera:drive_parts		
 物品	chera:benzene_bucket	苯桶	chera:buckets chera:containers/benzene	forge:buckets forge:buckets/benzene	c:buckets c:buckets/benzene
 物品	chera:benzene_cell	苯单元	chera:containers/benzene chera:fluid_cells		
@@ -333,7 +333,7 @@
 物品	chera:char_residue	浸取炭渣	chera:plant_residues		
 物品	chera:chassis	履带底盘	chera:drive_parts		
 物品	chera:chip_packager	芯片封装机	chera:machines		
-物品	chera:cinnabar	朱砂	chera:ore_samples	forge:ores forge:ores/cinnabar	c:ores c:ores/cinnabar
+物品	chera:cinnabar	朱砂	chera:ore_samples chera:ores/cinnabar	forge:ores forge:ores/cinnabar forge:ores_in_ground/stone	c:ores c:ores/cinnabar c:ores_in_ground/stone
 物品	chera:clean_filter	层流过滤单元	chera:structures		
 物品	chera:clean_panel	洁净室壁板	chera:structures		
 物品	chera:clean_steel_plate	洁净钢板	chera:plates		
@@ -366,6 +366,18 @@
 物品	chera:crystallizer	蒸发结晶炉	chera:machines		
 物品	chera:dedicated_processor	专用处理器	chera:integrated_circuits		
 物品	chera:deep_drill	深钻机头	chera:structures		
+物品	chera:deepslate_apatite_ore	深层磷灰石矿石	chera:ore_samples	forge:ores forge:ores/apatite forge:ores_in_ground/deepslate	c:ores c:ores/apatite c:ores_in_ground/deepslate
+物品	chera:deepslate_argentite	深层辉银矿	chera:ore_samples	forge:ores forge:ores/argentite forge:ores_in_ground/deepslate	c:ores c:ores/argentite c:ores_in_ground/deepslate
+物品	chera:deepslate_bauxite	深层铝土矿	chera:ore_samples	forge:ores forge:ores/bauxite forge:ores_in_ground/deepslate	c:ores c:ores/bauxite c:ores_in_ground/deepslate
+物品	chera:deepslate_cinnabar	深层朱砂	chera:ore_samples chera:ores/cinnabar	forge:ores forge:ores/cinnabar forge:ores_in_ground/deepslate	c:ores c:ores/cinnabar c:ores_in_ground/deepslate
+物品	chera:deepslate_nickel_copper_sulfide	深层镍铜硫化矿	chera:ore_samples	forge:ores forge:ores/nickel_copper_sulfide forge:ores_in_ground/deepslate	c:ores c:ores/nickel_copper_sulfide c:ores_in_ground/deepslate
+物品	chera:deepslate_perovskite	深层钙钛矿	chera:ore_samples	forge:ores forge:ores/perovskite forge:ores_in_ground/deepslate	c:ores c:ores/perovskite c:ores_in_ground/deepslate
+物品	chera:deepslate_pyrolusite	深层软锰矿	chera:ore_samples	forge:ores forge:ores/pyrolusite forge:ores_in_ground/deepslate	c:ores c:ores/pyrolusite c:ores_in_ground/deepslate
+物品	chera:deepslate_rare_earth_ore	深层稀土矿	chera:ore_samples	forge:ores forge:ores/rare_earth forge:ores_in_ground/deepslate	c:ores c:ores/rare_earth c:ores_in_ground/deepslate
+物品	chera:deepslate_realgar	深层雄黄	chera:ore_samples chera:ores/realgar	forge:ores forge:ores/realgar forge:ores_in_ground/deepslate	c:ores c:ores/realgar c:ores_in_ground/deepslate
+物品	chera:deepslate_sphalerite	深层闪锌矿	chera:ore_samples	forge:ores forge:ores/sphalerite forge:ores_in_ground/deepslate	c:ores c:ores/sphalerite c:ores_in_ground/deepslate
+物品	chera:deepslate_spodumene	深层锂辉石矿	chera:ore_samples	forge:ores forge:ores/spodumene forge:ores_in_ground/deepslate	c:ores c:ores/spodumene c:ores_in_ground/deepslate
+物品	chera:deepslate_titanomagnetite	深层钒钛磁铁矿	chera:ore_samples	forge:ores forge:ores/titanomagnetite forge:ores_in_ground/deepslate	c:ores c:ores/titanomagnetite c:ores_in_ground/deepslate
 物品	chera:detector	密封探测元件	chera:electronics		
 物品	chera:diesel_bucket	柴油桶	chera:buckets chera:containers/diesel	forge:buckets forge:buckets/diesel	c:buckets c:buckets/diesel
 物品	chera:diesel_cell	柴油单元	chera:containers/diesel chera:fluid_cells		
@@ -578,7 +590,7 @@
 物品	chera:nickel_copper_concentrate	镍铜精矿	chera:concentrates		
 物品	chera:nickel_copper_leachate_bucket	镍铜钴浸出液桶	chera:buckets chera:containers/nickel_copper_leachate	forge:buckets	c:buckets
 物品	chera:nickel_copper_leachate_cell	镍铜钴浸出液单元	chera:containers/nickel_copper_leachate chera:fluid_cells		
-物品	chera:nickel_copper_sulfide	镍铜硫化矿	chera:ore_samples	forge:ores forge:ores/nickel_copper_sulfide	c:ores c:ores/nickel_copper_sulfide
+物品	chera:nickel_copper_sulfide	镍铜硫化矿	chera:ore_samples	forge:ores forge:ores/nickel_copper_sulfide forge:ores_in_ground/stone	c:ores c:ores/nickel_copper_sulfide c:ores_in_ground/stone
 物品	chera:nickel_ingot	镍锭	chera:ingots	forge:ingots forge:ingots/nickel	c:ingots c:ingots/nickel
 物品	chera:nickel_rich_liquor_bucket	镍富液桶	chera:buckets chera:containers/nickel_rich_liquor	forge:buckets	c:buckets
 物品	chera:nickel_rich_liquor_cell	镍富液单元	chera:containers/nickel_rich_liquor chera:fluid_cells		
@@ -605,7 +617,7 @@
 物品	chera:para_xylene_bucket	对二甲苯桶	chera:buckets chera:containers/para_xylene	forge:buckets forge:buckets/para_xylene	c:buckets c:buckets/para_xylene
 物品	chera:para_xylene_cell	对二甲苯单元	chera:containers/para_xylene chera:fluid_cells		
 物品	chera:pending_board	待焊高级电路板	chera:board_stock		
-物品	chera:perovskite	钙钛矿	chera:ore_samples	forge:ores forge:ores/perovskite	c:ores c:ores/perovskite
+物品	chera:perovskite	钙钛矿	chera:ore_samples	forge:ores forge:ores/perovskite forge:ores_in_ground/stone	c:ores c:ores/perovskite c:ores_in_ground/stone
 物品	chera:pgm_concentrate	铂族混合精矿	chera:survey_supplies		
 物品	chera:pgm_filter_cake	含铂族滤饼	chera:filter_cakes chera:trace_recovery		
 物品	chera:pgm_pulp_bucket	铂族矿浆桶	chera:buckets chera:containers/pgm_pulp	forge:buckets	c:buckets
@@ -679,7 +691,7 @@
 物品	chera:purified_lithium_liquor_cell	净锂液单元	chera:containers/purified_lithium_liquor chera:fluid_cells		
 物品	chera:purified_zinc_liquor_bucket	净锌液桶	chera:buckets chera:containers/purified_zinc_liquor	forge:buckets	c:buckets
 物品	chera:purified_zinc_liquor_cell	净锌液单元	chera:containers/purified_zinc_liquor chera:fluid_cells		
-物品	chera:pyrolusite	软锰矿	chera:ore_samples	forge:ores forge:ores/pyrolusite	c:ores c:ores/pyrolusite
+物品	chera:pyrolusite	软锰矿	chera:ore_samples	forge:ores forge:ores/pyrolusite forge:ores_in_ground/stone	c:ores c:ores/pyrolusite c:ores_in_ground/stone
 物品	chera:pyrolusite_powder	二氧化锰精粉	chera:mineral_powders		
 物品	chera:pyrolyzer	热解炉	chera:machines		
 物品	chera:quantum_engineering_boots	量子工程靴	chera:engineering_armor chera:quantum_armor	forge:armors forge:armors/boots	c:armors
@@ -689,14 +701,14 @@
 物品	chera:quicklime	生石灰	chera:calcium_compounds chera:oxides		
 物品	chera:rare_earth_alloy	稀土合金	chera:alloys		
 物品	chera:rare_earth_concentrate	稀土精矿	chera:concentrates		
-物品	chera:rare_earth_ore	稀土矿	chera:ore_samples	forge:ores forge:ores/rare_earth	c:ores c:ores/rare_earth
+物品	chera:rare_earth_ore	稀土矿	chera:ore_samples	forge:ores forge:ores/rare_earth forge:ores_in_ground/stone	c:ores c:ores/rare_earth c:ores_in_ground/stone
 物品	chera:rare_earth_oxide	混合稀土氧化物	chera:oxides		
 物品	chera:rare_earth_slurry_bucket	稀土矿浆桶	chera:buckets chera:containers/rare_earth_slurry	forge:buckets	c:buckets
 物品	chera:rare_earth_slurry_cell	稀土矿浆单元	chera:containers/rare_earth_slurry chera:fluid_cells		
 物品	chera:rare_earth_solution_bucket	稀土盐溶液桶	chera:buckets chera:containers/rare_earth_solution	forge:buckets	c:buckets
 物品	chera:rare_earth_solution_cell	稀土盐溶液单元	chera:containers/rare_earth_solution chera:fluid_cells		
 物品	chera:reaction_chamber	并联反应室	chera:structures		
-物品	chera:realgar	雄黄	chera:ore_samples	forge:ores forge:ores/realgar	c:ores c:ores/realgar
+物品	chera:realgar	雄黄	chera:ore_samples chera:ores/realgar	forge:ores forge:ores/realgar forge:ores_in_ground/stone	c:ores c:ores/realgar c:ores_in_ground/stone
 物品	chera:red_mud	赤泥	chera:mineral_residues		
 物品	chera:reduced_iron	还原铁	chera:metal_products		
 物品	chera:refinery_gas_bucket	炼厂气桶	chera:buckets chera:containers/refinery_gas	forge:buckets	c:buckets
@@ -750,10 +762,10 @@
 物品	chera:spent_etchant_bucket	废蚀刻液桶	chera:buckets chera:containers/spent_etchant	forge:buckets	c:buckets
 物品	chera:spent_etchant_cell	废蚀刻液单元	chera:containers/spent_etchant chera:fluid_cells		
 物品	chera:spent_tailings	贫化尾渣	chera:mineral_residues		
-物品	chera:sphalerite	闪锌矿	chera:ore_samples	forge:ores forge:ores/sphalerite	c:ores c:ores/sphalerite
+物品	chera:sphalerite	闪锌矿	chera:ore_samples	forge:ores forge:ores/sphalerite forge:ores_in_ground/stone	c:ores c:ores/sphalerite c:ores_in_ground/stone
 物品	chera:sphalerite_concentrate	闪锌精矿	chera:concentrates		
 物品	chera:spinning_pitch	可纺沥青	chera:polymer_ingredients		
-物品	chera:spodumene	锂辉石矿	chera:ore_samples	forge:ores forge:ores/spodumene	c:ores c:ores/spodumene
+物品	chera:spodumene	锂辉石矿	chera:ore_samples	forge:ores forge:ores/spodumene forge:ores_in_ground/stone	c:ores c:ores/spodumene c:ores_in_ground/stone
 物品	chera:spodumene_concentrate	锂辉石精矿	chera:concentrates		
 物品	chera:starch	淀粉	chera:plant_products		
 物品	chera:steel_mold	钢制模具	chera:plant_parts		
@@ -786,7 +798,7 @@
 物品	chera:titanium_ingot	钛锭	chera:ingots	forge:ingots forge:ingots/titanium	c:ingots c:ingots/titanium
 物品	chera:titanium_slurry_bucket	含钛细粒浆桶	chera:buckets chera:containers/titanium_slurry	forge:buckets	c:buckets
 物品	chera:titanium_slurry_cell	含钛细粒浆单元	chera:containers/titanium_slurry chera:fluid_cells		
-物品	chera:titanomagnetite	钒钛磁铁矿	chera:ore_samples	forge:ores forge:ores/titanomagnetite	c:ores c:ores/titanomagnetite
+物品	chera:titanomagnetite	钒钛磁铁矿	chera:ore_samples	forge:ores forge:ores/titanomagnetite forge:ores_in_ground/stone	c:ores c:ores/titanomagnetite c:ores_in_ground/stone
 物品	chera:tower_segment	精馏塔节	chera:structures		
 物品	chera:transistor	硅晶体管	chera:discrete_devices		
 物品	chera:transistor_board	晶体管控制板	chera:controllers		

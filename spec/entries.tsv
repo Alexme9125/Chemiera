@@ -432,3 +432,15 @@ service_station	machine	公共水电站	Public Utility Station
 signal_wire	block	工业信号线	Industrial Signal Cable
 wireless_terminal	block	无线通信终端	Radio Terminal
 dispatch_card	item	调度卡	Dispatch Card
+deepslate_bauxite	ore	深层铝土矿	Deepslate Bauxite
+deepslate_apatite_ore	ore	深层磷灰石矿石	Deepslate Apatite Ore
+deepslate_cinnabar	ore	深层朱砂	Deepslate Cinnabar
+deepslate_perovskite	ore	深层钙钛矿	Deepslate Perovskite
+deepslate_titanomagnetite	ore	深层钒钛磁铁矿	Deepslate Vanadiferous Titanomagnetite
+deepslate_pyrolusite	ore	深层软锰矿	Deepslate Pyrolusite
+deepslate_realgar	ore	深层雄黄	Deepslate Realgar
+deepslate_argentite	ore	深层辉银矿	Deepslate Argentite
+deepslate_rare_earth_ore	ore	深层稀土矿	Deepslate Rare Earth Ore
+deepslate_spodumene	ore	深层锂辉石矿	Deepslate Spodumene Ore
+deepslate_sphalerite	ore	深层闪锌矿	Deepslate Sphalerite Ore
+deepslate_nickel_copper_sulfide	ore	深层镍铜硫化矿	Deepslate Nickel-Copper Sulfide Ore

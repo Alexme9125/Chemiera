@@ -80,6 +80,23 @@ public final class Catalog {
             String equation,
             String note,
             boolean eco) {
+        /**
+         * The deep block can feed a normal ore lane, unless the recipe explicitly calls for both
+         * variants. Never count a stack towards two requirements.
+         */
+        public String alternative(Part input) {
+            String deep = DEEP_ORES.get(input.id());
+            if (deep != null) {
+                for (Part other : itemsIn) if (deep.equals(other.id())) return null;
+            }
+            return deep;
+        }
+
+        /** Matches an actual stack ID to a single item input, leaving outputs unchanged. */
+        public boolean accepts(Part input, String stack) {
+            return input.id().equals(stack) || stack.equals(alternative(input));
+        }
+
         public Process {
             itemsIn = checked(itemsIn, 64, false);
             fluidsIn = checked(fluidsIn, 8000, false);
@@ -129,6 +146,24 @@ public final class Catalog {
         return hash == 0 ? 1 : hash;
     }
 
+    /** True for registered geological blocks, including both hosts of each ore. */
+    public static boolean isOre(String path) {
+        Entry entry = entry(path);
+        return entry != null && entry.kind().equals("ore");
+    }
+
+    private static Map<String, String> deepOres() {
+        var pairs = new HashMap<String, String>();
+        for (Entry entry : ALL) {
+            if (entry.id().startsWith("deepslate_") && isOre(entry.id())) {
+                String base = entry.id().substring("deepslate_".length());
+                if (!isOre(base)) throw new IllegalStateException(entry.id());
+                pairs.put("chera:" + base, "chera:" + entry.id());
+            }
+        }
+        return Map.copyOf(pairs);
+    }
+
     /** Original definition for comparing pre-extension saves, before server overrides. */
     public static Process builtin(String id) {
         return id == null ? null : ORIGINAL.get(id);
@@ -171,6 +206,7 @@ public final class Catalog {
 
     private static final Map<String, Entry> ENTRIES = loadEntries();
     private static final List<Entry> ALL = List.copyOf(ENTRIES.values());
+    private static final Map<String, String> DEEP_ORES = deepOres();
     private static final Map<String, FluidArt> FLUID_ART =
             load(
                     "fluid-art",

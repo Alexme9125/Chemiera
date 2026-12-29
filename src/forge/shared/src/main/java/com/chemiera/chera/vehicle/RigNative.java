@@ -33,22 +33,7 @@ abstract class RigNative extends RigBase {
         return path.endsWith("_ore")
                 || path.equals("ancient_debris")
                 || (id.getNamespace().equals("chera")
-                        && switch (path) {
-                            case "spodumene",
-                                    "sphalerite",
-                                    "nickel_copper_sulfide",
-                                    "bauxite",
-                                    "mirabilite",
-                                    "cinnabar",
-                                    "limestone",
-                                    "perovskite",
-                                    "titanomagnetite",
-                                    "pyrolusite",
-                                    "realgar",
-                                    "argentite" ->
-                                    true;
-                            default -> false;
-                        });
+                        && com.chemiera.chera.data.Catalog.isOre(path));
     }
 
     static boolean breakAllowed(ServerLevel level, ServerPlayer p, BlockPos pos, BlockState state) {

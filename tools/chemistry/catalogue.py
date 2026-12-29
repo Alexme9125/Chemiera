@@ -413,5 +413,10 @@ EXTENSIONS = [electronics, mining, dispatch]
 for extension in EXTENSIONS:
     extension.materials(register)
 
+# Limestone is a rock in its own right and mirabilite forms on freshwater beds.
+for path, kind, zh, en in list(ENTRIES.values()):
+    if kind == "ore" and path not in {"limestone", "mirabilite"}:
+        register("ore", f"deepslate_{path} 深层{zh} Deepslate {en}")
+
 if __name__ == "__main__":
     export()

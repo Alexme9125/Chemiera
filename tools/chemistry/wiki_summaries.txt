@@ -14,7 +14,7 @@ distillation_tower|搭建塔体后将原油分馏成石脑油、柴油馏分和�
 prospector|在主世界定位地下油田，查看剩余储量、开采速率和尚未使用的驱油措施。|Locates Overworld oil fields and reports remaining reserves, shared flow rate and unused recovery methods.
 pipette|在化工设备储罐间按 25 至 1,000 mB 定量移液，并可回收停机输入槽的残液。|Transfers 25 to 1,000 mB between machine tanks and withdraws leftover fluid from idle inlets.
 assembler|检查多方块缺件与障碍物，或消耗背包材料自动摆放化工多方块结构。|Checks missing or blocked multiblock parts and places structural blocks automatically from your inventory.
-bauxite|产于 Y=12 至 126，是冶炼铝的主要矿石，过滤碱浸浆时有概率回收镓。|Generates from Y=12 to 126 as the main aluminium ore, with a chance to recover gallium during slurry filtration.
+bauxite|炼铝的主要矿石，常见于 Y=12 至 126，在 Y=−32 至 −8 也有少量深层矿脉。过滤碱浸浆时有概率回收镓。|The main aluminium ore occurs at Y=12 to 126, with rare deeper veins at Y=−32 to −8. Filtering the slurry can also yield gallium.
 mirabilite|含结晶水的硫酸钠矿物，产于河流和内陆湖泊水底，脱水后得无水硫酸钠。|A hydrated sodium sulfate mineral on riverbeds and inland lake beds that dries into anhydrous sodium sulfate.
 apatite_ore|产于 Y=−22 至 64，供应磷肥和磷酸原料，洗选时伴生萤石精矿。|Generates from Y=-22 to 64 for phosphate fertilizer and acid, and yields fluorspar concentrate as a byproduct.
 cinnabar|产于 Y=−43 至 28，封装后制成镓基传感器所需的密封探测元件。|Generates from Y=-43 to 28 and is sealed into detectors for gallium sensors.

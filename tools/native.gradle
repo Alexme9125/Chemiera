@@ -107,7 +107,7 @@ tasks.named('runNativeQa',JavaExec) {
         def evidence = file.getText('UTF-8')
         if (providers.gradleProperty('chera.qa.processPackDir').isPresent() && (!evidence.contains('CHERA-QA PASS process_pack ') || !evidence.contains('CHERA-QA PASS gameplay_pack '))) throw new GradleException("Pack reload verification missing: $file")
         if (computer && !evidence.contains('CHERA-QA PASS computer_script ')) throw new GradleException("Missing Computera barrel trial: $file")
-        ['mixin_selection','extensions','survival_power','survival_batch','worldgen','integration','machine_ports','electronics','workshop','mining','first_fertilizer','catalysis','recovery','linkage','copper','assembly','oilfield','earthworks','earthworks_range'].each { key ->
+        ['mixin_selection','extensions','survival_power','survival_batch','worldgen','ore_hosts','ore_drops','integration','machine_ports','electronics','workshop','mining','first_fertilizer','catalysis','recovery','linkage','copper','assembly','oilfield','earthworks','earthworks_range'].each { key ->
             if (!evidence.contains("CHERA-QA PASS " + key + " ")) {
                 throw new GradleException("GameTest evidence missing: $key ($file)")
             }

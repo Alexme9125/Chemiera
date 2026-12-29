@@ -78,6 +78,7 @@ final class JeiCatalog {
         void add(List<ViewRecipe.Ingredient> ingredients, ViewRecipe row) {
             for (var input : ingredients) {
                 add((input.fluid() ? "f/" : "i/") + input.part().id(), row);
+                if (input.alternative() != null) add("i/" + input.alternative(), row);
                 if (input.fluid())
                     for (var vessel : input.vessels()) add("i/" + vessel.filled(), row);
             }

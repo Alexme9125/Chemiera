@@ -31,6 +31,13 @@ VEINS = {
     "rare_earth_ore": (6, 4, -50, 30),
 }
 
+HOSTED = set(VEINS) - {"limestone"}
+
+
+def forms(ore):
+    return [ore, "deepslate_" + ore] if ore in HOSTED else [ore]
+
+
 # Biome tags for rivers alone would miss inland bodies of water. List the
 # overworld surface biomes explicitly to avoid offshore and cave deposits.
 LAKE_BIOMES = """
@@ -56,14 +63,15 @@ def feature(out, loader, name, configuration, modifiers, biomes="#minecraft:is_o
 def worldgen(out, forge, ore_names):
     loader = "forge" if forge else "neoforge"
     common = "forge" if forge else "c"
-    if ore_names != set(VEINS) | {"mirabilite"}:
+    if ore_names != {name for ore in VEINS for name in forms(ore)} | {"mirabilite"}:
         raise ValueError("Ore table and registry disagree")
-    for ore, (size, attempts, lo, hi) in VEINS.items():
+
+    def vein(name, size, attempts, lo, hi, hosts):
         targets = [
             {"target": {"predicate_type": "minecraft:tag_match",
                         "tag": "minecraft:" + stone + "_ore_replaceables"},
-             "state": {"Name": "chera:" + ore}}
-            for stone in ("stone", "deepslate")
+             "state": {"Name": "chera:" + block}}
+            for stone, block in hosts
         ]
         config = {"type": "minecraft:ore", "config": {
             "size": size, "discard_chance_on_air_exposure": 0.0, "targets": targets}}
@@ -73,7 +81,13 @@ def worldgen(out, forge, ore_names):
                 {"type": "minecraft:height_range", "height": {
                     "type": "minecraft:trapezoid", "min_inclusive": {"absolute": lo},
                     "max_inclusive": {"absolute": hi}}}]
-        feature(out, loader, ore, config, mods)
+        feature(out, loader, name, config, mods)
+
+    for ore, settings in VEINS.items():
+        vein(ore, *settings, [("stone", ore), ("deepslate", forms(ore)[-1])])
+    # The original seven bauxite attempts start at Y=12 and cannot reach deepslate.
+    # Preserve them and allow a smaller, uncommon deposit below the transition.
+    vein("deepslate_bauxite", 8, -8, -32, -8, [("deepslate", "deepslate_bauxite")])
 
     tag(out, "chera", "worldgen/biome", "mirabilite_beds",
         [{"id": "minecraft:" + biome, "required": False} for biome in LAKE_BIOMES])
@@ -101,10 +115,13 @@ def worldgen(out, forge, ore_names):
         # Machinera's generic double-yield route before the intended separation.
         tag(out, common, family, "ores", ["chera:" + k for k in sorted(ore_names)
                                           if k not in {"limestone", "mirabilite"}])
-        for name in sorted(ore_names):
+        for stone, prefix in (("stone", ""), ("deepslate", "deepslate_")):
+            tag(out, common, family, "ores_in_ground/" + stone,
+                ["chera:" + prefix + k for k in sorted(HOSTED)])
+        for name in sorted(set(VEINS) | {"mirabilite"}):
             suffix = {"apatite_ore": "apatite", "rare_earth_ore": "rare_earth"}.get(name, name)
             path = "stones/limestone" if name == "limestone" else "ores/" + suffix
-            tag(out, common, family, path, ["chera:" + name])
+            tag(out, common, family, path, ["chera:" + k for k in forms(name)])
     for metal in ("nickel", "zinc", "aluminium", "gallium", "titanium", "manganese", "platinum", "palladium"):
         aliases = ("aluminium", "aluminum") if metal == "aluminium" else (metal,)
         for key in aliases:
@@ -144,7 +161,7 @@ def advancements(target, out, forge, names, zh, en):
                 if item not in names and not (item.endswith("_bucket") and item[:-7] in names):
                     raise ValueError("Unregistered advancement item " + item)
                 criteria["obtain_" + item] = {"trigger": "minecraft:inventory_changed",
-                    "conditions": {"items": [{"items": ["chera:" + item]}]}}
+                    "conditions": {"items": [{"items": ["chera:" + k for k in forms(item)]}]}}
         # Each part can be acquired on a different visit, including the four
         # vehicles and the four independently upgraded armor pieces.
         data = {"display": display, "criteria": criteria, "requirements": [[key] for key in criteria]}

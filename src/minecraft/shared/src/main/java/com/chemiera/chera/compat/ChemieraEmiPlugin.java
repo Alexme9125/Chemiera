@@ -109,7 +109,20 @@ public final class ChemieraEmiPlugin implements EmiPlugin {
                     ViewRecipe.WIDTH,
                     ViewRecipe.HEIGHT);
             this.batch = batch;
-            batch.inputs().forEach(ingredient -> inputs.add(stack(ingredient)));
+            for (var ingredient : batch.inputs()) {
+                var stack = stack(ingredient);
+                inputs.add(
+                        ingredient.alternative() == null
+                                ? stack
+                                : EmiIngredient.of(
+                                        List.of(
+                                                stack,
+                                                EmiStack.of(
+                                                        Chemiera.stack(
+                                                                ingredient.alternative(),
+                                                                ingredient.part().amount()))),
+                                        ingredient.part().amount()));
+            }
             batch.fixtures().forEach(ingredient -> catalysts.add(stack(ingredient)));
             batch.outputs().forEach(ingredient -> outputs.add(stack(ingredient)));
         }
